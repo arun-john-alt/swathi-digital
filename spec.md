@@ -27,6 +27,13 @@ tile `#2a0c03` (the weight), deep `#241008` (dark sections).
 5. **Close.** "Need something else? We got you." + the contact action.
 Contact: Instagram @swathi_krithvi (confirmed by the owner, 30 Nov 2026).
 
+## Logo (approved by the owner, 30 Nov 2026)
+"swathi" in Archivo Black, the dot of the i a small tile hanging on a thread 9 degrees into its swing; DIGITAL in
+Archivo semi-bold underneath, spaced to the same width. Outlined from the fonts by `brand/build_logo.py`, which writes
+`public/brand/` (on dark, orange and cream, plus the icon), the favicon and `data/logo.js` (`components/Logo.jsx`).
+Used in the header (word only; the tile swings on hover or tap), the footer and the loading screen (the full opening:
+the word rises, the thread drops, the tile falls on and swings).
+
 ## Motion (one idea: things hang and swing)
 - Opening: the pendulum is already swinging at first paint; headline readable from frame one; "Let's talk" tappable at once.
 - Signature: grab and fling the weight (touch and mouse); it springs back into the swing.

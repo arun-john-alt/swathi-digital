@@ -1,4 +1,5 @@
 import Loader from '../components/Loader';
+import Logo from '../components/Logo';
 import Pendulum from '../components/Pendulum';
 import Scenes from '../components/Scenes';
 import Title from '../components/Title';
@@ -11,12 +12,7 @@ const contactLink = { href: site.contact.href, target: '_blank', rel: 'noopener'
 function Brand() {
   return (
     <a className="brand" href="#top" aria-label={`${site.name}, back to top`}>
-      <span className="brand__tile" aria-hidden="true">
-        {site.mark}
-      </span>
-      <span className="brand__name">
-        swathi <span>digital</span>
-      </span>
+      <Logo label="" className="brand__logo" />
     </a>
   );
 }
@@ -24,7 +20,7 @@ function Brand() {
 export default function Home() {
   return (
     <>
-      <Loader mark={site.mark} />
+      <Loader />
       <Scenes />
       <header className="bar">
         <Brand />
@@ -110,7 +106,9 @@ export default function Home() {
       </main>
 
       <footer className="foot">
-        <Brand />
+        <a className="foot__logo" href="#top" aria-label={`${site.name}, back to top`}>
+          <Logo full label="" />
+        </a>
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>

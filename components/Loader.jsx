@@ -1,17 +1,26 @@
 'use client';
-// The loading screen. It covers the page (dark, with a small SD weight already swinging in pure CSS, so it moves
-// from the first frame) while the page gets ready behind it: the script running, the fonts, and on desktop the 3D
-// weight, whose first build briefly freezes the page. When all of that is done, the screen lifts away like a
-// curtain and the hero is already swinging underneath.
+// The loading screen. It covers the page (dark, with the logo playing its opening in pure CSS, so it moves from the
+// first frame: the letters rise, the thread drops, the dot-tile swings) while the page gets ready behind it: the
+// script running, the fonts, and on desktop the 3D weight, whose first build briefly freezes the page. When all of
+// that is done, the screen lifts away like a curtain and the hero is already swinging underneath.
 //
-// It never traps anyone: it shows at least 0.7 s (so it doesn't flash), at most 4 s, and if the script breaks a CSS
-// timer hides it after 9 s. Without JavaScript it never shows (it needs html.js, set by an inline script).
+// It never traps anyone: the first visit in a session shows it at least 1.5 s (long enough for the logo to land),
+// later visits 0.5 s; at most 4 s; and if the script breaks a CSS timer hides it after 9 s. Without JavaScript it
+// never shows (it needs html.js, set by an inline script).
 import { useEffect, useRef } from 'react';
+import Logo from './Logo';
 
-const MIN_MS = 700;
 const MAX_MS = 4000;
 
-export default function Loader({ mark }) {
+function minimumMs() {
+  try {
+    if (sessionStorage.getItem('sd-intro')) return 500;
+    sessionStorage.setItem('sd-intro', '1');
+  } catch {}
+  return 1500;
+}
+
+export default function Loader() {
   const el = useRef(null);
 
   useEffect(() => {
@@ -35,7 +44,7 @@ export default function Loader({ mark }) {
           check();
         })
       : Promise.resolve();
-    const atLeast = new Promise((done) => setTimeout(done, Math.max(0, MIN_MS - performance.now())));
+    const atLeast = new Promise((done) => setTimeout(done, Math.max(0, minimumMs() - performance.now())));
     const atMost = new Promise((done) => setTimeout(done, MAX_MS));
 
     let gone = false;
@@ -61,13 +70,7 @@ export default function Loader({ mark }) {
 
   return (
     <div ref={el} className="loader" aria-hidden="true">
-      <div className="loader__swing">
-        <span className="loader__cord" />
-        <span className="loader__tile">{mark}</span>
-      </div>
-      <p className="loader__name">
-        swathi <span>digital</span>
-      </p>
+      <Logo full label="" className="loader__logo logo--play logo--idle" />
     </div>
   );
 }

@@ -10,7 +10,7 @@ export const metadata = {
   title: site.title,
   description: site.description,
   robots: { index: false, follow: false }, // draft until the owner says to list it
-  icons: { icon: `${base}/favicon.svg` },
+  icons: { icon: `${base}/favicon.svg`, apple: `${base}/apple-touch-icon.png` }, // the logo's icon (brand/build_logo.py)
   openGraph: { title: site.title, description: site.description, type: 'website' },
 };
 
