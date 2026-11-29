@@ -1,7 +1,7 @@
 // The Swathi Digital logo (outlined by brand/build_logo.py). "swathi" with the dot of the i as a small tile on a
 // thread, a few degrees into its swing. `full` adds DIGITAL underneath (loading screen, footer); without it, the
 // word alone (header). Colours come from CSS variables (see "Logo" in globals.css), so one component serves every
-// ground. The swing animations are classes: .logo--play (the opening), .logo--idle (a slow sway after it).
+// ground. The tile always swings gently (CSS); .logo--play adds the full opening first (the loading screen).
 import { logo } from '../data/logo';
 
 export default function Logo({ full = false, className = '', label = 'Swathi Digital' }) {

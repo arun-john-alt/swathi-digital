@@ -64,18 +64,7 @@ export default function Scenes() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // The header logo's tile swings once when pointed at or tapped; a swing already under way plays to its end.
-    const brand = document.querySelector('.bar .brand');
-    const nudge = () => brand && !brand.classList.contains('is-nudged') && brand.classList.add('is-nudged');
-    const settle = (e) => e.animationName === 'logo-nudge' && brand.classList.remove('is-nudged');
-    brand?.addEventListener('pointerenter', nudge);
-    brand?.addEventListener('pointerdown', nudge);
-    brand?.addEventListener('animationend', settle);
-
     return () => {
-      brand?.removeEventListener('pointerenter', nudge);
-      brand?.removeEventListener('pointerdown', nudge);
-      brand?.removeEventListener('animationend', settle);
       io.disconnect();
       sio.disconnect();
       cancelAnimationFrame(raf);

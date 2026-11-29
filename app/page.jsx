@@ -12,7 +12,7 @@ const contactLink = { href: site.contact.href, target: '_blank', rel: 'noopener'
 function Brand() {
   return (
     <a className="brand" href="#top" aria-label={`${site.name}, back to top`}>
-      <Logo label="" className="brand__logo" />
+      <Logo full label="" className="brand__logo" />
     </a>
   );
 }
@@ -24,7 +24,7 @@ export default function Home() {
       <Scenes />
       <header className="bar">
         <Brand />
-        <a className="pill pill--dark" {...contactLink}>
+        <a className="pill pill--dark pill--beat" {...contactLink}>
           {site.contact.label}
         </a>
       </header>

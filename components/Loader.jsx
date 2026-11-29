@@ -4,20 +4,21 @@
 // script running, the fonts, and on desktop the 3D weight, whose first build briefly freezes the page. When all of
 // that is done, the screen lifts away like a curtain and the hero is already swinging underneath.
 //
-// It never traps anyone: the first visit in a session shows it at least 1.5 s (long enough for the logo to land),
-// later visits 0.5 s; at most 4 s; and if the script breaks a CSS timer hides it after 9 s. Without JavaScript it
-// never shows (it needs html.js, set by an inline script).
+// The owner wants the whole opening seen every time (30 Nov 2026: "display the whole thing"), so it stays until the
+// logo has played through (about 2.8 s from the first paint), then the logo rides up with the curtain.
+// It never traps anyone: at most 5 s after the script starts, and if the script breaks a CSS timer hides it after
+// 9 s. Without JavaScript it never shows (it needs html.js, set by an inline script).
 import { useEffect, useRef } from 'react';
 import Logo from './Logo';
 
-const MAX_MS = 4000;
+const OPENING_MS = 2800; // the logo's opening in globals.css: word, DIGITAL, thread, tile, swing to rest
+const MAX_MS = 5000;
 
-function minimumMs() {
-  try {
-    if (sessionStorage.getItem('sd-intro')) return 500;
-    sessionStorage.setItem('sd-intro', '1');
-  } catch {}
-  return 1500;
+// Time left for the opening to finish, counted from when the screen first painted (when the CSS animation began).
+function openingLeft() {
+  const paint = performance.getEntriesByName?.('first-contentful-paint')[0];
+  const began = paint ? paint.startTime : 0;
+  return Math.max(0, began + OPENING_MS - performance.now());
 }
 
 export default function Loader() {
@@ -44,7 +45,7 @@ export default function Loader() {
           check();
         })
       : Promise.resolve();
-    const atLeast = new Promise((done) => setTimeout(done, Math.max(0, minimumMs() - performance.now())));
+    const atLeast = new Promise((done) => setTimeout(done, openingLeft()));
     const atMost = new Promise((done) => setTimeout(done, MAX_MS));
 
     let gone = false;

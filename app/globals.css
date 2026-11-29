@@ -90,8 +90,8 @@ a {
   color: var(--cream);
   border-radius: 0 0 0 0;
   transition:
-    transform 1050ms cubic-bezier(0.76, 0, 0.24, 1),
-    border-radius 1050ms cubic-bezier(0.76, 0, 0.24, 1);
+    transform 1250ms cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 1250ms cubic-bezier(0.76, 0, 0.24, 1);
   /* If the script never lifts it, get out of the way anyway. */
   animation: loader-bail 0.01s 9s forwards;
 }
@@ -112,10 +112,11 @@ a {
   left: 50%;
   width: min(68vw, 420px);
   translate: -50% -58%;
-  transition: opacity 500ms ease;
+  transition: translate 1250ms cubic-bezier(0.76, 0, 0.24, 1);
 }
+/* The logo rides up with the curtain, a little ahead of it. */
 .loader.is-done .loader__logo {
-  opacity: 0;
+  translate: -50% -110%;
 }
 /* As the curtain lifts, the hero's words settle into place (an extra flourish only: nothing is hidden first). */
 .revealing .pd:first-of-type .pd-stage {
@@ -159,16 +160,21 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 0 18px;
-  border-radius: 999px;
+  /* The full logo (word, swinging tile and DIGITAL), with room around the tile's swing. */
+  padding: 9px 20px 10px 16px;
+  border-radius: 18px;
   background: var(--deep);
   color: var(--cream);
   text-decoration: none;
 }
 .brand .brand__logo {
-  height: 36px;
+  height: 50px;
   width: auto;
+}
+@media (min-width: 1024px) {
+  .brand .brand__logo {
+    height: 56px;
+  }
 }
 
 /* ---------- Logo (Logo.jsx) ----------
@@ -195,7 +201,8 @@ a {
   fill: var(--logo-dot, var(--orange));
 }
 .logo__sw {
-  transform: rotate(-9deg);
+  transform: rotate(-9deg); /* at rest (reduced motion): caught a few degrees into its swing */
+  animation: logo-idle 1.25s ease-in-out infinite alternate;
 }
 /* The opening: the word rises, DIGITAL slides in, the thread drops, the tile falls onto it and swings to rest. */
 .logo--play .logo__word {
@@ -211,14 +218,11 @@ a {
 .logo--play .logo__tl {
   animation: logo-tile 420ms cubic-bezier(0.3, 1.4, 0.5, 1) 720ms both;
 }
+/* The opening swing lands at -10deg, exactly where the never-ending swing starts, so one flows into the other. */
 .logo--play .logo__sw {
-  animation: logo-swing 2200ms ease-in-out 720ms both;
-}
-/* Then, while the loading screen waits, a slow sway. */
-.logo--play.logo--idle .logo__sw {
   animation:
-    logo-swing 2200ms ease-in-out 720ms both,
-    logo-idle 1.8s ease-in-out 2920ms infinite alternate;
+    logo-swing 1700ms ease-in-out 720ms both,
+    logo-idle 1.25s ease-in-out 2420ms infinite alternate;
 }
 @keyframes logo-word {
   from {
@@ -274,40 +278,16 @@ a {
     transform: rotate(-12deg);
   }
   100% {
-    transform: rotate(-9deg);
+    transform: rotate(-10deg);
   }
 }
+/* Wherever the logo is, its tile keeps swinging gently, like a real weight (owner, 30 Nov 2026). */
 @keyframes logo-idle {
   from {
-    transform: rotate(-9deg);
+    transform: rotate(-10deg);
   }
   to {
-    transform: rotate(7deg);
-  }
-}
-/* The header's tile gives one full swing on hover or tap (Scenes.jsx adds .is-nudged and takes it off at the end,
-   so leaving early never snaps it back mid-swing). */
-.brand.is-nudged .logo__sw {
-  animation: logo-nudge 1600ms ease-in-out both;
-}
-@keyframes logo-nudge {
-  0% {
-    transform: rotate(-9deg);
-  }
-  20% {
-    transform: rotate(22deg);
-  }
-  42% {
-    transform: rotate(-24deg);
-  }
-  62% {
-    transform: rotate(8deg);
-  }
-  82% {
-    transform: rotate(-14deg);
-  }
-  100% {
-    transform: rotate(-9deg);
+    transform: rotate(10deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -329,10 +309,12 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 48px;
+  padding: 0 22px;
   border-radius: 999px;
-  font: 600 0.9375rem/1 var(--text);
+  /* The logo's own face: bold, a little tight (owner, 30 Nov 2026). */
+  font: 400 0.98rem/1 var(--display);
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition:
     transform 140ms var(--ease-ui),
@@ -354,6 +336,73 @@ a {
   min-height: 56px;
   padding: 0 28px;
   font-size: 1.0625rem;
+}
+
+/* "Let's talk" beats like a heart to draw the eye: a lub-dub pulse and a soft ring rippling out, every 2.6 s.
+   It uses the `scale` property, so the press effect (transform) still works; it rests while hovered, and not at all
+   with reduced motion. */
+.pill--beat {
+  position: relative;
+  isolation: isolate;
+  animation: beat 2.6s ease-in-out 1.5s infinite;
+}
+.pill--beat::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px rgba(255, 248, 241, 0.75);
+  opacity: 0;
+  animation: beat-ring 2.6s ease-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes beat {
+  0%,
+  40%,
+  100% {
+    scale: 1;
+  }
+  8% {
+    scale: 1.09;
+  }
+  15% {
+    scale: 0.98;
+  }
+  23% {
+    scale: 1.06;
+  }
+  32% {
+    scale: 1;
+  }
+}
+@keyframes beat-ring {
+  0%,
+  6% {
+    opacity: 0;
+    scale: 1;
+  }
+  10% {
+    opacity: 0.9;
+    scale: 1.02;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    scale: 1.45;
+  }
+}
+@media (hover: hover) {
+  .pill--beat:hover,
+  .pill--beat:hover::after {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill--beat,
+  .pill--beat::after {
+    animation: none;
+  }
 }
 
 /* ---------- The pendulum ---------- */
