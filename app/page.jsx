@@ -1,5 +1,7 @@
 import Pendulum from '../components/Pendulum';
 import Scenes from '../components/Scenes';
+import Title from '../components/Title';
+import WorkRail from '../components/WorkRail';
 import { site } from '../data/site';
 
 const base = process.env.NEXT_PUBLIC_BASE || '';
@@ -39,16 +41,18 @@ export default function Home() {
           </div>
         </Pendulum>
 
-        {/* What we do: each row swings in from a pivot and settles. */}
+        {/* What we do: each card's cord drops, the card swings in and settles, then "We got you." sweeps across it.
+            Scrolling sets the cards swaying on their cords. */}
         <section className="services" id="services" aria-labelledby="services-title">
-          <h2 id="services-title" className="section-title">
-            One team for the site, the store and the ads.
-          </h2>
-          <ol className="svc-list">
+          <Title id="services-title">One team for the site, the store and the ads.</Title>
+          <ol className="svc-list" data-sway>
             {site.services.map((s, i) => (
               <li className="svc" key={s.title} data-enter style={{ '--i': i }}>
                 <span className="svc__cord" aria-hidden="true" />
                 <div className="svc__card">
+                  <span className="svc__n" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <p className="svc__q">{s.q}</p>
                   <p className="svc__a">{site.answer}</p>
                   <h3 className="svc__title">{s.title}</h3>
@@ -59,56 +63,25 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* Work: each card drops on its cord and sways to rest. */}
+        {/* Work: the sites hang from one rail and drift past, endlessly; a touch or a hover holds them still. */}
         <section className="work" id="work" aria-labelledby="work-title">
-          <h2 id="work-title" className="section-title section-title--light">
+          <Title id="work-title" light>
             Sites that are live right now.
-          </h2>
-          <ul className="work-row">
-            {site.work.map((w, i) => (
-              <li className="job" key={w.slug} data-enter style={{ '--i': i }}>
-                <span className="job__cord" aria-hidden="true" />
-                <a className="job__card" href={w.url} target="_blank" rel="noopener">
-                  <span className="job__shots">
-                    <img
-                      className="job__desk"
-                      src={`${base}/work/${w.slug}/desktop.jpg`}
-                      alt={`${w.name} on a desktop screen`}
-                      width="1440"
-                      height="900"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <img
-                      className="job__phone"
-                      src={`${base}/work/${w.slug}/phone.jpg`}
-                      alt={`${w.name} on a phone`}
-                      width="780"
-                      height="1688"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </span>
-                  <span className="job__meta">
-                    <span className="job__type">{w.type}</span>
-                    <span className="job__name">{w.name}</span>
-                    <span className="job__what">{w.what}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          </Title>
+          <WorkRail work={site.work} base={base} />
         </section>
 
-        {/* How it works: the steps tick in like a pendulum clock. */}
+        {/* How it works: a line fills under each step as it scrolls by, and its weight ticks like a clock. */}
         <section className="how" aria-labelledby="how-title">
-          <h2 id="how-title" className="section-title">
-            How it works.
-          </h2>
+          <Title id="how-title">How it works.</Title>
           <ol className="steps" data-enter>
             {site.steps.map((s, i) => (
               <li className="step" key={s.title} style={{ '--i': i }}>
+                <span className="step__line" aria-hidden="true" />
                 <span className="step__tick" aria-hidden="true" />
+                <span className="step__big" aria-hidden="true">
+                  {i + 1}
+                </span>
                 <span className="step__n">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>

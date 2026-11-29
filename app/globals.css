@@ -311,6 +311,18 @@ a {
   pointer-events: none;
 }
 
+/* Desktop: the 3D weight (tile3d.js) takes over once it has drawn its first frame. */
+.pd-tile3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.pd-3d .pd-tile {
+  visibility: hidden;
+}
+
 .pd-on .pd-shadow,
 .pd-static .pd-shadow {
   display: block;
@@ -380,14 +392,27 @@ a {
 .section-title--light {
   color: var(--cream);
 }
+/* Each word sits in its own little window, so it can rise into it. */
+.tw {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.06em;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  vertical-align: top;
+}
+.tw > span {
+  display: inline-block;
+}
 
-/* What we do: cards hang from cords on the cream wall. */
 /* Cards swing before they settle: clip each section so a tilted card never widens the page. */
 .services,
 .work,
 .how {
   overflow-x: clip;
 }
+
+/* What we do: cards hang from cords on the cream wall. */
 .services {
   background: var(--cream);
   padding: clamp(84px, 11vw, 150px) var(--gutter);
@@ -402,6 +427,11 @@ a {
 .svc {
   position: relative;
   padding-top: 44px;
+  transform-origin: 50% 0;
+}
+.motion .svc {
+  /* --sway comes from scrolling (Scenes.jsx); odd cards lean a touch more, so the row doesn't move as one plank. */
+  transform: rotate(calc(var(--sway, 0) * (1deg + var(--i) * 0.12deg)));
 }
 .svc__cord {
   position: absolute;
@@ -411,6 +441,7 @@ a {
   height: 48px;
   margin-left: -1px;
   background: var(--cord);
+  transform-origin: top;
 }
 .svc__cord::before {
   content: '';
@@ -431,8 +462,25 @@ a {
   background: var(--orange);
   box-shadow: 0 24px 40px -26px rgba(58, 19, 6, 0.6);
   transform-origin: 50% -44px; /* swings from the top of its cord */
+  overflow: clip;
+  transition: transform 500ms var(--ease-out);
+}
+/* A faint big number in the bottom corner of each card, behind the words. */
+.svc__card {
+  isolation: isolate;
+}
+.svc__n {
+  position: absolute;
+  z-index: -1;
+  bottom: 4px;
+  right: 14px;
+  font: 400 4.2rem/1 var(--display);
+  letter-spacing: -0.05em;
+  color: rgba(58, 19, 6, 0.13);
+  pointer-events: none;
 }
 .svc__q {
+  position: relative;
   font: 400 clamp(1.5rem, 4.6vw, 2.3rem) / 0.95 var(--display);
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -456,8 +504,18 @@ a {
   max-width: 44ch;
   color: var(--ink);
 }
+/* A tap or a hover gives the card a little push on its cord. */
+.svc__card:active {
+  transform: rotate(-2.5deg) scale(0.985);
+  transition-duration: 120ms;
+}
+@media (hover: hover) {
+  .svc__card:hover {
+    transform: rotate(-2deg);
+  }
+}
 
-/* Work: live sites hang on cords against the deep ground. Phones swipe sideways; desktop shows a grid. */
+/* Work: live sites hang from one rail against the deep ground and drift past (WorkRail.jsx). */
 .work {
   background: var(--deep);
   padding: clamp(84px, 11vw, 150px) 0;
@@ -465,15 +523,25 @@ a {
 .work .section-title {
   padding: 0 var(--gutter);
 }
+.rail {
+  position: relative;
+  margin-top: clamp(30px, 5vw, 60px);
+}
+/* The rail every cord hangs from. */
+.rail::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 241, 0.5) 12%, rgba(255, 248, 241, 0.5) 88%, transparent);
+  transform-origin: left;
+}
 .work-row {
-  list-style: none;
-  margin: clamp(30px, 5vw, 60px) 0 0;
-  padding: 0 var(--gutter) 12px;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(82vw, 360px);
-  gap: 18px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 var(--gutter);
   scrollbar-width: none;
@@ -481,10 +549,35 @@ a {
 .work-row::-webkit-scrollbar {
   display: none;
 }
+/* Drifting: no snapping (it would fight the drift), and the ends fade so the loop has no visible seam. */
+.work-row.is-drifting {
+  scroll-snap-type: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.work-track {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gutter) 28px;
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  will-change: transform;
+}
+.is-drifting .work-track {
+  padding: 0 0 28px;
+}
 .job {
   position: relative;
+  flex: 0 0 auto;
+  width: min(82vw, 380px);
   padding-top: 60px;
   scroll-snap-align: start;
+  transform-origin: 50% 0;
+}
+.is-drifting .job {
+  /* The drift leans every card back a hair, plus the sway from scrolling the page. */
+  transform: rotate(calc(var(--sway, 0) * 0.8deg));
 }
 .job__cord {
   position: absolute;
@@ -495,6 +588,31 @@ a {
   background: rgba(255, 248, 241, 0.55);
   transform-origin: top;
 }
+.job__cord::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -2.5px;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: rgba(255, 248, 241, 0.8);
+}
+/* Each card idles on its cord, slowly and out of step with its neighbours. */
+.job__hang {
+  transform-origin: 50% -60px;
+}
+.is-drifting .job__hang {
+  animation: idle-sway 5.2s ease-in-out calc(var(--k) * -1.3s) infinite alternate;
+}
+@keyframes idle-sway {
+  from {
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1.1deg);
+  }
+}
 .job__card {
   display: grid;
   gap: 14px;
@@ -504,10 +622,11 @@ a {
   color: var(--ink);
   text-decoration: none;
   transform-origin: 50% -60px;
-  transition: transform 220ms var(--ease-ui);
+  transition: transform 420ms var(--ease-out);
 }
 .job__card:active {
   transform: scale(0.98);
+  transition-duration: 120ms;
 }
 .job__shots {
   position: relative;
@@ -520,18 +639,21 @@ a {
   object-fit: cover;
   object-position: top;
   border-radius: 10px;
+  background: #ead9cc;
 }
 .job__phone {
   position: absolute;
   right: 8px;
   bottom: 0;
   width: 26%;
-  aspect-ratio: 390 / 844;
+  aspect-ratio: 360 / 779;
   object-fit: cover;
   object-position: top;
   border: 3px solid var(--tile);
   border-radius: 12px;
+  background: #ead9cc;
   box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.5);
+  transition: transform 420ms var(--ease-out);
 }
 .job__meta {
   display: grid;
@@ -553,6 +675,14 @@ a {
   color: #5c3424;
   font-size: 0.9375rem;
 }
+@media (hover: hover) {
+  .job__card:hover {
+    transform: rotate(-1.5deg) translateY(4px);
+  }
+  .job__card:hover .job__phone {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
 
 /* How it works: on the orange again, four steps like the ticks of a pendulum clock. */
 .how {
@@ -564,18 +694,34 @@ a {
   margin: clamp(36px, 6vw, 72px) 0 0;
   padding: 0;
   display: grid;
-  gap: 34px;
+  gap: 40px;
 }
 .step {
   position: relative;
   display: grid;
   gap: 8px;
-  padding-top: 22px;
-  border-top: 3px solid var(--ink);
+  padding-top: 24px;
+  isolation: isolate;
+}
+/* The line over each step: a faint track, filled in ink. */
+.step__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(58, 19, 6, 0.2);
+}
+.step__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left;
 }
 .step__tick {
   position: absolute;
-  top: -3px;
+  top: 0;
   right: 0;
   width: 2px;
   height: 34px;
@@ -591,6 +737,17 @@ a {
   height: 12px;
   border-radius: 4px;
   background: var(--tile);
+}
+/* A big number behind each step, in a lighter orange. */
+.step__big {
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  right: 22px;
+  font: 400 clamp(6rem, 16vw, 9.5rem) / 0.8 var(--display);
+  letter-spacing: -0.06em;
+  color: var(--orange-hi);
+  pointer-events: none;
 }
 .step__n {
   font: 400 1rem/1 var(--display);
@@ -628,33 +785,60 @@ a {
   }
 }
 @media (min-width: 1024px) {
-  .work-row {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
-  }
   .svc-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .svc__card {
     min-height: 100%;
   }
-}
-@media (hover: hover) {
-  .job__card:hover {
-    transform: rotate(-1.5deg);
+  .job {
+    width: 400px;
   }
 }
 
-/* ---------- Scroll scenes (only under html.motion, set by the script when motion is welcome) ---------- */
+/* ---------- Scroll scenes (only under html.motion, set by the script when motion is welcome) ----------
+   Every hidden starting state hangs off .motion and only covers things not yet scrolled to; once a scene has
+   played, nothing hides again. Transform and opacity only, so phones keep 60 fps. */
 
-/* Service cards swing in from their cord and settle, like a weight let go. */
+/* Titles: the words rise into their windows one after another. */
+.motion .section-title:not(.is-in) .tw > span {
+  transform: translateY(105%);
+}
+.motion .section-title.is-in .tw > span {
+  animation: word-rise 900ms var(--ease-out) calc(var(--w) * 70ms) backwards;
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(105%) rotate(4deg);
+  }
+}
+
+/* Services, in four beats per card: the cord drops, the card swings in on it and settles, "We got you." sweeps
+   across like the hero's cord passing, then the details rise. Cards follow each other by 140 ms. */
+.motion .svc:not(.is-in) .svc__cord {
+  transform: scaleY(0);
+}
 .motion .svc:not(.is-in) .svc__card {
   opacity: 0;
   transform: rotate(-16deg);
 }
+.motion .svc:not(.is-in) :is(.svc__a, .svc__title, .svc__text, .svc__n) {
+  opacity: 0;
+}
+.motion .svc.is-in .svc__cord {
+  animation: cord-drop 420ms var(--ease-out) calc(var(--i) * 140ms) backwards;
+}
 .motion .svc.is-in .svc__card {
-  animation: swing-in 1500ms ease-in-out calc(var(--i) * 110ms) backwards;
+  animation: swing-in 1500ms ease-in-out calc(var(--i) * 140ms + 160ms) backwards;
+}
+.motion .svc.is-in .svc__a {
+  animation: sweep-in 700ms var(--ease-out) calc(var(--i) * 140ms + 760ms) backwards;
+}
+.motion .svc.is-in .svc__n {
+  animation: num-in 900ms var(--ease-out) calc(var(--i) * 140ms + 700ms) backwards;
+}
+.motion .svc.is-in :is(.svc__title, .svc__text) {
+  animation: rise 700ms var(--ease-out) calc(var(--i) * 140ms + 980ms) backwards;
 }
 @keyframes swing-in {
   0% {
@@ -678,20 +862,52 @@ a {
     transform: rotate(0);
   }
 }
+@keyframes sweep-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes num-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
 
-/* Work cards: the cord drops, then the card falls onto it and sways to rest. */
-.motion .job:not(.is-in) .job__cord {
+/* Work: the rail draws across, the cords drop from it, the first cards fall onto them and sway to rest. */
+.motion .rail:not(.is-in)::before {
+  transform: scaleX(0);
+}
+.motion .rail.is-in::before {
+  animation: rail-draw 900ms var(--ease-out) backwards;
+}
+.motion .rail:not(.is-in) .job__cord {
   transform: scaleY(0);
 }
-.motion .job:not(.is-in) .job__card {
+.motion .rail:not(.is-in) .job__card {
   opacity: 0;
   transform: translateY(-80px) rotate(6deg);
 }
-.motion .job.is-in .job__cord {
-  animation: cord-drop 380ms var(--ease-out) backwards;
+.motion .rail.is-in .job__cord {
+  animation: cord-drop 420ms var(--ease-out) calc(300ms + var(--d) * 90ms) backwards;
 }
-.motion .job.is-in .job__card {
-  animation: drop-sway 1400ms var(--ease-out) 200ms backwards;
+.motion .rail.is-in .job__card {
+  animation: drop-sway 1400ms var(--ease-out) calc(480ms + var(--d) * 90ms) backwards;
+}
+@keyframes rail-draw {
+  from {
+    transform: scaleX(0);
+  }
 }
 @keyframes cord-drop {
   from {
@@ -718,20 +934,38 @@ a {
   }
 }
 
-/* Steps: each tick swings once, then its step settles, one after another like a clock. */
-.motion .steps:not(.is-in) .step {
+/* How it works: the steps arrive one after another like a clock's ticks: the line fills, the weight at its end
+   swings, the step rises, its big number slides up behind it. */
+.motion .steps:not(.is-in) .step__line::after {
+  transform: scaleX(0);
+}
+.motion .steps:not(.is-in) :is(.step__n, .step h3, .step p, .step__big) {
   opacity: 0;
 }
-.motion .steps.is-in .step {
-  animation: step-in 500ms var(--ease-out) calc(var(--i) * 380ms) backwards;
+.motion .steps.is-in .step__line::after {
+  animation: fill 700ms var(--ease-out) calc(var(--i) * 420ms) backwards;
 }
 .motion .steps.is-in .step__tick {
-  animation: tick 1000ms ease-in-out calc(var(--i) * 380ms) backwards;
+  animation: tick 1100ms ease-in-out calc(var(--i) * 420ms + 450ms) backwards;
 }
-@keyframes step-in {
+.motion .steps.is-in :is(.step__n, .step h3, .step p) {
+  animation: rise 650ms var(--ease-out) calc(var(--i) * 420ms + 260ms) backwards;
+}
+.motion .steps.is-in .step p {
+  animation-delay: calc(var(--i) * 420ms + 360ms);
+}
+.motion .steps.is-in .step__big {
+  animation: big-in 1100ms var(--ease-out) calc(var(--i) * 420ms + 200ms) backwards;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes big-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(40%);
   }
 }
 @keyframes tick {
@@ -749,5 +983,24 @@ a {
   }
   100% {
     transform: rotate(0);
+  }
+}
+/* After they've arrived, the big numbers drift a little as the page scrolls past (where the browser can tie an
+   animation to scrolling; elsewhere they just stay put). */
+@supports (animation-timeline: view()) {
+  .motion .steps.is-in .step__big {
+    animation:
+      big-in 1100ms var(--ease-out) calc(var(--i) * 420ms + 200ms) backwards,
+      big-drift linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, cover 0% cover 100%;
+  }
+  @keyframes big-drift {
+    from {
+      translate: 0 24px;
+    }
+    to {
+      translate: 0 -24px;
+    }
   }
 }

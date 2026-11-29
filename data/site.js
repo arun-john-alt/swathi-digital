@@ -49,6 +49,15 @@ export const site = {
     { slug: 'vastara-the-label', name: 'Vastara the Label', type: 'Shopify store', what: 'Organic cotton clothing label', url: 'https://vastarathelabel.com/' },
     { slug: '10x-healthy-skin', name: '10X Healthy Skin', type: 'WordPress landing page', what: 'Skin and hair clinic, Coimbatore', url: 'https://10xhealthyskin.com/skin-and-hair-transformation-clinic/' },
     { slug: 'rave-adventures', name: 'Rave Adventures', type: 'WordPress website', what: 'Surf, scuba, kayak and sailing trips', url: 'https://raveadventures.com/' },
+    // From the team's "about us" list (Client Leads sheet, FAQ & replies tab). Platform checked on each live site, 30 Nov 2026.
+    { slug: 'the-purple-passion', name: 'Purple Passion', type: 'Shopify store', what: 'Sarees, suits and lehengas', url: 'https://thepurplepassion.in/' },
+    { slug: 'mira-by-shilpa', name: 'Mira by Shilpa', type: 'WooCommerce store', what: 'Anarkalis, sarees and skirt sets', url: 'https://mirabyshilpa.com/' },
+    { slug: 'ramya-shiva', name: 'Ramya Shiva', type: 'WordPress website', what: 'Bridal makeup artist', url: 'https://ramyashiva.com/' },
+    { slug: 'luxe-by-colors', name: 'Luxe by Colors', type: 'Shopify store', what: 'Lehengas and festive wear', url: 'https://luxebycolors.com/' },
+    { slug: 'posh-jewelery', name: 'Posh Jewelery', type: 'WooCommerce store', what: 'Temple, bridal and American diamond jewellery', url: 'https://poshjewelery.com/' },
+    { slug: 'fashionn-library', name: 'Fashionn Library', type: 'Shopify store', what: 'Kurta sets, co-ords and anarkalis', url: 'https://fashionnlibrary.in/' },
+    { slug: 'mukta-banerjee', name: 'Mukta Banerjee', type: 'Shopify store', what: 'Anarkalis, party wear and gowns', url: 'https://www.muktabanerjee.com/' },
+    { slug: 'madhu-hydro-products', name: 'Madhu Hydro Products', type: 'WordPress website', what: 'Hydraulic and pneumatic fittings', url: 'https://madhuhydroproducts.com/' },
   ],
   steps: [
     { title: 'Tell us what you need', text: 'A message is enough: what you sell and what you want done.' },

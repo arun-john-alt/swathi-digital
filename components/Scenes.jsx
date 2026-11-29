@@ -28,9 +28,47 @@ export default function Scenes() {
       });
     };
     window.addEventListener('scroll', sweep, { passive: true });
+
+    // Things on cords sway when the page moves: scrolling pushes them (a lean against the direction of travel),
+    // a spring brings them back. Only [data-sway] groups on screen get the value (--sway, in degrees), and the loop
+    // stops as soon as they're still.
+    const groups = [...document.querySelectorAll('[data-sway]')];
+    const onScreen = new Set();
+    const sio = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
+    });
+    groups.forEach((g) => sio.observe(g));
+    let lastY = window.scrollY, lastT = performance.now(), sway = 0, swayV = 0, raf = 0;
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - lastT) / 1000) || 0.016;
+      lastT = now;
+      const y = window.scrollY;
+      const push = Math.max(-5, Math.min(5, ((y - lastY) / dt) * -0.004));
+      lastY = y;
+      swayV += ((push - sway) * 60 - swayV * 7) * dt;
+      sway += swayV * dt;
+      const value = sway.toFixed(2);
+      onScreen.forEach((g) => g.style.setProperty('--sway', value));
+      if (Math.abs(sway) > 0.01 || Math.abs(swayV) > 0.01 || push !== 0) raf = requestAnimationFrame(tick);
+      else {
+        raf = 0;
+        onScreen.forEach((g) => g.style.setProperty('--sway', '0'));
+      }
+    };
+    const onScroll = () => {
+      if (!raf) {
+        lastT = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     return () => {
       io.disconnect();
+      sio.disconnect();
+      cancelAnimationFrame(raf);
       window.removeEventListener('scroll', sweep);
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
   return null;
