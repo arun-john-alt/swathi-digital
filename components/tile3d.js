@@ -119,6 +119,12 @@ export async function mountTile3D(host, mark) {
   group.add(tile, face, ring);
   scene.add(group);
 
+  // Compile the shaders off the main thread where the browser can (KHR_parallel_shader_compile), so the first
+  // frame doesn't freeze the page.
+  try {
+    await renderer.compileAsync(scene, camera);
+  } catch {}
+
   host.appendChild(canvas);
   let size = 0;
   let alive = true;

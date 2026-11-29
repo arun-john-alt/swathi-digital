@@ -1,3 +1,4 @@
+import Loader from '../components/Loader';
 import Pendulum from '../components/Pendulum';
 import Scenes from '../components/Scenes';
 import Title from '../components/Title';
@@ -23,6 +24,7 @@ function Brand() {
 export default function Home() {
   return (
     <>
+      <Loader mark={site.mark} />
       <Scenes />
       <header className="bar">
         <Brand />

@@ -143,21 +143,29 @@ export default function Pendulum({ questions, answer, mark, as: Heading = 'h1', 
       }
     };
 
-    // Desktop with a mouse only, after the page has loaded, so three.js never delays the first paint or reaches a phone.
+    // Desktop with a mouse only, so three.js never reaches a phone. It starts at once: the loading screen
+    // (Loader.jsx) covers the page while the 3D weight builds, and lifts when this says it's done ('sd:tile3d').
     let cancelled = false;
+    let told = false;
+    const tileDone = () => {
+      if (told) return;
+      told = true;
+      window.__sdTile3d = (window.__sdTile3d || 0) + 1; // one per pendulum on the page
+      window.dispatchEvent(new Event('sd:tile3d'));
+    };
     const load3d = () => {
       import('./tile3d')
         .then((m) => m.mountTile3D(el, mark))
         .then((t) => {
           if (cancelled) return t.dispose();
           t3d = t;
-          draw(lastAngle, lastVel);
+          draw(lastAngle, lastVel); // the first frame compiles the shaders: the slow part, done under the cover
+          tileDone();
         })
-        .catch(() => {}); // no WebGL: the CSS tile simply stays
+        .catch(tileDone); // no WebGL: the CSS tile simply stays
     };
     const stop3d = () => {
       cancelled = true;
-      window.removeEventListener('load', load3d);
       t3d?.dispose();
       t3d = null;
     };
@@ -173,10 +181,8 @@ export default function Pendulum({ questions, answer, mark, as: Heading = 'h1', 
     el.classList.add('pd-on');
     layout();
 
-    if (window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
-      if (document.readyState === 'complete') load3d();
-      else window.addEventListener('load', load3d, { once: true });
-    }
+    // Only the hero's weight is 3D: each one costs a WebGL build, and the closing pendulum reads fine as the CSS tile.
+    if (!compact && window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) load3d();
 
     if (frozen !== null) {
       const t = Number(frozen) / 1000;

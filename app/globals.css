@@ -74,6 +74,118 @@ a {
   white-space: nowrap;
 }
 
+/* ---------- Loading screen (Loader.jsx) ----------
+   Dark, with a small SD weight swinging from the top in pure CSS (it moves on the compositor, so it keeps swinging
+   even while the page is busy building behind it). When the page is ready it lifts away like a curtain; the weight
+   rides up with it, and the orange hero underneath is already swinging. */
+.loader {
+  display: none;
+}
+.js .loader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: block;
+  background: var(--deep);
+  color: var(--cream);
+  border-radius: 0 0 0 0;
+  transition:
+    transform 1050ms cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 1050ms cubic-bezier(0.76, 0, 0.24, 1);
+  /* If the script never lifts it, get out of the way anyway. */
+  animation: loader-bail 0.01s 9s forwards;
+}
+.loader.is-done {
+  transform: translateY(-102%);
+  border-radius: 0 0 50% 50% / 0 0 14vh 14vh;
+  pointer-events: none;
+}
+@keyframes loader-bail {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+.loader__swing {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 64px;
+  margin-left: -32px;
+  transform-origin: 50% 0;
+  animation: loader-swing 1.5s ease-in-out infinite alternate;
+  animation-delay: -0.75s;
+}
+@keyframes loader-swing {
+  from {
+    transform: rotate(16deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+.loader__cord {
+  display: block;
+  width: 1.6px;
+  height: 38svh;
+  margin: 0 auto;
+  background: rgba(255, 248, 241, 0.45);
+}
+.loader__tile {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 26%;
+  background: radial-gradient(120% 95% at 28% 18%, #ff8a52 0%, var(--orange) 55%, var(--orange-lo) 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 230, 210, 0.5),
+    0 18px 30px -12px rgba(0, 0, 0, 0.6);
+  color: var(--tile);
+  font: 400 1.45rem/1 var(--display);
+  letter-spacing: -0.05em;
+}
+.loader__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(28px, 6svh);
+  text-align: center;
+  font: 400 1.05rem/1 var(--display);
+  letter-spacing: -0.02em;
+  opacity: 0.85;
+  transition: opacity 400ms ease;
+}
+.loader__name span {
+  font: 600 1rem/1 var(--text);
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+.loader.is-done .loader__name {
+  opacity: 0;
+}
+/* As the curtain lifts, the hero's words settle into place (an extra flourish only: nothing is hidden first). */
+.revealing .pd:first-of-type .pd-stage {
+  animation: hero-in 1300ms var(--ease-out) 150ms backwards;
+}
+@keyframes hero-in {
+  from {
+    transform: translateY(6vh) scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader__swing {
+    animation: none;
+  }
+  .loader {
+    transition: opacity 400ms ease;
+  }
+  .loader.is-done {
+    transform: none;
+    opacity: 0;
+  }
+}
+
 /* ---------- Bar: name and the main action, always readable ---------- */
 
 .bar {

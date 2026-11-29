@@ -18,7 +18,12 @@ export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    // The inline script marks the page as scripted before anything paints, so the loading screen (Loader.jsx) shows
+    // only when JavaScript is there to lift it; without JavaScript there is no loading screen at all.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>{children}</body>
     </html>
   );
