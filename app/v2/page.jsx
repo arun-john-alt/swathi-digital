@@ -1,0 +1,419 @@
+// /v2/: the long-scroll version of Swathi Digital, laid out after legacylinqdigital.com (owner, 30 Nov 2026) and
+// rebuilt for phones first. Our words, our work, our own scenes; their structure and feel.
+// Every section renders complete on the server (readable without JavaScript); V2Motion adds the loader, the
+// scroll scenes and the counters on top. Styles: ./v2.css, every class prefixed lq-.
+import '@fontsource/anton/400.css';
+import '@fontsource/michroma/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/archivo/500.css';
+import '@fontsource/archivo/700.css';
+import './v2.css';
+import V2Motion from '../../components/v2/V2Motion';
+import LqLogo from '../../components/v2/LqLogo';
+import { PhoneScreen, ServiceVisual } from '../../components/v2/Screens';
+import { site } from '../../data/site';
+import { v2 } from '../../data/v2';
+
+const base = process.env.NEXT_PUBLIC_BASE || '';
+const ig = { href: site.contact.href, target: '_blank', rel: 'noopener' };
+
+export const metadata = {
+  title: 'Swathi Digital — websites, ads, Shopify and AI that bring in orders',
+  description: v2.hero.text,
+};
+
+function Kicker({ children, light = false }) {
+  return <p className={`lq-kicker${light ? ' lq-kicker--light' : ''}`}>{children}</p>;
+}
+
+// A two-line section title: the second line in the accent colour.
+function Title({ lines, light = false, id }) {
+  return (
+    <h2 id={id} className={`lq-h2${light ? ' lq-h2--light' : ''}`} data-lq-in>
+      {lines.map((l, i) => (
+        <span key={i} className={`lq-line${i === lines.length - 1 && lines.length > 1 ? ' lq-accent' : ''}`}>
+          <span>{l}</span>
+        </span>
+      ))}
+    </h2>
+  );
+}
+
+function Phone({ screen, className = '' }) {
+  return (
+    <div className={`lq-phone ${className}`} aria-hidden="true">
+      <div className="lq-phone__notch" />
+      <div className="lq-phone__screen">
+        <PhoneScreen kind={screen} base={base} />
+      </div>
+    </div>
+  );
+}
+
+export default function V2() {
+  const arc = site.work;
+  return (
+    <div className="lq" id="top">
+      <V2Motion />
+
+      {/* Loader: a rolling counter while the hero's pictures arrive (V2Motion lifts it). */}
+      <div className="lq-loader" aria-hidden="true">
+        <div className="lq-loader__count">
+          <span className="lq-loader__digits" data-lq-count>
+            0
+          </span>
+          <span className="lq-loader__pct">%</span>
+        </div>
+        <p className="lq-loader__label">Loading the work</p>
+        <div className="lq-loader__bar">
+          <span />
+        </div>
+      </div>
+
+      <header className="lq-bar">
+        <a className="lq-bar__logo" href="#top" aria-label="Swathi Digital, back to top">
+          <LqLogo />
+        </a>
+        <nav className="lq-nav" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#proof">Proof</a>
+          <a href="#process">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a className="lq-btn lq-btn--accent lq-bar__cta" {...ig}>
+          Message us
+        </a>
+        <details className="lq-menu">
+          <summary aria-label="Menu">
+            <span />
+            <span />
+          </summary>
+          <div className="lq-menu__sheet">
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#proof">Proof</a>
+            <a href="#process">How it works</a>
+            <a href="#faq">FAQ</a>
+            <a className="lq-btn lq-btn--accent" {...ig}>
+              {v2.hero.primary}
+            </a>
+          </div>
+        </details>
+      </header>
+
+      <main>
+        {/* Hero: our live sites orbit over a planet's edge; the headline sits under them. */}
+        <section className="lq-hero" aria-labelledby="lq-hero-title">
+          <div className="lq-hero__sky" aria-hidden="true" />
+          <div className="lq-hero__planet" aria-hidden="true" />
+          <div className="lq-orbit" aria-hidden="true">
+            <div className="lq-orbit__ring">
+              {arc.map((w, i) => (
+                <div className="lq-orbit__card" key={w.slug} style={{ '--n': i, '--of': arc.length }}>
+                  <img src={`${base}/work/${w.slug}/desktop.jpg`} alt="" width="960" height="600" decoding="async" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="lq-hero__copy">
+            <h1 id="lq-hero-title" className="lq-h1">
+              {v2.hero.lines.map((l, i) => (
+                <span key={i} className={`lq-line${i >= v2.hero.accentFrom ? ' lq-accent' : ''}`}>
+                  <span>{l}</span>
+                </span>
+              ))}
+            </h1>
+            <div className="lq-hero__side">
+              <p className="lq-lead">{v2.hero.text}</p>
+              <div className="lq-ctas">
+                <a className="lq-btn lq-btn--accent" {...ig}>
+                  {v2.hero.primary} <span aria-hidden="true">→</span>
+                </a>
+                <a className="lq-btn lq-btn--ghost" href="#work">
+                  {v2.hero.secondary}
+                </a>
+              </div>
+            </div>
+          </div>
+          <p className="lq-scroll" aria-hidden="true">
+            Scroll
+          </p>
+        </section>
+
+        {/* Story: the problem, then the three steps, each with its phone screen. On wide screens one phone stays
+            pinned and changes screen; on phones each step carries its own phone, so no screen is ever empty. */}
+        <section className="lq-story" aria-label={v2.story.kicker}>
+          <div className="lq-story__stage" aria-hidden="true">
+            <div className="lq-phone lq-phone--stage">
+              <div className="lq-phone__notch" />
+              <div className="lq-phone__screen">
+                {v2.story.steps.map((s, i) => (
+                  <div className="lq-stage__screen" data-lq-screen={i} key={s.screen}>
+                    <PhoneScreen kind={s.screen} base={base} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <ol className="lq-story__steps">
+            {v2.story.steps.map((s, i) => (
+              <li className="lq-step" data-lq-step={i} data-lq-in key={s.screen}>
+                <Kicker light>{s.kicker}</Kicker>
+                <h2 className="lq-step__title">{s.title}</h2>
+                <p className="lq-step__text">{s.text}</p>
+                <Phone screen={s.screen} className="lq-phone--inline" />
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Services: four cards that stack as you scroll. */}
+        <section className="lq-services" id="services" aria-labelledby="lq-services-title">
+          <div className="lq-wrap">
+            <Kicker>{v2.services.kicker}</Kicker>
+            <Title lines={v2.services.title} id="lq-services-title" />
+            <p className="lq-intro" data-lq-in>
+              {v2.services.text}
+            </p>
+          </div>
+          <ol className="lq-cards">
+            {v2.services.items.map((s, i) => (
+              <li className={`lq-card lq-card--${i % 2 ? 'light' : 'dark'}`} key={s.n} style={{ '--i': i }} data-lq-play>
+                <div className="lq-card__body">
+                  <p className="lq-card__tag">
+                    {s.n} / {s.tag}
+                  </p>
+                  <h3 className="lq-card__title">{s.title}</h3>
+                  <p className="lq-card__text">{s.text}</p>
+                  <ul className="lq-ticks">
+                    {s.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <a
+                    className={`lq-btn ${i % 2 ? 'lq-btn--ink' : 'lq-btn--accent'}`}
+                    href={s.href}
+                    {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    {s.cta}
+                  </a>
+                </div>
+                <div className="lq-card__visual" aria-hidden="true">
+                  <ServiceVisual kind={s.visual} base={base} work={site.work} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Work: a sideways gallery of the live sites (pinned and scroll-driven on wide screens, a swipe row on
+            phones). */}
+        <section className="lq-work" id="work" aria-labelledby="lq-work-title">
+          <div className="lq-work__pin">
+            <div className="lq-wrap lq-work__head">
+              <div>
+                <Kicker light>{v2.work.kicker}</Kicker>
+                <h2 id="lq-work-title" className="lq-h2 lq-h2--light" data-lq-in>
+                  <span className="lq-line">
+                    <span>{v2.work.title}</span>
+                  </span>
+                </h2>
+              </div>
+              <a className="lq-btn lq-btn--accent" {...ig}>
+                {v2.work.cta}
+              </a>
+            </div>
+            <div className="lq-gallery">
+              <ul className="lq-gallery__track">
+                {site.work.map((w, i) => (
+                  <li className="lq-shot" key={w.slug}>
+                    <a href={w.url} target="_blank" rel="noopener">
+                      <span className="lq-shot__img">
+                        <img
+                          src={`${base}/work/${w.slug}/desktop.jpg`}
+                          alt={`${w.name}, ${w.what.toLowerCase()}`}
+                          width="960"
+                          height="600"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                      <span className="lq-shot__meta">
+                        <span className="lq-shot__name">{w.name}</span>
+                        <span className="lq-shot__what">
+                          {w.type} · {w.what}
+                        </span>
+                        <span className="lq-shot__n">{String(i + 1).padStart(2, '0')}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="lq-gallery__bar" aria-hidden="true">
+                <span />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Proof: our own facts, counting up. */}
+        <section className="lq-proof" id="proof" aria-labelledby="lq-proof-title">
+          <div className="lq-wrap">
+            <Kicker>{v2.proof.kicker}</Kicker>
+            <Title lines={v2.proof.title} id="lq-proof-title" />
+            <p className="lq-intro" data-lq-in>
+              {v2.proof.text}
+            </p>
+            <dl className="lq-facts">
+              {v2.proof.facts.map((f) => (
+                <div className="lq-fact" key={f.label} data-lq-in>
+                  <dt className="lq-fact__label">{f.label}</dt>
+                  <dd className="lq-fact__value">
+                    <span data-lq-num={f.value}>{f.value}</span>
+                    {f.suffix}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {v2.reviews.show && (
+          <section className="lq-reviews" aria-labelledby="lq-reviews-title">
+            <div className="lq-wrap">
+              <Kicker light>{v2.reviews.kicker}</Kicker>
+              <Title lines={v2.reviews.title} light id="lq-reviews-title" />
+              <ul className="lq-quotes">
+                {v2.reviews.items.map((r, i) => (
+                  <li className="lq-quote" key={i} data-lq-in>
+                    <p className="lq-quote__stars" aria-label="5 stars">
+                      ★★★★★
+                    </p>
+                    <blockquote>{r.quote}</blockquote>
+                    <p className="lq-quote__who">
+                      <strong>{r.name}</strong> {r.business}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* How it works: four steps; the picture beside them follows the step on screen. */}
+        <section className="lq-process" id="process" aria-labelledby="lq-process-title">
+          <div className="lq-wrap lq-process__grid">
+            <div>
+              <Kicker>{v2.process.kicker}</Kicker>
+              <Title lines={v2.process.title} id="lq-process-title" />
+              <ol className="lq-psteps">
+                {v2.process.steps.map((s, i) => (
+                  <li className="lq-pstep" data-lq-pstep={i} key={s.title}>
+                    <span className="lq-pstep__n">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3>{s.title}</h3>
+                      <p>{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="lq-process__pic" aria-hidden="true">
+              {v2.process.steps.map((s, i) => (
+                <img
+                  key={s.shot}
+                  data-lq-pic={i}
+                  src={`${base}/work/${s.shot}/desktop.jpg`}
+                  alt=""
+                  width="960"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="lq-faq" id="faq" aria-labelledby="lq-faq-title">
+          <div className="lq-wrap lq-faq__grid">
+            <div>
+              <Kicker>{v2.faq.kicker}</Kicker>
+              <Title lines={v2.faq.title} id="lq-faq-title" />
+              <p className="lq-intro">{v2.faq.text}</p>
+            </div>
+            <div className="lq-qa">
+              {v2.faq.items.map((f) => (
+                <details key={f.q}>
+                  <summary>
+                    {f.q}
+                    <span aria-hidden="true" />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="lq-contact" aria-labelledby="lq-contact-title">
+          <div className="lq-contact__glow" aria-hidden="true" />
+          <div className="lq-wrap lq-contact__grid">
+            <div>
+              <Kicker>{v2.contact.kicker}</Kicker>
+              <Title lines={v2.contact.title} id="lq-contact-title" />
+              <p className="lq-intro">{v2.contact.text}</p>
+              <ul className="lq-dots">
+                {v2.contact.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="lq-dm" data-lq-in>
+              <Phone screen="dm" className="lq-phone--dm" />
+              <a className="lq-btn lq-btn--accent lq-btn--big" {...ig}>
+                {v2.contact.cta} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="lq-foot">
+        <div className="lq-wrap lq-foot__grid">
+          <div>
+            <LqLogo light />
+            <p>{v2.footer.line}</p>
+          </div>
+          <div>
+            <p className="lq-foot__h">Services</p>
+            {v2.services.items.map((s) => (
+              <a key={s.n} href="#services">
+                {s.tag}
+              </a>
+            ))}
+          </div>
+          <div>
+            <p className="lq-foot__h">Get in touch</p>
+            <a {...ig}>Instagram {site.contact.display}</a>
+            <a href={`${base}/`}>The pendulum version</a>
+          </div>
+        </div>
+        <p className="lq-wrap lq-foot__small">
+          © {new Date().getFullYear()} {site.name}
+        </p>
+      </footer>
+
+      {/* Phones: the two actions stay within thumb's reach. */}
+      <div className="lq-dock">
+        <a className="lq-btn lq-btn--ghost" href="#work">
+          Our work
+        </a>
+        <a className="lq-btn lq-btn--accent" {...ig}>
+          Message us
+        </a>
+      </div>
+    </div>
+  );
+}
