@@ -43,9 +43,10 @@ export default function Scenes() {
       const dt = Math.min(0.05, (now - lastT) / 1000) || 0.016;
       lastT = now;
       const y = window.scrollY;
-      const push = Math.max(-5, Math.min(5, ((y - lastY) / dt) * -0.004));
+      // A gentle lean (at most 3 degrees) on a well-damped spring: it settles in one soft overshoot, not a wobble.
+      const push = Math.max(-3, Math.min(3, ((y - lastY) / dt) * -0.0025));
       lastY = y;
-      swayV += ((push - sway) * 60 - swayV * 7) * dt;
+      swayV += ((push - sway) * 40 - swayV * 10) * dt;
       sway += swayV * dt;
       const value = sway.toFixed(2);
       onScreen.forEach((g) => g.style.setProperty('--sway', value));

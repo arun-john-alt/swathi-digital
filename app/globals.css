@@ -482,11 +482,28 @@ a {
   will-change: transform;
   pointer-events: none;
 }
-.pd-tile span {
-  color: var(--orange);
-  font: 400 38cqw/1 var(--display);
-  letter-spacing: -0.05em;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+/* The logo's mark on the weight; its little dot lags behind the swing (--dot from Pendulum.jsx). */
+.pd-mark {
+  display: block;
+  height: 72cqh; /* the tile is a size container (a % height would fall back to auto in its grid row) */
+  width: auto;
+  margin-top: 3cqh;
+  overflow: visible;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+.mark__i {
+  fill: var(--cream);
+}
+.mark__dot line {
+  stroke: var(--cream);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.mark__dot rect {
+  fill: var(--orange);
+}
+.mark__dot {
+  transform: rotate(calc(-9deg + var(--dot, 0deg)));
 }
 /* The ring the cord ties to. */
 .pd-tile::before {
@@ -629,8 +646,10 @@ a {
   transform-origin: 50% 0;
 }
 .motion .svc {
-  /* --sway comes from scrolling (Scenes.jsx); odd cards lean a touch more, so the row doesn't move as one plank. */
+  /* --sway comes from scrolling (Scenes.jsx); later cards lean a touch more, so the row doesn't move as one plank.
+     Each card is its own layer, so the sway only moves pixels instead of redrawing the card every frame. */
   transform: rotate(calc(var(--sway, 0) * (1deg + var(--i) * 0.12deg)));
+  will-change: transform;
 }
 .svc__cord {
   position: absolute;
@@ -703,11 +722,8 @@ a {
   max-width: 44ch;
   color: var(--ink);
 }
-/* A tap or a hover gives the card a little push on its cord. */
-.svc__card:active {
-  transform: rotate(-2.5deg) scale(0.985);
-  transition-duration: 120ms;
-}
+/* A hover gives the card a little push on its cord. (No press effect: the cards aren't links, and on phones a
+   finger scrolling past would tilt them.) */
 @media (hover: hover) {
   .svc__card:hover {
     transform: rotate(-2deg);
@@ -748,11 +764,41 @@ a {
 .work-row::-webkit-scrollbar {
   display: none;
 }
-/* Drifting: no snapping (it would fight the drift), and the ends fade so the loop has no visible seam. */
+/* Drifting (WorkRail.jsx moves the track itself): no native scrolling or snapping to fight it; the page still
+   scrolls up and down over it (pan-y). The ends fade into the ground so the loop has no visible seam (two cheap
+   gradient overlays: a mask on a moving row would repaint every frame). */
 .work-row.is-drifting {
+  position: relative;
+  overflow: hidden;
   scroll-snap-type: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.work-row.is-grabbing {
+  cursor: grabbing;
+}
+.work-row.is-drifting::before,
+.work-row.is-drifting::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: clamp(16px, 5vw, 72px);
+  pointer-events: none;
+}
+.work-row.is-drifting::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--deep), transparent);
+}
+.work-row.is-drifting::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--deep), transparent);
+}
+.is-grabbing .job__card:active {
+  transform: none; /* dragging the row is not pressing a card */
 }
 .work-track {
   list-style: none;
@@ -775,8 +821,9 @@ a {
   transform-origin: 50% 0;
 }
 .is-drifting .job {
-  /* The drift leans every card back a hair, plus the sway from scrolling the page. */
+  /* The sway from scrolling the page (Scenes.jsx). */
   transform: rotate(calc(var(--sway, 0) * 0.8deg));
+  will-change: transform;
 }
 .job__cord {
   position: absolute;
@@ -797,20 +844,14 @@ a {
   border-radius: 50%;
   background: rgba(255, 248, 241, 0.8);
 }
-/* Each card idles on its cord, slowly and out of step with its neighbours. */
+/* Each card leans on its cord with the row's speed (--lean from WorkRail.jsx), a little out of step with its
+   neighbours, so a throw sets them swinging. */
 .job__hang {
   transform-origin: 50% -60px;
 }
 .is-drifting .job__hang {
-  animation: idle-sway 5.2s ease-in-out calc(var(--k) * -1.3s) infinite alternate;
-}
-@keyframes idle-sway {
-  from {
-    transform: rotate(-1.1deg);
-  }
-  to {
-    transform: rotate(1.1deg);
-  }
+  transform: rotate(calc(var(--lean, 0deg) * (0.85 + var(--k) * 0.1)));
+  will-change: transform;
 }
 .job__card {
   display: grid;

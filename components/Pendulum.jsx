@@ -5,6 +5,7 @@
 // visitor drags and flings the weight), so ?t=<ms> in the address freezes it at any moment for checks.
 // Without JavaScript, or with reduced motion, the question and the answer simply sit one above the other.
 import { useEffect, useRef } from 'react';
+import LogoMark from './LogoMark';
 
 // Seconds per full swing on a wide screen. Narrower screens swing faster: there the weight can only travel a short
 // way before it hits the edge, so at the desktop tempo it looked lazy (owner, 30 Nov 2026). A real pendulum does the
@@ -131,6 +132,8 @@ export default function Pendulum({ questions, answer, mark, as: Heading = 'h1', 
       const t = `translate(${cx - S / 2}px, ${cy - S / 2}px) rotate(${-angle}rad)`;
       tile.current.style.width = tile.current.style.height = `${S}px`;
       tile.current.style.transform = t;
+      // The logo's own little dot lags behind the weight's swing, like a pendulum on a pendulum.
+      tile.current.style.setProperty('--dot', `${Math.max(-24, Math.min(24, -vel * 22)).toFixed(1)}deg`);
       shadow.current.style.width = shadow.current.style.height = `${S}px`;
       shadow.current.style.transform = `translate(${cx - S / 2 + S * 0.18}px, ${cy - S / 2 + S * 0.3}px) rotate(${-angle}rad)`;
       grab.current.style.width = grab.current.style.height = `${S * 1.5}px`;
@@ -155,7 +158,7 @@ export default function Pendulum({ questions, answer, mark, as: Heading = 'h1', 
     };
     const load3d = () => {
       import('./tile3d')
-        .then((m) => m.mountTile3D(el, mark))
+        .then((m) => m.mountTile3D(el))
         .then((t) => {
           if (cancelled) return t.dispose();
           t3d = t;
@@ -301,7 +304,7 @@ export default function Pendulum({ questions, answer, mark, as: Heading = 'h1', 
         <circle ref={cordDot} r="3.4" />
       </svg>
       <div ref={tile} className="pd-tile" aria-hidden="true">
-        <span>{mark}</span>
+        <LogoMark className="pd-mark" />
       </div>
       <span ref={grab} className="pd-grab" aria-hidden="true" />
       {children}

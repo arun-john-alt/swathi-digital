@@ -22,6 +22,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { MARK_SVG } from './LogoMark';
 
 const VIEW = 0.8; // half the canvas, in tile widths: room for the ring and for the corners as it turns
 
@@ -41,27 +42,24 @@ function roundedSquare() {
   return s;
 }
 
-// The mark, drawn once the display font is ready so the letters are the real Archivo Black.
-async function faceTexture(mark) {
-  try {
-    await document.fonts.load('400 200px "Archivo Black"');
-  } catch {}
+// The logo's mark on the face (the i with its hanging dot-tile), drawn from the same SVG as the flat weight.
+async function faceTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = '#ff6a2b';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.font = '400 196px "Archivo Black", "Arial Black", sans-serif';
-  if ('letterSpacing' in g) g.letterSpacing = '-10px';
-  g.fillText(mark, 256, 268);
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(MARK_SVG())}`;
+  await img.decode();
+  // The mark's box is 93 x 122: draw it 76% of the face tall, centred.
+  const h = 512 * 0.76, w = (h * 93) / 122;
+  g.drawImage(img, (512 - w) / 2, (512 - h) / 2 + 6, w, h);
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 4;
   return t;
 }
 
-export async function mountTile3D(host, mark) {
+export async function mountTile3D(host) {
   const canvas = document.createElement('canvas');
   canvas.className = 'pd-tile3d';
   canvas.setAttribute('aria-hidden', 'true');
@@ -100,7 +98,7 @@ export async function mountTile3D(host, mark) {
   });
   const tile = new Mesh(body, shell);
 
-  const tex = await faceTexture(mark);
+  const tex = await faceTexture();
   const faceGeo = new PlaneGeometry(0.86, 0.86);
   const faceMat = new MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
   const face = new Mesh(faceGeo, faceMat);
