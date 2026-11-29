@@ -22,7 +22,7 @@ tile `#2a0c03` (the weight), deep `#241008` (dark sections).
    desktop + phone screenshots. No ad results exist: none are shown or claimed.
 4. **How it works.** Four plain steps.
 5. **Close.** "Need something else? We got you." + the contact action.
-Contact: provisional (Instagram @swathi_krithvi) until the owner confirms the agency's own channel.
+Contact: Instagram @swathi_krithvi (confirmed by the owner, 30 Nov 2026).
 
 ## Motion (one idea: things hang and swing)
 - Opening: the pendulum is already swinging at first paint; headline readable from frame one; "Let's talk" tappable at once.

@@ -14,7 +14,7 @@ export const site = {
     { text: 'Need to set up your Shopify?', href: '#services' },
   ],
   tagline: 'Websites · Ads · Shopify',
-  // Provisional until the owner confirms the agency's own channel.
+  // The agency's contact, confirmed by the owner (30 Nov 2026).
   contact: {
     label: "Let's talk",
     href: 'https://www.instagram.com/swathi_krithvi/',
