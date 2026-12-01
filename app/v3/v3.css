@@ -1,0 +1,870 @@
+/* /v3/: the lanyard-pass story. Paper grey, ink and Swathi orange; Bricolage Grotesque and Inter.
+   Phones: the stage on top, the words and the button at the bottom (thumb reach). Laptops: words on the left,
+   the stage filling the right. Every class is prefixed p3-, so the main site's styles stay out of the way. */
+
+body:has(.p3) {
+  background: #ebe8e2;
+  color: #111;
+  overflow-x: clip;
+}
+.p3 {
+  --paper: #ebe8e2;
+  --card: 220px;
+  --ink: #111111;
+  --ink-2: #2a2a2a;
+  --muted: #5d5a55;
+  --accent: #ff6a2b;
+  --accent-ink: #1a0b03;
+  --white: #fffdfa;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0 clamp(16px, 4vw, 48px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--text);
+}
+.p3 * {
+  box-sizing: border-box;
+}
+.p3 a {
+  color: inherit;
+}
+.p3 :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+.p3-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Top bar ---------- */
+.p3-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+.p3-brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 800 1.02rem/1 var(--head);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+/* the brand's small swinging tile */
+.p3-brand i {
+  position: relative;
+  width: 8px;
+  height: 22px;
+  margin-left: 3px;
+  align-self: flex-start;
+  margin-top: 6px;
+  transform-origin: 50% 0;
+  animation: p3-sway 1.3s ease-in-out infinite alternate;
+}
+.p3-brand i::before {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.p3-brand i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+@keyframes p3-sway {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+.p3-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.p3-back {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 0.9rem/1 var(--text);
+  cursor: pointer;
+}
+.p3-count {
+  min-width: 44px;
+  text-align: right;
+  font: 600 0.85rem/1 var(--text);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Stage ---------- */
+/* One fixed height per screen (not "whatever the words leave"), so the passes never jump between steps; the
+   words sit at the bottom and the page scrolls on very short screens instead of cutting the button off. */
+.p3-stage {
+  position: relative;
+  flex: none;
+  min-height: 330px;
+  height: 56svh;
+  max-height: 620px;
+  container-type: size;
+  margin: 0 calc(clamp(16px, 4vw, 48px) * -1);
+  overflow: hidden;
+}
+.p3-cords {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.p3-cord,
+.p3-cord__stitch {
+  fill: none;
+  stroke-linecap: butt;
+}
+.p3-cord {
+  stroke: var(--accent);
+  stroke-width: var(--strap, 10px);
+}
+/* the woven stitching down the middle of the strap */
+.p3-cord__stitch {
+  stroke: #c2410c;
+  stroke-width: 1.4px;
+  stroke-dasharray: 5 4;
+  opacity: 0.8;
+}
+
+/* ---------- Pass ---------- */
+.p3-pass {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: var(--card);
+  height: calc(var(--card) / 0.7);
+  transform-origin: 50% 0;
+  will-change: transform;
+  touch-action: none;
+  cursor: grab;
+  perspective: 900px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.p3-pass.is-held {
+  cursor: grabbing;
+}
+/* the metal clip where the lanyard ties on */
+.p3-pass::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(var(--card) * -0.07);
+  width: calc(var(--card) * 0.09);
+  height: calc(var(--card) * 0.13);
+  translate: -50% 0;
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(90deg, #8d8d8d, #e2e2e2 45%, #9a9a9a);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+/* Before the drop starts, hide the passes (they're placed above the stage anyway). */
+.p3-on:not(.p3-ready) .p3-pass {
+  visibility: hidden;
+}
+.p3-turn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+.p3[data-step='1'] .p3-pass:not(.p3-pass--guest) .p3-turn {
+  transform: rotateY(180deg);
+}
+.p3-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--card) * 0.07);
+  border-radius: calc(var(--card) * 0.07);
+  background: var(--white);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 24px 40px -18px rgba(40, 30, 20, 0.45),
+    0 2px 6px rgba(40, 30, 20, 0.12);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  font-size: calc(var(--card) * 0.052);
+}
+.p3-face--back {
+  transform: rotateY(180deg);
+  background: var(--ink);
+  color: #fff;
+}
+.p3-face__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.7em;
+}
+.p3-face__top b {
+  font: 800 1em/1 var(--head);
+  letter-spacing: -0.01em;
+}
+.p3-face__top small {
+  font-size: 0.85em;
+  opacity: 0.55;
+}
+.p3-photo {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: calc(var(--card) * 0.04);
+  pointer-events: none;
+}
+.p3-face__name {
+  margin-top: 0.55em;
+  font: 800 2.05em/1 var(--head);
+  letter-spacing: -0.03em;
+}
+.p3-face__name--guest {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.p3-face__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4em;
+}
+.p3-face__row small {
+  font-size: 0.95em;
+  color: var(--muted);
+}
+.p3-barcode {
+  display: block;
+  width: 34%;
+  height: 1.5em;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1.5px,
+    transparent 1.5px 3px,
+    currentColor 3px 4px,
+    transparent 4px 6.5px,
+    currentColor 6.5px 9px,
+    transparent 9px 10px
+  );
+  opacity: 0.85;
+}
+.p3-big {
+  margin-top: auto;
+  font: 800 5.4em/0.85 var(--head);
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.p3-big__label {
+  margin-top: 0.25em;
+  font: 800 1.7em/1 var(--head);
+  letter-spacing: -0.02em;
+}
+.p3-face__note {
+  margin-top: auto;
+  padding-top: 0.8em;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+.p3-at {
+  display: grid;
+  place-items: center;
+  flex: 1 1 auto;
+  border-radius: calc(var(--card) * 0.04);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 800 7em/1 var(--head);
+}
+
+/* ---------- Tag and screen (step 3) ---------- */
+.p3-tag,
+.p3-screen,
+.p3-printer {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms ease,
+    visibility 0s linear 400ms;
+}
+.p3[data-step='2'] .p3-tag,
+.p3[data-step='2'] .p3-screen,
+.p3[data-step='3'] .p3-printer {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.p3-tag {
+  z-index: 3;
+  top: 0;
+  right: 9cqw;
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 0;
+}
+.p3-tag__string {
+  width: 1.5px;
+  height: 7cqh;
+  background: var(--ink);
+}
+.p3-tag__string::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.p3-tag__body {
+  display: grid;
+  justify-items: center;
+  padding: 0.6em 1em 0.7em;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  clip-path: polygon(16% 0, 84% 0, 100% 24%, 100% 100%, 0 100%, 0 24%);
+  font-size: clamp(0.72rem, 3.4cqh, 1rem);
+}
+.p3-tag__body small {
+  font: 600 0.8em/1 var(--text);
+}
+.p3-tag__body b {
+  font: 800 2.4em/1 var(--head);
+  letter-spacing: -0.04em;
+}
+.p3-motion[data-step='2'] .p3-tag {
+  animation: p3-tag 1.6s var(--out) 250ms both;
+}
+@keyframes p3-tag {
+  0% {
+    transform: translateY(-120%) rotate(0);
+  }
+  35% {
+    transform: translateY(0) rotate(14deg);
+  }
+  55% {
+    transform: rotate(-9deg);
+  }
+  72% {
+    transform: rotate(5deg);
+  }
+  86% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+.p3-screen {
+  z-index: 2;
+  left: 50%;
+  bottom: 6cqh;
+  width: min(88cqw, 100cqh);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+}
+.p3-screen__glass {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: clamp(6px, 1.6cqw, 12px) solid var(--ink);
+  border-radius: 14px;
+  background: var(--ink-2);
+  box-shadow: 0 30px 50px -26px rgba(40, 30, 20, 0.6);
+  touch-action: manipulation;
+}
+.p3-screen__glass img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 700ms ease,
+    transform 2600ms linear;
+}
+.p3-screen__glass img.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+.p3-screen__stand {
+  width: 18%;
+  height: clamp(10px, 3cqh, 22px);
+  background: linear-gradient(180deg, #2a2a2a, #111);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+.p3-screen__cap {
+  margin-top: 0.5em;
+  font-size: clamp(0.78rem, 3.2cqh, 0.95rem);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.p3-screen__cap b {
+  color: var(--ink);
+}
+/* the roller shutter: slats roll up into the top bar */
+.p3-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  transform-origin: 50% 0;
+  background:
+    repeating-linear-gradient(180deg, var(--accent) 0 14px, #e85a1d 14px 16px, #ff8a52 16px 18px);
+  transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1) 650ms;
+  pointer-events: none;
+}
+.p3-shutter span {
+  position: absolute;
+  left: 46%;
+  bottom: 8px;
+  width: 8%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.p3[data-step='2'] .p3-shutter {
+  transform: scaleY(0);
+}
+
+/* ---------- Printer and tickets (step 4) ---------- */
+.p3-printer {
+  z-index: 2;
+  top: 4cqh;
+  left: 62cqw;
+  width: min(64cqw, 62cqh);
+  translate: -50% 0;
+}
+.p3-printer__body {
+  position: relative;
+  z-index: 2;
+  display: block;
+  height: clamp(14px, 4.6cqh, 30px);
+  border-radius: 10px;
+  background: var(--ink);
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.6);
+}
+.p3-printer__body i {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: #47d16b;
+  box-shadow: 0 0 8px #47d16b;
+}
+.p3-motion[data-step='3'] .p3-printer__body i {
+  animation: p3-blink 0.5s steps(1) 6;
+}
+@keyframes p3-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.p3-tickets {
+  position: relative;
+  margin: -6px 5% 0;
+  padding-top: 6px;
+  display: grid;
+  gap: 1.6cqh;
+  overflow: hidden;
+  /* tall enough for four tickets, sized from the stage height */
+  height: 84cqh;
+}
+.p3-ticket {
+  --th: 18.5cqh;
+  position: relative;
+  display: grid;
+  align-content: end;
+  height: var(--th);
+  padding: 0 1em 0.7em;
+  border-radius: 6px;
+  /* sized from the stage: its height for four tickets, its width so long names stay on one line */
+  font-size: clamp(0.62rem, min(3.1cqh, 3.3cqw), 1.05rem);
+  transform: translateY(calc((var(--t) + 1) * -110%));
+  transition: transform 700ms var(--out);
+  /* the torn, perforated top edge */
+  -webkit-mask: radial-gradient(circle 4px at 50% 0, transparent 98%, #000 100%) 0 0 / 12px 100% repeat-x;
+  mask: radial-gradient(circle 4px at 50% 0, transparent 98%, #000 100%) 0 0 / 12px 100% repeat-x;
+}
+.p3-ticket b {
+  font: 800 1.55em/1 var(--head);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.p3-ticket small {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+.p3-ticket .p3-barcode {
+  position: absolute;
+  right: 1em;
+  top: 0.8em;
+  width: 28%;
+  height: 1.2em;
+}
+.p3-ticket--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.p3-ticket--paper {
+  background: var(--white);
+}
+.p3-ticket--ink {
+  background: var(--ink);
+  color: #fff;
+}
+.p3[data-step='3'] .p3-ticket {
+  transform: none;
+  transition-delay: calc(500ms + var(--t) * 520ms);
+}
+/* leaving: the tickets fall out of the bottom with a tumble */
+.p3-motion[data-step='4'] .p3-printer {
+  opacity: 1;
+  visibility: hidden;
+  transition: visibility 0s linear 900ms;
+}
+.p3-motion[data-step='4'] .p3-printer__body {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.p3-motion[data-step='4'] .p3-tickets {
+  overflow: visible;
+}
+.p3-motion[data-step='4'] .p3-ticket {
+  transform: translateY(120cqh) rotate(calc((var(--t) - 1.5) * 14deg));
+  transition: transform 900ms cubic-bezier(0.5, 0, 0.9, 0.5) calc(var(--t) * 60ms);
+}
+
+/* ---------- Copy ---------- */
+.p3-copy {
+  position: relative;
+  z-index: 5;
+  margin-top: auto;
+  padding: 18px 0 max(18px, env(safe-area-inset-bottom));
+}
+.p3-title {
+  margin: 0;
+  font: 800 clamp(2rem, 9vw, 2.6rem) / 1 var(--head);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.p3-line {
+  margin: 10px 0 0;
+  max-width: 34rem;
+  color: var(--muted);
+}
+.p3-motion .p3-now > * {
+  animation: p3-rise 600ms var(--out) both;
+}
+.p3-motion .p3-now > .p3-line {
+  animation-delay: 80ms;
+}
+@keyframes p3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.p3-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 18px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 1rem/1 var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--out),
+    background-color 200ms ease;
+}
+.p3 a.p3-btn {
+  color: #fff;
+}
+.p3-btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .p3-btn:hover {
+    background: #2b2b2b;
+  }
+}
+.p3-form {
+  display: grid;
+}
+.p3-field input {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 1.5px solid #d6d2ca;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1rem/1 var(--text);
+}
+.p3-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.p3-form .p3-btn {
+  margin-top: 10px;
+}
+.p3-note {
+  margin: 8px 0 0;
+  min-height: 1.5em;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.p3-dots {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.p3-dots li {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #cbc6bc;
+  transition:
+    width 400ms var(--out),
+    background-color 300ms ease;
+}
+.p3-dots li.is-done {
+  background: var(--ink);
+}
+.p3-dots li.is-on {
+  width: 22px;
+  background: var(--accent);
+}
+
+/* Without JavaScript: no stage, every step's words in order, one way to get in touch. */
+.p3-all {
+  display: none;
+}
+.p3:not(.p3-on) .p3-stage,
+.p3:not(.p3-on) .p3-now,
+.p3:not(.p3-on) .p3-copy > .p3-btn,
+.p3:not(.p3-on) .p3-form,
+.p3:not(.p3-on) .p3-dots,
+.p3:not(.p3-on) .p3-nav {
+  display: none;
+}
+.p3:not(.p3-on) .p3-all {
+  display: grid;
+  gap: 28px;
+  padding: 32px 0;
+}
+.p3-all h2 {
+  margin: 0;
+  font: 800 2rem/1 var(--head);
+  letter-spacing: -0.03em;
+}
+.p3-all p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Tablets ---------- */
+@media (min-width: 760px) {
+  .p3-stage {
+    height: 60svh;
+    max-height: 760px;
+  }
+  .p3-copy {
+    max-width: 560px;
+  }
+  .p3-title {
+    font-size: clamp(2.6rem, 6vw, 3.4rem);
+  }
+  .p3-btn {
+    width: auto;
+    justify-self: start;
+    display: inline-flex;
+  }
+}
+
+/* ---------- Laptops and desktops: words left, stage right ---------- */
+@media (min-width: 1024px) and (min-height: 560px) {
+  .p3 {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.82fr) 1.18fr;
+    grid-template-rows: 1fr;
+    height: 100svh;
+    min-height: 600px;
+    padding: 0 0 0 clamp(32px, 5vw, 88px);
+  }
+  /* the bar floats over both columns, so the stage can use the full height */
+  /* the bar sits over the words column only, so the stage's printer and tag never run into Back and the count */
+  .p3-top {
+    position: absolute;
+    top: 0;
+    left: clamp(32px, 5vw, 88px);
+    width: calc(41% - clamp(32px, 5vw, 88px));
+    min-height: 72px;
+  }
+  .p3-stage {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    max-height: none;
+    margin: 0;
+  }
+  .p3-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin-top: 0;
+    padding: 0 0 8vh;
+    max-width: 520px;
+  }
+  .p3-title {
+    font-size: clamp(3rem, 4.6vw, 4.8rem);
+    line-height: 0.95;
+  }
+  .p3-line {
+    margin-top: 16px;
+    font-size: 1.125rem;
+  }
+  .p3-btn {
+    margin-top: 28px;
+    min-height: 56px;
+    padding: 0 30px;
+  }
+  .p3-dots {
+    margin-top: 28px;
+  }
+}
+
+/* ---------- Phones held sideways (and other short, wide screens): side by side, compact ---------- */
+@media (orientation: landscape) and (max-height: 559px) and (min-width: 600px) {
+  .p3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    height: 100svh;
+    min-height: 320px;
+    padding: 0 0 0 max(20px, env(safe-area-inset-left));
+  }
+  .p3-top {
+    position: absolute;
+    top: 0;
+    left: max(20px, env(safe-area-inset-left));
+    width: calc(50% - max(20px, env(safe-area-inset-left)) - 12px);
+    min-height: 48px;
+  }
+  .p3-stage {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+  }
+  .p3-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin-top: 0;
+    padding: 48px 0 12px;
+  }
+  .p3-title {
+    font-size: clamp(1.6rem, 7.5svh, 2.4rem);
+  }
+  .p3-line {
+    margin-top: 6px;
+    font-size: 0.92rem;
+  }
+  .p3-btn {
+    margin-top: 12px;
+    min-height: 48px;
+    width: auto;
+    display: inline-flex;
+  }
+  .p3-field input {
+    min-height: 46px;
+    margin-top: 10px;
+  }
+  .p3-dots {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p3-brand i,
+  .p3-tag {
+    animation: none !important;
+  }
+  .p3-turn,
+  .p3-ticket,
+  .p3-shutter,
+  .p3-screen__glass img {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}
