@@ -24,6 +24,9 @@ body:has(.p3) {
   flex-direction: column;
   min-height: 100svh;
   padding: 0 clamp(16px, 4vw, 48px);
+  /* The passes may be dragged anywhere on the page (over the top bar too, like the reference), but never past the
+     page's own edges, so a throw can't make the page scroll sideways. */
+  overflow: clip;
   background: var(--paper);
   color: var(--ink);
   font: 400 1rem/1.5 var(--text);
@@ -138,7 +141,17 @@ body:has(.p3) {
   max-height: 620px;
   container-type: size;
   margin: 0 calc(clamp(16px, 4vw, 48px) * -1);
-  overflow: hidden;
+  /* Not clipped: a dragged pass travels over the top bar and the words; it sits above them (z-index). */
+  overflow: visible;
+  z-index: 6;
+  pointer-events: none;
+}
+/* the stage box itself lets taps through to whatever is under it; its pieces take their own taps */
+.p3-stage > * {
+  pointer-events: auto;
+}
+.p3-cords {
+  pointer-events: none !important;
 }
 .p3-cords {
   position: absolute;

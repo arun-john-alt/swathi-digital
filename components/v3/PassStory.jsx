@@ -73,7 +73,7 @@ export default function PassStory() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) el.classList.add('p3-motion');
 
-    let W = 1, H = 1, cardW = 200, wide = false;
+    let W = 1, H = 1, cardW = 200, wide = false, top = -8; // top: the page's top edge, in stage coordinates
     const bodies = {
       main: { x: 0, y: -400, vx: 0, vy: 0, a: 0, va: 0, s: 1, drag: null, samples: [] },
       guest: { x: 0, y: -400, vx: 0, vy: 0, a: 0, va: 0, s: 0.66, drag: null, samples: [] },
@@ -89,6 +89,7 @@ export default function PassStory() {
       W = st.clientWidth;
       H = st.clientHeight;
       wide = W >= 640;
+      top = -(st.getBoundingClientRect().top - el.getBoundingClientRect().top) - 8;
       // the card's width: as big as fits; 0.7 is its width/height
       cardW = Math.min(W * 0.62, H * 0.8 * 0.7, 420);
       st.style.setProperty('--card', `${cardW.toFixed(1)}px`);
@@ -108,9 +109,10 @@ export default function PassStory() {
       const cord = cordEls[name].current;
       if (!el2 || !cord) return;
       el2.style.transform = `translate3d(${(b.x - cardW / 2).toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.a.toFixed(4)}rad) scale(${b.s.toFixed(3)})`;
-      // The lanyard: from the top edge above the resting spot down to the clip; it sags when there's slack.
+      // The lanyard: from the top of the page (above the top bar, like the reference) down to the clip; it sags
+      // when there's slack.
       const sp = spot(name);
-      const ax = sp.x, ay = -8;
+      const ax = sp.x, ay = top;
       const dx = b.x - ax, dy = b.y - ay;
       const len = Math.hypot(dx, dy) || 1;
       const rest = Math.max(40, sp.y - ay);
@@ -146,7 +148,7 @@ export default function PassStory() {
         }
         b.s += (sp.s - b.s) * Math.min(1, dt * (reduce ? 60 : 7));
         // the card turns to hang along its lanyard, and swings a little past it from the sideways speed
-        const ax = sp.x, ay = -8;
+        const ax = sp.x, ay = top;
         const target = -Math.atan2(b.x - ax, Math.max(30, b.y - ay)) - b.vx * 0.0009;
         if (reduce) b.a = 0;
         else {
