@@ -3,7 +3,6 @@
 // Every section renders complete on the server (readable without JavaScript); V2Motion adds the loader, the
 // scroll scenes and the counters on top. Styles: ./v2.css, every class prefixed lq-.
 import '@fontsource/anton/400.css';
-import '@fontsource/michroma/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/archivo/500.css';
 import '@fontsource/archivo/700.css';
@@ -23,6 +22,8 @@ export const metadata = {
   // its own link preview (WhatsApp, Instagram), instead of the main site's
   openGraph: { title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.', type: 'website' },
   twitter: { card: 'summary', title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.' },
+  // the brand's own tab and home-screen icons (the figure from the logo), not the main site's
+  icons: { icon: `${base}/v2/favicon.svg`, apple: `${base}/v2/apple-touch-icon.png` },
 };
 
 function Kicker({ children, light = false }) {
@@ -61,6 +62,8 @@ export default function V2() {
 
       {/* Loader: a rolling counter while the hero's pictures arrive (V2Motion lifts it). */}
       <div className="lq-loader" aria-hidden="true">
+        {/* the logo plays its opening here: the figure's arms go up */}
+        <LqLogo play className="lq-loader__logo" />
         <div className="lq-loader__count">
           <span className="lq-loader__digits" data-lq-count>
             0
@@ -412,7 +415,7 @@ export default function V2() {
       <footer className="lq-foot">
         <div className="lq-wrap lq-foot__grid">
           <div>
-            <LqLogo light />
+            <LqLogo stacked className="lq-foot__logo" />
             <p>{v2.footer.line}</p>
           </div>
           <div>
