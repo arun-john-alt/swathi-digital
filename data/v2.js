@@ -128,14 +128,17 @@ export const v2 = {
 
   // Off on the live page until real reviews arrive (owner, 30 Nov 2026). The cards below are labelled samples, not
   // anyone's words: replace each with a real review (quote, name, business), then set show to true.
+  // On with placeholders at the owner's request (12 Dec 2026), to be replaced with real reviews. Each card is
+  // marked "Sample" on the page while `sample` is true: they are not anyone's words, so they must not read as real.
+  // To use a real review: put in the quote, name and business, and delete `sample: true` from that item.
   reviews: {
-    show: false,
+    show: true,
     kicker: 'Reviews',
     title: ['What business owners', 'say about us.'],
     items: [
-      { quote: 'Sample review. Replace with a real client quote.', name: 'Client name', business: 'Business' },
-      { quote: 'Sample review. Replace with a real client quote.', name: 'Client name', business: 'Business' },
-      { quote: 'Sample review. Replace with a real client quote.', name: 'Client name', business: 'Business' },
+      { sample: true, quote: 'A client review will go here: what they needed, and what changed after we helped.', name: 'Client name', business: 'Business name' },
+      { sample: true, quote: 'A client review will go here: what they needed, and what changed after we helped.', name: 'Client name', business: 'Business name' },
+      { sample: true, quote: 'A client review will go here: what they needed, and what changed after we helped.', name: 'Client name', business: 'Business name' },
     ],
   },
 

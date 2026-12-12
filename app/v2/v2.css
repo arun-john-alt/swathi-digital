@@ -1460,6 +1460,34 @@ body:has(.lq) {
 .lq-quote blockquote {
   margin: 12px 0;
 }
+.lq-quote__who {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+.lq-quote__who strong {
+  display: block;
+  color: #fff;
+}
+/* a placeholder card: dashed, dimmer, and labelled */
+.lq-quote--sample {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: transparent;
+}
+.lq-quote--sample blockquote {
+  color: rgba(255, 255, 255, 0.6);
+}
+.lq-quote__tag {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 106, 43, 0.16);
+  color: var(--accent);
+  font: 500 0.66rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 @media (min-width: 900px) {
   .lq-quotes {
     grid-template-columns: repeat(3, 1fr);

@@ -310,10 +310,15 @@ export default function V2() {
               <Title lines={v2.reviews.title} light id="lq-reviews-title" />
               <ul className="lq-quotes">
                 {v2.reviews.items.map((r, i) => (
-                  <li className="lq-quote" key={i} data-lq-in>
-                    <p className="lq-quote__stars" aria-label="5 stars">
-                      ★★★★★
-                    </p>
+                  <li className={`lq-quote${r.sample ? ' lq-quote--sample' : ''}`} key={i} data-lq-in>
+                    {/* a placeholder says so, and carries no star rating: nobody gave one */}
+                    {r.sample ? (
+                      <p className="lq-quote__tag">Sample</p>
+                    ) : (
+                      <p className="lq-quote__stars" aria-label="5 stars">
+                        ★★★★★
+                      </p>
+                    )}
                     <blockquote>{r.quote}</blockquote>
                     <p className="lq-quote__who">
                       <strong>{r.name}</strong> {r.business}
