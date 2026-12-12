@@ -24,7 +24,7 @@ function Chat({ compact = false }) {
     ['in', 'Hi! Is the green kurta set available in M?'],
     ['out', 'Yes, M is in stock. Shall I send you the link to order?'],
     ['in', 'Yes please'],
-    ['out', "Here it is. I've also noted your size for next time."],
+    ['out', 'Here it is. Anything else, just ask.'],
   ];
   return (
     <div className={`lq-chat${compact ? ' lq-chat--compact' : ''}`}>

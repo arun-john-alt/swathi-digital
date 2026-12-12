@@ -22,7 +22,12 @@ export default function RootLayout({ children }) {
     // only when JavaScript is there to lift it; without JavaScript there is no loading screen at all.
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* 'js': scripts run here. 'late' (9 s on): whatever was waiting on the main script shows itself anyway. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('late')},9000)",
+          }}
+        />
       </head>
       <body>{children}</body>
     </html>

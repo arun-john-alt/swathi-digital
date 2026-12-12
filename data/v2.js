@@ -50,14 +50,16 @@ export const v2 = {
 
   services: {
     kicker: 'What we do',
-    title: ['Everything your business', 'needs, one team.'],
-    text: 'Pick one, or hand us all of it. The site, the ads, the people who answer your customers and the numbers behind it.',
+    // Wording pass (QA, 12 Dec 2026): each card's paragraph says what you get and its bullets say what it covers
+    // (they used to say the same thing twice), and the services are no longer re-listed in every section.
+    title: ['What we can take', 'off your hands.'],
+    text: 'Pick one, or hand us all of it.',
     items: [
       {
         n: '01',
         tag: 'Websites and stores',
         title: 'Websites that sell',
-        text: 'Shopify stores, WordPress sites and custom websites, made for phones first and built to turn visitors into orders.',
+        text: 'Made for phones first and built to turn visitors into orders, on whichever platform suits your business.',
         points: ['Shopify, WordPress or custom', 'Product pages, carts and enquiry forms', 'Built so Google can find you'],
         cta: 'See the sites we built',
         href: '#work',
@@ -67,8 +69,8 @@ export const v2 = {
         n: '02',
         tag: 'Ads',
         title: 'Ads that bring buyers',
-        text: 'Google, Instagram, Facebook and Myntra ads, set up and looked after, shown to the people who buy from you.',
-        points: ['Google and Meta ads', 'Myntra and marketplace ads', 'Watched and adjusted as they run'],
+        text: 'Set up, watched and adjusted, and shown to the people who buy from you.',
+        points: ['Google Ads', 'Instagram and Facebook ads', 'Myntra and marketplace ads'],
         cta: 'Ask about ads',
         href: site.contact.href,
         visual: 'ads',
@@ -77,7 +79,7 @@ export const v2 = {
         n: '03',
         tag: 'Support teams',
         title: 'People who pick up',
-        text: 'Call support, chat support and backend teams we provide, so customers get answers and orders keep moving while you run the business.',
+        text: 'We provide the people. Your customers get answers and your orders keep moving while you run the business.',
         points: ['Call support team', 'Chat support for DMs and WhatsApp', 'Backend support team'],
         cta: 'Ask about a team',
         href: site.contact.href,
@@ -86,9 +88,9 @@ export const v2 = {
       {
         n: '04',
         tag: 'P&L management',
-        title: 'Numbers you can trust',
-        text: "We keep your profit and loss in order, so you always know what's coming in, what's going out and what's left.",
-        points: ['Profit and loss kept up to date', 'Costs tracked against sales', 'A clear picture of what you make'],
+        title: 'Know what you make',
+        text: "We keep your profit and loss in order, so you can see what came in, what went out and what's left.",
+        points: ['Profit and loss kept up to date', 'Costs tracked against sales'],
         cta: 'Ask about P&L',
         href: site.contact.href,
         visual: 'pnl',
@@ -113,13 +115,14 @@ export const v2 = {
   work: { kicker: 'The work', title: 'Websites we built.', cta: 'Message us about yours' },
 
   proof: {
-    kicker: 'Proof',
-    title: ['We count orders,', 'not likes.'],
-    text: 'We judge our work by the enquiries and sales it brings in, not by how it looks in a portfolio.',
+    // The old headline ("We count orders, not likes") promised orders and then showed other numbers.
+    kicker: 'Track record',
+    title: ["What we've done", 'so far.'],
+    text: 'The sites above are a few of them.',
     facts: [
       { value: 8, suffix: '+', label: 'Years in the business' },
       { value: 100, suffix: '+', label: 'Websites made' },
-      { value: 10, suffix: '', label: 'Services, one team' },
+      { value: 10, suffix: '', label: 'Services under one roof' },
     ],
   },
 
@@ -140,7 +143,7 @@ export const v2 = {
     kicker: 'How it works',
     title: ['From first message', 'to more customers.'],
     steps: [
-      { title: 'Free chat', text: 'Send us a message. We look at what you have and tell you honestly what would help.', shot: 'kattam' },
+      { title: 'Free chat', text: "Send us a message. We look at what you have and tell you what would help, and what wouldn't.", shot: 'kattam' },
       { title: 'Fixed plan', text: 'What we build, run or staff, how long it takes and the price, agreed before any work starts.', shot: 'mira-by-shilpa' },
       { title: 'We set it up', text: 'The site, the ads or the team, set up while you watch and tell us what to change.', shot: 'the-purple-passion' },
       { title: 'You grow', text: 'We keep it running for you, or hand it over with a short walkthrough. Your choice.', shot: 'ramya-shiva' },
@@ -153,8 +156,8 @@ export const v2 = {
     text: 'Still wondering about something? Ask us in a message. No sales pitch.',
     items: [
       {
-        q: 'What does The Extra Hands do?',
-        a: 'We build websites (Shopify, WordPress or custom), run Google, Meta and Myntra ads, provide call, chat and backend support teams, and manage your profit and loss.',
+        q: 'Can I start with just one service?',
+        a: 'Yes. Start with one thing, a website or your ads, and add the rest when you need it.',
       },
       {
         q: 'Who do you work with?',
@@ -164,8 +167,7 @@ export const v2 = {
         q: 'Do you provide people for support?',
         a: 'Yes. We provide call support, chat support and backend teams, so your customers get answers and your orders keep moving without you doing it all.',
       },
-      { q: 'How much does it cost?', a: 'It depends on what you need. You get a fixed price before any work starts, so there are no surprises.' },
-      { q: 'How long does it take to start?', a: 'It depends on the size of the job. The timeline is part of the plan we agree before we start.' },
+      { q: 'What does it cost, and how long does it take?', a: 'Both depend on the job. You get a fixed price and a timeline before any work starts.' },
       { q: 'How do I get started?', a: `Message us on Instagram at ${site.contact.display}. Tell us what you sell and what you need a hand with.` },
     ],
   },
@@ -174,11 +176,11 @@ export const v2 = {
     kicker: 'Free first chat',
     title: ["Let's get your", 'phone buzzing.'],
     text: "Send us a message on Instagram. Tell us what you sell and what you need a hand with, and we'll tell you how we'd help.",
-    points: ['A fixed price before work starts', 'Websites, ads, support teams and P&L in one place', 'Real people, not bots'],
+    points: ['A fixed price before work starts', 'Start with one thing, add more later', 'Real people, not bots'],
     cta: `Message ${site.contact.display}`,
   },
 
   footer: {
-    line: 'Websites, ads, support teams and P&L management. The extra hands your business needs. Made in Tamil Nadu.',
+    line: 'The extra hands your business needs. Made in Tamil Nadu.',
   },
 };

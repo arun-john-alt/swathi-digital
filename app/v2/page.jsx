@@ -80,7 +80,7 @@ export default function V2() {
         <nav className="lq-nav" aria-label="Main">
           <a href="#services">Services</a>
           <a href="#work">Work</a>
-          <a href="#proof">Proof</a>
+          <a href="#proof">Track record</a>
           <a href="#process">How it works</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -95,7 +95,7 @@ export default function V2() {
           <div className="lq-menu__sheet">
             <a href="#services">Services</a>
             <a href="#work">Work</a>
-            <a href="#proof">Proof</a>
+            <a href="#proof">Track record</a>
             <a href="#process">How it works</a>
             <a href="#faq">FAQ</a>
             <a className="lq-btn lq-btn--accent" {...ig}>
@@ -114,7 +114,10 @@ export default function V2() {
             <div className="lq-orbit__ring">
               {arc.map((w, i) => (
                 <div className="lq-orbit__card" key={w.slug} style={{ '--n': i, '--of': arc.length }}>
-                  <img src={`${base}/work/${w.slug}/desktop.jpg`} alt="" width="960" height="600" decoding="async" />
+                  {/* small thumbnails (440 px, ~20 KB each) at low priority: the cards are drawn ≤ 220 px wide, and
+                      the page's script should win the connection (QA, 12 Dec 2026: the full shots made a slow
+                      phone wait ~20 s) */}
+                  <img src={`${base}/work/${w.slug}/thumb.jpg`} alt="" width="440" height="275" decoding="async" fetchPriority="low" />
                 </div>
               ))}
             </div>
@@ -418,7 +421,6 @@ export default function V2() {
           <div>
             <p className="lq-foot__h">Get in touch</p>
             <a {...ig}>Instagram {site.contact.display}</a>
-            <a href={`${base}/`}>The pendulum version</a>
           </div>
         </div>
         <p className="lq-wrap lq-foot__small">

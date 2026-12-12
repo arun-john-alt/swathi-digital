@@ -257,6 +257,13 @@ body:has(.lq) {
 .lq-loaded .lq-loader {
   transform: translateY(-101%);
 }
+/* While the loader covers the page, don't lay out or paint what's under it: a slow phone gets to the lift sooner
+   (QA, 12 Dec 2026). 'late' (set by the inline script after 9 s) undoes it if the main script never arrives; without
+   JavaScript there's no 'js' class and nothing is ever skipped. */
+.js:not(.late) .lq:not(.lq-loaded) main,
+.js:not(.late) .lq:not(.lq-loaded) .lq-foot {
+  content-visibility: hidden;
+}
 @keyframes lq-bail {
   to {
     visibility: hidden;
@@ -294,6 +301,13 @@ body:has(.lq) {
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
+  /* moves from the first paint, before any script: V2Motion takes over from wherever it has got to */
+  animation: lq-creep 9s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+}
+@keyframes lq-creep {
+  to {
+    transform: scaleX(0.7);
+  }
 }
 
 /* ---------- Header ---------- */

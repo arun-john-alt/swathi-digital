@@ -35,12 +35,24 @@ export default function V2Motion() {
     const bump = () => (loaded = Math.min(total, loaded + 1));
     imgs.forEach((im) => (im.complete ? bump() : im.addEventListener('load', bump, { once: true }) || im.addEventListener('error', bump, { once: true })));
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(bump);
-    const t0 = performance.now();
+    // Time counts from when the page opened, not from when this script arrived: on a slow phone the script lands
+    // seconds in, and the loader (visible from the first paint) has already been up that long.
+    const t0 = 0;
     let shown = 0, lraf = 0, lifted = false;
+    // Until now a CSS animation has been creeping the bar along (so a slow phone never sees it frozen): carry on
+    // from wherever it has reached.
+    if (bar) {
+      const m = new DOMMatrixReadOnly(getComputedStyle(bar).transform);
+      shown = Math.max(0, Math.min(70, m.a * 100));
+      bar.style.animation = 'none';
+      bar.style.transform = `scaleX(${shown / 100})`;
+    }
     const lift = () => {
       if (lifted) return;
       lifted = true;
       root.classList.add('lq-loaded');
+      // the page under the loader was skipped until now (v2.css): measure the gallery and cards once it's laid out
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
       setTimeout(() => loader && (loader.style.display = 'none'), 1400);
     };
     if (reduce || !loader) lift();
