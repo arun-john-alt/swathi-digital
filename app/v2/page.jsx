@@ -15,7 +15,8 @@ import { site } from '../../data/site';
 import { v2 } from '../../data/v2';
 
 const base = process.env.NEXT_PUBLIC_BASE || '';
-const SITE = 'https://arun-john-alt.github.io/swathi-digital'; // where the site is published
+const SITE = process.env.NEXT_PUBLIC_SITE; // where the site is published (next.config.mjs)
+const HERE = `${SITE}${process.env.NEXT_PUBLIC_XH_PATH}`; // this page's own address there
 const ig = { href: site.contact.href, target: '_blank', rel: 'noopener' };
 
 export const metadata = {
@@ -23,10 +24,10 @@ export const metadata = {
   description: v2.hero.text,
   // its own link preview (WhatsApp, Instagram), instead of the main site's
   // The picture (scripts/make-og-image.py) needs a full address: WhatsApp and Instagram don't follow relative ones.
-  // When the site moves to its own domain, change SITE below.
+  // When the site moves to its own domain, change NEXT_PUBLIC_SITE in next.config.mjs.
   openGraph: {
     title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.', type: 'website',
-    siteName: 'The Extra Hands', url: `${SITE}/v2/`,
+    siteName: 'The Extra Hands', url: HERE,
     images: [{ url: `${SITE}/v2/og.jpg`, width: 1200, height: 630, type: 'image/jpeg', alt: 'The Extra Hands: websites, ads and the extra hands to run it all.' }],
   },
   twitter: { card: 'summary_large_image', title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.', images: [`${SITE}/v2/og.jpg`] },

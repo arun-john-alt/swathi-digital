@@ -1,5 +1,6 @@
 # Builds the static site (Next.js export to out/) and publishes it to GitHub Pages on every push to main.
-# Live at https://arun-john-alt.github.io/swathi-digital/
+# Live at https://arun-john-alt.github.io/swathi-digital/ (all versions) and, from the same code pushed to
+# theextrahands/theextrahands.github.io, at https://theextrahands.github.io/ (The Extra Hands alone).
 name: Deploy to GitHub Pages
 
 on:
@@ -26,9 +27,13 @@ jobs:
           node-version: 22.23.4
           cache: npm
       - run: npm ci
+      # In the "theextrahands" organisation's copy of this repository, The Extra Hands page is the home page.
+      - if: github.repository_owner == 'theextrahands'
+        run: node scripts/use-extra-hands-home.mjs
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+          SITE_MODE: ${{ github.repository_owner == 'theextrahands' && 'extrahands' || '' }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
