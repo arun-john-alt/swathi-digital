@@ -10,6 +10,7 @@ import './v2.css';
 import V2Motion from '../../components/v2/V2Motion';
 import LqLogo from '../../components/v2/LqLogo';
 import { PhoneScreen, ServiceVisual } from '../../components/v2/Screens';
+import { film } from '../../data/film';
 import { site } from '../../data/site';
 import { v2 } from '../../data/v2';
 
@@ -50,6 +51,35 @@ function Phone({ screen, className = '' }) {
       <div className="lq-phone__screen">
         <PhoneScreen kind={screen} base={base} />
       </div>
+    </div>
+  );
+}
+
+// The film's frame in the hero: a phone for the portrait cut; a wide screen for the 16:9 cut (laptops), once that
+// file exists. Each is one button that opens the film with sound.
+function Film({ wide = false }) {
+  const f = wide ? '-wide' : '';
+  return (
+    <div className={`lq-film ${wide ? 'lq-film--wide' : 'lq-film--tall'}`}>
+      <button type="button" className="lq-film__phone" data-lq-film-open aria-label="Watch our 30-second film with sound">
+        {!wide && <span className="lq-phone__notch" aria-hidden="true" />}
+        <span className="lq-film__screen">
+          <img
+            src={`${base}/v2/film/poster${f}.jpg`}
+            alt=""
+            width={wide ? 960 : 540}
+            height={wide ? 540 : 960}
+            decoding="async"
+            loading="lazy"
+          />
+          {/* lazy: the frame that isn't showing on this screen (phone vs wide) never downloads its still */}
+          <video muted loop playsInline preload="none" data-src={`${base}/v2/film/hero${f}.mp4`} aria-hidden="true" tabIndex={-1} />
+        </span>
+        <span className="lq-film__chip" aria-hidden="true">
+          <i />
+          Watch with sound
+        </span>
+      </button>
     </div>
   );
 }
@@ -110,7 +140,7 @@ export default function V2() {
 
       <main>
         {/* Hero: our live sites orbit over a planet's edge; the headline sits under them. */}
-        <section className="lq-hero" aria-labelledby="lq-hero-title">
+        <section className={`lq-hero${film.wide ? ' lq-hero--wide' : ''}`} aria-labelledby="lq-hero-title">
           <div className="lq-hero__sky" aria-hidden="true" />
           <div className="lq-hero__planet" aria-hidden="true" />
           <div className="lq-orbit" aria-hidden="true">
@@ -125,6 +155,10 @@ export default function V2() {
               ))}
             </div>
           </div>
+          {/* The brand film, playing silently in a phone at the centre of the orbit (V2Motion starts it once the
+              page is ready; scripts/make-hero-video.py makes the web copies). Tapping it opens the film with sound. */}
+          <Film />
+          {film.wide && <Film wide />}
           <div className="lq-hero__copy">
             <h1 id="lq-hero-title" className="lq-h1">
               {v2.hero.lines.map((l, i) => (
@@ -435,6 +469,22 @@ export default function V2() {
           © {new Date().getFullYear()} {v2.brand.name}
         </p>
       </footer>
+
+      {/* The film with sound, opened from the hero's phone. */}
+      <div className="lq-player" role="dialog" aria-modal="true" aria-label="The Extra Hands film" hidden>
+        <button type="button" className="lq-player__close" data-lq-film-close aria-label="Close the film">
+          <span aria-hidden="true">×</span>
+        </button>
+        <video
+          controls
+          playsInline
+          preload="none"
+          data-src={`${base}/v2/film/full.mp4`}
+          data-poster={`${base}/v2/film/poster.jpg`}
+          data-src-wide={film.wide ? `${base}/v2/film/full-wide.mp4` : undefined}
+          data-poster-wide={film.wide ? `${base}/v2/film/poster-wide.jpg` : undefined}
+        />
+      </div>
 
       {/* Phones: the two actions stay within thumb's reach. */}
       <div className="lq-dock">

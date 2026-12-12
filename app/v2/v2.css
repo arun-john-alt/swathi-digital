@@ -450,11 +450,11 @@ body:has(.lq) {
     radial-gradient(120% 70% at 50% 0%, #e4ecf7 0%, #d3dfef 55%, #e9eff8 80%, #f7f9fc 100%);
 }
 /* The art: a light planet rising from the bottom of the art area, our sites orbiting around it. */
-.lq-orbit,
-.lq-hero__planet {
-  --r: min(62vw, 260px); /* orbit radius */
+.lq-hero {
+  --fh: clamp(190px, 29svh, 300px); /* the film phone's height */
+  --r: min(47vw, 190px); /* orbit radius: the sites pass either side of the phone */
   --cx: 50%;
-  --cy: 40svh; /* orbit centre: the planet's centre (phones: high, so the headline sits right under the orbit) */
+  --cy: calc(78px + var(--fh) / 2); /* orbit centre = the phone's centre, just under the header */
 }
 /* A pale planet with a lit top, a soft blue limb and an orange dawn along its edge. */
 .lq-hero__planet {
@@ -495,7 +495,7 @@ body:has(.lq) {
   }
 }
 .lq-orbit__card {
-  --w: clamp(112px, 34vw, 220px);
+  --w: clamp(96px, 30vw, 220px);
   position: absolute;
   left: calc(var(--w) / -2);
   top: calc(var(--w) * -0.31);
@@ -528,39 +528,43 @@ body:has(.lq) {
     min-height: 0;
   }
   .lq-hero__copy {
-    padding-top: calc(40svh - 64px - 34px);
+    padding-top: calc(var(--fh) + 14px + 30px);
     margin-top: 0;
   }
   .lq-hero__copy::before {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 40px 0 0;
-    background: linear-gradient(180deg, rgba(247, 249, 252, 0) 0%, rgba(247, 249, 252, 0.92) 22%, #f7f9fc 100%);
+    inset: calc(var(--fh) * 0.72) 0 0;
+    background: linear-gradient(180deg, rgba(247, 249, 252, 0) 0%, rgba(247, 249, 252, 0.92) 26%, #f7f9fc 100%);
   }
 }
 @media (min-width: 1024px) {
-  .lq-orbit,
-  .lq-hero__planet {
-    --r: min(36vw, 560px);
-    --cy: 60svh;
+  .lq-hero {
+    --fh: min(68svh, 600px);
+    --r: min(27vw, 400px);
+    --cx: 72%;
+    --cy: calc(64px + (100svh - 64px) / 2);
   }
   .lq-orbit__card {
-    --w: clamp(170px, 14vw, 240px);
+    --w: clamp(150px, 12.5vw, 220px);
   }
   .lq-hero__copy {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    align-items: end;
-    gap: 48px;
-    padding-bottom: 56px;
+    max-width: 58%;
+    padding-bottom: 64px;
+  }
+  .lq-hero .lq-h1 {
+    font-size: clamp(4rem, 7.1vw, 7.4rem);
+  }
+  .lq-hero__side {
+    margin-top: 22px;
   }
   .lq-hero__copy::before {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: -60px 0 0;
-    background: linear-gradient(180deg, rgba(247, 249, 252, 0), rgba(247, 249, 252, 0.94) 45%);
+    inset: -60px -80% 0 0;
+    background: linear-gradient(180deg, rgba(247, 249, 252, 0), rgba(247, 249, 252, 0.9) 60%);
   }
   .lq-scroll {
     display: block;
@@ -573,6 +577,222 @@ body:has(.lq) {
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+}
+
+/* ---------- The film in the hero ----------
+   A phone at the centre of the orbit plays the brand film silently, on a loop; the live sites circle it. The film
+   is dark and loud by design, so it lives inside the page's own navy phone frame and the hero stays light. A chip on
+   the phone says it can be watched with sound; the whole phone is the button. */
+.lq-film {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  height: var(--fh);
+  aspect-ratio: 9 / 18.6;
+  translate: -50% -50%;
+  z-index: 2; /* above the text block, whose top padding would otherwise swallow the tap */
+}
+/* Two cuts of the film (owner, 12 Dec 2026): the portrait one in a phone for portrait screens, and a 16:9 one in
+   a wide screen frame for landscape screens (laptops). The wide frame exists only once the 16:9 file has been
+   made (data/film.js, written by scripts/make-hero-video.py); until then laptops show the phone too. */
+.lq-film--wide {
+  display: none;
+  height: auto;
+  width: var(--fw);
+  aspect-ratio: 16 / 9.5;
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  .lq-hero--wide {
+    --fw: min(45vw, 680px);
+    --r: min(30vw, 450px);
+    --cx: 71%;
+  }
+  .lq-hero--wide .lq-film--wide {
+    display: block;
+  }
+  .lq-hero--wide .lq-film--tall {
+    display: none;
+  }
+  .lq-hero--wide .lq-hero__copy {
+    max-width: 46%;
+  }
+  .lq-hero--wide .lq-h1 {
+    font-size: clamp(3.6rem, 6.4vw, 6.8rem);
+  }
+}
+.lq-film--wide .lq-film__phone {
+  padding: clamp(6px, 1.3cqw, 10px);
+  border-radius: clamp(12px, 3.2cqw, 20px);
+}
+.lq-film--wide .lq-film__screen {
+  border-radius: clamp(7px, 2cqw, 12px);
+}
+.lq-film__phone {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: clamp(5px, 1.9cqw, 9px);
+  border: 0;
+  border-radius: clamp(20px, 13%, 38px) / clamp(20px, 6.3%, 38px);
+  background: #05080f;
+  box-shadow:
+    0 0 0 1.5px #2a3650,
+    0 34px 60px -26px rgba(11, 21, 38, 0.75);
+  cursor: pointer;
+  transition: transform 300ms var(--out);
+}
+.lq-film {
+  container-type: inline-size;
+}
+.lq-film__phone:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) {
+  .lq-film__phone:hover {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+}
+.lq-film .lq-phone__notch {
+  top: 5%;
+  width: 30%;
+  height: 3.4%;
+}
+.lq-film__screen {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(16px, 11%, 30px) / clamp(16px, 5.4%, 30px);
+  background: #09070f;
+}
+.lq-film__screen img,
+.lq-film__screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lq-film__screen video {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.lq-film.is-playing .lq-film__screen video {
+  opacity: 1;
+}
+.lq-film__chip {
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px 8px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 10px 22px -10px rgba(11, 21, 38, 0.55), 0 0 0 1px var(--line);
+  font: 700 0.72rem/1 var(--body);
+  white-space: nowrap;
+}
+/* the play mark, with a slow ring so the eye finds it */
+.lq-film__chip i {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.lq-film__chip i::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 4.5px;
+  border-left: 5.5px solid var(--on-accent);
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+}
+.lq-motion .lq-film__chip i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--accent);
+  animation: lq-ring 2.4s ease-out infinite;
+}
+@keyframes lq-ring {
+  0% {
+    opacity: 0.8;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+.lq-motion .lq-film {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.lq-motion.lq-loaded .lq-film {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 900ms ease 250ms,
+    transform 1100ms var(--out) 250ms;
+}
+@media (min-width: 1024px) {
+  .lq-film__chip {
+    bottom: -19px;
+    padding: 10px 16px 10px 11px;
+    font-size: 0.82rem;
+  }
+}
+
+/* The film with sound: a full-screen player over the page. */
+.lq-player {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 56px 16px 24px;
+  background: rgba(5, 8, 15, 0.94);
+}
+.lq-player[hidden] {
+  display: none;
+}
+.lq-player video {
+  max-width: 100%;
+  max-height: 86svh;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  background: #000;
+}
+.lq-player__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 400 1.7rem/1 var(--body);
+  cursor: pointer;
+}
+.lq-motion .lq-player:not([hidden]) {
+  animation: lq-fade 250ms ease;
+}
+@keyframes lq-fade {
+  from {
+    opacity: 0;
   }
 }
 
@@ -1952,6 +2172,7 @@ body:has(.lq) {
 @media (prefers-reduced-motion: reduce) {
   .lq-logo--play .xh-arms,
   .lq-logo--play .xh-head,
+  .lq-film__chip i::after,
   .lq-orbit__ring,
   .lq-search__caret,
   .lq-msg--typing span {

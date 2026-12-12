@@ -39,6 +39,7 @@ export default function V2Motion() {
     // seconds in, and the loader (visible from the first paint) has already been up that long.
     const t0 = 0;
     let shown = 0, lraf = 0, lifted = false;
+    let startFilm = null; // set further down, once the film's elements are found
     // Until now a CSS animation has been creeping the bar along (so a slow phone never sees it frozen): carry on
     // from wherever it has reached.
     if (bar) {
@@ -53,6 +54,8 @@ export default function V2Motion() {
       root.classList.add('lq-loaded');
       // the page under the loader was skipped until now (v2.css): measure the gallery and cards once it's laid out
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+      // and only now fetch and start the hero's film
+      setTimeout(() => startFilm?.(), 900);
       setTimeout(() => loader && (loader.style.display = 'none'), 1400);
     };
     if (reduce || !loader) lift();
@@ -76,6 +79,78 @@ export default function V2Motion() {
       lraf = requestAnimationFrame(tick);
     }
     cleanups.push(() => cancelAnimationFrame(lraf));
+
+    // ---------- The film in the hero ----------
+    // The silent loop starts only after the loader has lifted (so it never competes with the page for the
+    // connection), not at all with reduced motion or data saver (the still stays), and pauses when the hero is
+    // off screen. Tapping the phone opens the film with sound in a full-screen player.
+    // Two frames may exist: a phone (portrait cut) and a wide screen (16:9 cut, laptops). CSS shows one of them;
+    // whichever is showing is the one that plays, and the player opens the matching cut.
+    const films = [...root.querySelectorAll('.lq-film')];
+    const showing = () => films.find((f) => f.offsetParent !== null) || films[0];
+    const player = root.querySelector('.lq-player');
+    const full = player?.querySelector('video');
+    const saver = navigator.connection?.saveData;
+    let heroOn = true, playerOpen = false, lastFocus = null;
+    const pauseLoops = () => films.forEach((f) => f.querySelector('video').pause());
+    const playLoop = () => {
+      const f = showing();
+      if (!f || reduce || saver || playerOpen || !heroOn) return;
+      films.forEach((o) => o !== f && o.querySelector('video').pause());
+      const v = f.querySelector('video');
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    };
+    startFilm = playLoop;
+    if (lifted) setTimeout(playLoop, 900); // reduced motion lifts at once, before this point
+    if (films.length) {
+      films.forEach((f) => on(f.querySelector('video'), 'playing', () => f.classList.add('is-playing')));
+      const fio = new IntersectionObserver((entries) => {
+        // the hidden frame never intersects; the hero is on screen if the showing one is
+        const e = entries.find((x) => x.target === showing());
+        if (!e) return;
+        heroOn = e.isIntersecting;
+        if (heroOn) lifted && playLoop();
+        else pauseLoops();
+      });
+      films.forEach((f) => fio.observe(f));
+      cleanups.push(() => fio.disconnect());
+      // turning a tablet, or resizing a window across the breakpoint, swaps the frame
+      on(window, 'resize', () => lifted && playLoop());
+    }
+    const closePlayer = () => {
+      if (!playerOpen) return;
+      playerOpen = false;
+      full.pause();
+      player.hidden = true;
+      document.documentElement.style.overflow = '';
+      lastFocus?.focus?.();
+      playLoop();
+    };
+    if (player && full) {
+      on(root, 'click', (e) => {
+        const opener = e.target.closest('[data-lq-film-open]');
+        if (opener) {
+          lastFocus = document.activeElement;
+          playerOpen = true;
+          pauseLoops();
+          player.hidden = false;
+          document.documentElement.style.overflow = 'hidden';
+          const wide = opener.closest('.lq-film--wide') && full.dataset.srcWide;
+          const src = wide ? full.dataset.srcWide : full.dataset.src;
+          if (full.dataset.now !== src) {
+            full.dataset.now = src;
+            full.poster = wide ? full.dataset.posterWide : full.dataset.poster;
+            full.src = src;
+          }
+          full.currentTime = 0;
+          full.muted = false;
+          full.play().catch(() => {});
+          player.querySelector('[data-lq-film-close]').focus();
+        } else if (e.target.closest('[data-lq-film-close]') || e.target === player) closePlayer();
+      });
+      on(window, 'keydown', (e) => e.key === 'Escape' && closePlayer());
+    }
 
     // ---------- Menu: close after choosing a link ----------
     const menu = root.querySelector('.lq-menu');
