@@ -20,6 +20,9 @@ const ig = { href: site.contact.href, target: '_blank', rel: 'noopener' };
 export const metadata = {
   title: 'The Extra Hands — websites, ads and the team behind your business',
   description: v2.hero.text,
+  // its own link preview (WhatsApp, Instagram), instead of the main site's
+  openGraph: { title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.', type: 'website' },
+  twitter: { card: 'summary', title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.' },
 };
 
 function Kicker({ children, light = false }) {
