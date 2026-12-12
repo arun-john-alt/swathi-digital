@@ -1,4 +1,4 @@
-// /v2/: the long-scroll version of Swathi Digital, laid out after legacylinqdigital.com (owner, 30 Nov 2026) and
+// /v2/: the long-scroll version (brand: The Extra Hands, from 12 Dec 2026), laid out after legacylinqdigital.com (owner, 30 Nov 2026) and
 // rebuilt for phones first. Our words, our work, our own scenes; their structure and feel.
 // Every section renders complete on the server (readable without JavaScript); V2Motion adds the loader, the
 // scroll scenes and the counters on top. Styles: ./v2.css, every class prefixed lq-.
@@ -18,7 +18,7 @@ const base = process.env.NEXT_PUBLIC_BASE || '';
 const ig = { href: site.contact.href, target: '_blank', rel: 'noopener' };
 
 export const metadata = {
-  title: 'Swathi Digital — websites, ads, Shopify and AI that bring in orders',
+  title: 'The Extra Hands — websites, ads and the team behind your business',
   description: v2.hero.text,
 };
 
@@ -71,7 +71,7 @@ export default function V2() {
       </div>
 
       <header className="lq-bar">
-        <a className="lq-bar__logo" href="#top" aria-label="Swathi Digital, back to top">
+        <a className="lq-bar__logo" href="#top" aria-label={`${v2.brand.name}, back to top`}>
           <LqLogo />
         </a>
         <nav className="lq-nav" aria-label="Main">
@@ -401,7 +401,7 @@ export default function V2() {
           </div>
         </div>
         <p className="lq-wrap lq-foot__small">
-          © {new Date().getFullYear()} {site.name}
+          © {new Date().getFullYear()} {v2.brand.name}
         </p>
       </footer>
 

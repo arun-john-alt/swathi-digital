@@ -5,6 +5,9 @@
 import { site } from './site';
 
 export const v2 = {
+  // The agency's new name (owner, 12 Dec 2026). The Instagram contact stays @swathi_krithvi until the owner says
+  // otherwise.
+  brand: { name: 'The Extra Hands', lead: 'The Extra', accent: 'Hands' },
   hero: {
     lines: ['Websites, ads,', 'Shopify and AI', 'that bring in', 'orders.'],
     accentFrom: 3, // lines from this index are in the accent colour
@@ -135,7 +138,7 @@ export const v2 = {
     text: 'Still wondering about something? Ask us in a message. No sales pitch.',
     items: [
       {
-        q: 'What does Swathi Digital do?',
+        q: 'What does The Extra Hands do?',
         a: 'We build websites and Shopify stores, run Google and Meta ads, and set up AI auto-replies and follow-ups, for businesses in Tamil Nadu.',
       },
       {

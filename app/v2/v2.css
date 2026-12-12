@@ -180,6 +180,7 @@ body:has(.lq) {
   gap: 0.55em;
   font: 400 0.95rem/1 'Michroma', var(--body);
   letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
 }

@@ -117,7 +117,7 @@ export function PhoneScreen({ kind, base }) {
         <span className="lq-chat__dot lq-chat__dot--us" />
         <span>
           <strong>swathi_krithvi</strong>
-          <small>Swathi Digital</small>
+          <small>The Extra Hands</small>
         </span>
       </div>
       <div className="lq-chat__body">
