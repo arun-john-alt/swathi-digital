@@ -131,8 +131,9 @@ export const v2 = {
   // On with placeholders at the owner's request (12 Dec 2026), to be replaced with real reviews. Each card is
   // marked "Sample" on the page while `sample` is true: they are not anyone's words, so they must not read as real.
   // To use a real review: put in the quote, name and business, and delete `sample: true` from that item.
+  // Off again (owner, 12 Dec 2026: "remove the placeholder review section, we can include it later").
   reviews: {
-    show: true,
+    show: false,
     kicker: 'Reviews',
     title: ['What business owners', 'say about us.'],
     items: [
