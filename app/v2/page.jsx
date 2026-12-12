@@ -208,6 +208,24 @@ export default function V2() {
               </li>
             ))}
           </ol>
+          {/* The full list, grouped. */}
+          <div className="lq-wrap lq-all" data-lq-in>
+            <h3 className="lq-all__title">{v2.services.allTitle}</h3>
+            <div className="lq-all__groups">
+              {[...new Set(v2.services.all.map((x) => x.group))].map((g) => (
+                <div className="lq-all__group" key={g}>
+                  <p className="lq-all__g">{g}</p>
+                  <ul>
+                    {v2.services.all
+                      .filter((x) => x.group === g)
+                      .map((x) => (
+                        <li key={x.name}>{x.name}</li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Work: a sideways gallery of the live sites (pinned and scroll-driven on wide screens, a swipe row on

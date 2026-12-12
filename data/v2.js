@@ -1,7 +1,9 @@
 // Words for /v2/ (the long-scroll version, laid out after legacylinqdigital.com at the owner's request, 30 Nov 2026).
 // The structure follows that site; every word here is our own and every claim is ours: no copied text, reviews,
-// numbers or pictures. Facts only: "8 years, 50+ websites" is the team's own line (Client Leads sheet, FAQ & replies);
-// the work list and services come from data/site.js and the owner (Websites, Shopify, Google and Meta ads, AI).
+// numbers or pictures.
+// Facts (owner, 12 Dec 2026): 100+ websites; 8 years (the team's own line); websites on Shopify, WordPress or any
+// kind; Google, Meta and Myntra ads; P&L management; backend, call and chat support teams (people they provide).
+// No AI or automation: messages and calls are answered by the support team, never by a bot.
 import { site } from './site';
 
 export const v2 = {
@@ -9,9 +11,9 @@ export const v2 = {
   // otherwise.
   brand: { name: 'The Extra Hands', lead: 'The Extra', accent: 'Hands' },
   hero: {
-    lines: ['Websites, ads,', 'Shopify and AI', 'that bring in', 'orders.'],
-    accentFrom: 3, // lines from this index are in the accent colour
-    text: 'We build the site, set up the store, run the ads and set up AI that answers every message. A small team in Tamil Nadu you can actually talk to.',
+    lines: ['Websites, ads', 'and the extra', 'hands to run', 'it all.'],
+    accentFrom: 2, // lines from this index are in the accent colour
+    text: 'Your website, your ads, your support team and your numbers, handled by one team. You run the business; we take care of the rest.',
     primary: 'Message us on Instagram',
     secondary: 'See the work',
   },
@@ -28,19 +30,19 @@ export const v2 = {
       {
         kicker: 'Step 1 · Get found',
         title: 'We build a site that shows up.',
-        text: 'A fast site made for phones, built so Google can find you and visitors can order or ask in one tap.',
+        text: 'A fast site on Shopify, WordPress or whatever suits you, made for phones and built so Google can find you.',
         screen: 'site',
       },
       {
         kicker: 'Step 2 · Get seen',
         title: 'We put you in front of buyers.',
-        text: 'Ads on Instagram, Facebook and Google, shown to the people most likely to buy from you.',
+        text: 'Ads on Instagram, Facebook, Google and Myntra, shown to the people most likely to buy from you.',
         screen: 'ad',
       },
       {
         kicker: 'Step 3 · Get orders',
-        title: 'Then the messages start coming.',
-        text: 'AI answers DMs and WhatsApp messages at any hour, so no enquiry waits until morning.',
+        title: 'Then our team answers every message.',
+        text: 'Our chat and call support team replies to DMs, WhatsApp messages and calls, so the owner never has to.',
         screen: 'chat',
       },
     ],
@@ -48,49 +50,63 @@ export const v2 = {
 
   services: {
     kicker: 'What we do',
-    title: ['Four ways we bring', 'you more customers.'],
-    text: 'Use one, or run them together. Each is made to turn the right people into enquiries and orders.',
+    title: ['Everything your business', 'needs, one team.'],
+    text: 'Pick one, or hand us all of it. The site, the ads, the people who answer your customers and the numbers behind it.',
     items: [
       {
         n: '01',
-        tag: 'Websites',
+        tag: 'Websites and stores',
         title: 'Websites that sell',
-        text: 'Custom sites that make you look like the best in town and lead every visitor to an order, a call or an enquiry.',
-        points: ['Custom design, made for phones first', 'Order, booking and enquiry forms', 'Built so Google can find you'],
+        text: 'Shopify stores, WordPress sites and custom websites, made for phones first and built to turn visitors into orders.',
+        points: ['Shopify, WordPress or custom', 'Product pages, carts and enquiry forms', 'Built so Google can find you'],
         cta: 'See the sites we built',
         href: '#work',
         visual: 'sites',
       },
       {
         n: '02',
-        tag: 'Shopify stores',
-        title: 'Stores that check out',
-        text: 'Your Shopify store set up from your design: home, collections, product pages and a cart that works on a phone.',
-        points: ['Store design and setup', 'Collections and product pages', 'A checkout that works on phones'],
-        cta: 'See a store we built',
-        href: '#work',
-        visual: 'store',
-      },
-      {
-        n: '03',
-        tag: 'Google and Meta ads',
-        title: 'Ads that fill your inbox',
-        text: 'Instagram, Facebook and Google ads, set up and looked after, aimed at the people who buy from you.',
-        points: ['Ad setup and copy', 'Aimed at the right people and places', 'Watched and adjusted as they run'],
+        tag: 'Ads',
+        title: 'Ads that bring buyers',
+        text: 'Google, Instagram, Facebook and Myntra ads, set up and looked after, shown to the people who buy from you.',
+        points: ['Google and Meta ads', 'Myntra and marketplace ads', 'Watched and adjusted as they run'],
         cta: 'Ask about ads',
         href: site.contact.href,
         visual: 'ads',
       },
       {
-        n: '04',
-        tag: 'AI and automation',
-        title: 'AI that never misses a message',
-        text: 'Auto-replies on WhatsApp and Instagram, a chat assistant on your site, and follow-ups that go out on their own.',
-        points: ['Answers messages any time of day', 'A chat assistant on your website', 'Follow-ups that send themselves'],
-        cta: 'Ask about AI',
+        n: '03',
+        tag: 'Support teams',
+        title: 'People who pick up',
+        text: 'Call support, chat support and backend teams we provide, so customers get answers and orders keep moving while you run the business.',
+        points: ['Call support team', 'Chat support for DMs and WhatsApp', 'Backend support team'],
+        cta: 'Ask about a team',
         href: site.contact.href,
-        visual: 'chat',
+        visual: 'team',
       },
+      {
+        n: '04',
+        tag: 'P&L management',
+        title: 'Numbers you can trust',
+        text: "We keep your profit and loss in order, so you always know what's coming in, what's going out and what's left.",
+        points: ['Profit and loss kept up to date', 'Costs tracked against sales', 'A clear picture of what you make'],
+        cta: 'Ask about P&L',
+        href: site.contact.href,
+        visual: 'pnl',
+      },
+    ],
+    // The full list, shown under the cards.
+    allTitle: 'Everything we do',
+    all: [
+      { name: 'Shopify stores', group: 'Websites' },
+      { name: 'WordPress websites', group: 'Websites' },
+      { name: 'Custom websites', group: 'Websites' },
+      { name: 'Google Ads', group: 'Ads' },
+      { name: 'Instagram and Facebook ads', group: 'Ads' },
+      { name: 'Myntra and marketplace ads', group: 'Ads' },
+      { name: 'Call support team', group: 'Teams' },
+      { name: 'Chat support team', group: 'Teams' },
+      { name: 'Backend support team', group: 'Teams' },
+      { name: 'Profit and loss management', group: 'Numbers' },
     ],
   },
 
@@ -101,10 +117,9 @@ export const v2 = {
     title: ['We count orders,', 'not likes.'],
     text: 'We judge our work by the enquiries and sales it brings in, not by how it looks in a portfolio.',
     facts: [
-      { value: 8, suffix: '+', label: 'Years building websites' },
-      { value: 50, suffix: '+', label: 'Websites made' },
-      { value: site.work.length, suffix: '', label: 'Live sites on this page' },
-      { value: 4, suffix: '', label: 'Services, one team' },
+      { value: 8, suffix: '+', label: 'Years in the business' },
+      { value: 100, suffix: '+', label: 'Websites made' },
+      { value: 10, suffix: '', label: 'Services, one team' },
     ],
   },
 
@@ -126,9 +141,9 @@ export const v2 = {
     title: ['From first message', 'to more customers.'],
     steps: [
       { title: 'Free chat', text: 'Send us a message. We look at what you have and tell you honestly what would help.', shot: 'kattam' },
-      { title: 'Fixed plan', text: 'What gets built or run, how long it takes and the price, agreed before any work starts.', shot: 'mira-by-shilpa' },
-      { title: 'We build it', text: 'You see it as it is made, and tell us what to change.', shot: 'the-purple-passion' },
-      { title: 'You grow', text: 'We launch it and show you how to update it, or we keep looking after it for you.', shot: 'ramya-shiva' },
+      { title: 'Fixed plan', text: 'What we build, run or staff, how long it takes and the price, agreed before any work starts.', shot: 'mira-by-shilpa' },
+      { title: 'We set it up', text: 'The site, the ads or the team, set up while you watch and tell us what to change.', shot: 'the-purple-passion' },
+      { title: 'You grow', text: 'We keep it running for you, or hand it over with a short walkthrough. Your choice.', shot: 'ramya-shiva' },
     ],
   },
 
@@ -139,28 +154,31 @@ export const v2 = {
     items: [
       {
         q: 'What does The Extra Hands do?',
-        a: 'We build websites and Shopify stores, run Google and Meta ads, and set up AI auto-replies and follow-ups, for businesses in Tamil Nadu.',
+        a: 'We build websites (Shopify, WordPress or custom), run Google, Meta and Myntra ads, provide call, chat and backend support teams, and manage your profit and loss.',
       },
       {
         q: 'Who do you work with?',
-        a: 'Shops and brands that sell on Instagram and WhatsApp, and local businesses that want more people to find them. The sites on this page include clothing, jewellery, skin care, travel, make-up and industrial businesses.',
+        a: 'Shops and brands that sell online, and local businesses that want more customers. The sites on this page include clothing, jewellery, skin care, travel, make-up and industrial businesses.',
+      },
+      {
+        q: 'Do you provide people for support?',
+        a: 'Yes. We provide call support, chat support and backend teams, so your customers get answers and your orders keep moving without you doing it all.',
       },
       { q: 'How much does it cost?', a: 'It depends on what you need. You get a fixed price before any work starts, so there are no surprises.' },
-      { q: 'How long does a project take?', a: 'It depends on the size of the job. The timeline is part of the plan we agree before we start.' },
-      { q: 'Can I update the site myself?', a: 'Yes. We show you how in a short walkthrough, or we keep looking after it for you if you prefer.' },
-      { q: 'How do I get started?', a: `Message us on Instagram at ${site.contact.display}. Tell us what you sell and what you want done.` },
+      { q: 'How long does it take to start?', a: 'It depends on the size of the job. The timeline is part of the plan we agree before we start.' },
+      { q: 'How do I get started?', a: `Message us on Instagram at ${site.contact.display}. Tell us what you sell and what you need a hand with.` },
     ],
   },
 
   contact: {
     kicker: 'Free first chat',
     title: ["Let's get your", 'phone buzzing.'],
-    text: "Send us a message on Instagram. Tell us what you sell and what you want done, and we'll tell you what we would do.",
-    points: ['A fixed price before work starts', 'You see the work as it is made', 'Websites, stores, ads and AI in one team'],
+    text: "Send us a message on Instagram. Tell us what you sell and what you need a hand with, and we'll tell you how we'd help.",
+    points: ['A fixed price before work starts', 'Websites, ads, support teams and P&L in one place', 'Real people, not bots'],
     cta: `Message ${site.contact.display}`,
   },
 
   footer: {
-    line: 'Websites, Shopify stores, ads and AI that bring in orders. Made in Tamil Nadu.',
+    line: 'Websites, ads, support teams and P&L management. The extra hands your business needs. Made in Tamil Nadu.',
   },
 };

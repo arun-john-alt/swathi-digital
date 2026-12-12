@@ -1,18 +1,21 @@
-# /v2/ feedback from the owner (12 Dec 2026): to work through one by one
+# /v2/ feedback from the owner (12 Dec 2026): all done (12 Dec 2026)
 
-v2 is the favourite version. Order: the new brand name first, then these, one at a time.
+v2 is the favourite version.
 
-1. **New brand name** (not "Swathi Digital"). In progress.
-2. **Services, corrected:**
-   - Remove "AI and automation": they don't offer it. Remove every AI mention (the story's "AI answers DMs", the AI
-     chat scenes, FAQ text). DMs and WhatsApp replies are handled by the business owner's own team, not by us.
-   - Websites are not only Shopify: WordPress and any kind of website.
-   - Add the services that are missing: profit and loss (P&L) management; backend support team; call support team;
-     chat support team (they provide the people/resources); Myntra ads and similar marketplace ads (Amazon, Flipkart
-     and the like: confirm the list with the owner).
-   - List all services, then improve the section.
-3. **Numbers:** "100+ websites" instead of "50+". Remove "13 live sites on this page".
-4. **Hero (phone):** remove the unnecessary white space.
-5. **Hero description:** rewrite. Drop "We build the site, set up the store…" and "A small team in Tamil Nadu you can
-   actually talk to" (not a good sales pitch).
-6. Make it seamless again after the changes (story steps, cards, FAQ, contact all consistent).
+1. **New brand name: The Extra Hands.** Done (logo, title, link preview, FAQ, footer). Instagram stays @swathi_krithvi.
+2. **Services, corrected.** Done.
+   - AI and automation removed everywhere. The story's step 3 and the chat scene now show the support team replying
+     (people, not a bot).
+   - Websites: Shopify, WordPress or custom.
+   - Added: Myntra and marketplace ads; call, chat and backend support teams (people provided); P&L management.
+   - Four cards (Websites and stores, Ads, Support teams, P&L management) plus a grouped "Everything we do" list of all
+     ten services.
+3. **Numbers:** 100+ websites; the "13 live sites" fact removed (facts now: 8+ years, 100+ websites, 10 services).
+4. **Phone hero white space:** removed (the headline sits right under the orbit; the hero no longer pads to a full
+   screen).
+5. **Hero:** new headline "Websites, ads and the extra hands to run it all." and description "Your website, your ads,
+   your support team and your numbers, handled by one team. You run the business; we take care of the rest."
+6. Contact points, FAQ, process steps and footer brought in line with the above.
+
+Open questions for the owner: the marketplace list beyond Myntra (Amazon, Flipkart?), a new Instagram handle for the
+brand, and real reviews to switch the reviews section on.

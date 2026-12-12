@@ -1,6 +1,7 @@
 // The little scenes on /v2/: phone screens for the story and the contact section, and the visuals on the service
 // cards. Built from markup and our own site screenshots only; no stock or borrowed pictures. The chats are clearly
-// examples (labelled), not real conversations.
+// examples (labelled), not real conversations, and they show the support team replying (people, not a bot: the
+// agency doesn't do AI, owner 12 Dec 2026).
 
 const Heart = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
@@ -31,7 +32,7 @@ function Chat({ compact = false }) {
         <span className="lq-chat__dot" />
         <span>
           <strong>Your shop</strong>
-          <small>Assistant · replies instantly</small>
+          <small>Support team · online</small>
         </span>
         <em>Example</em>
       </div>
@@ -171,9 +172,66 @@ export function ServiceVisual({ kind, base, work }) {
             ))}
           </div>
           <div className="lq-dash__legend">
-            <span>Instagram</span>
-            <span>Facebook</span>
             <span>Google</span>
+            <span>Meta</span>
+            <span>Myntra</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'team') {
+    // a support desk board: calls, chats and backend work being handled by people (initials), no numbers
+    const rows = [
+      ['Call', 'Order status, asked by phone', 'Answered', 'RK'],
+      ['Chat', 'Size query on Instagram', 'Replied', 'AS'],
+      ['WhatsApp', 'Delivery date for an order', 'Replied', 'MV'],
+      ['Backend', 'New stock added to the store', 'Done', 'PL'],
+    ];
+    return (
+      <div className="lq-vis lq-vis--team">
+        <div className="lq-desk">
+          <div className="lq-dash__top">
+            <span>Support desk</span>
+            <em>Team online</em>
+          </div>
+          {rows.map(([kind2, what, state, who], i) => (
+            <div className="lq-desk__row" style={{ '--k': i }} key={what}>
+              <span className="lq-desk__kind">{kind2}</span>
+              <span className="lq-desk__what">{what}</span>
+              <span className="lq-desk__state">{state}</span>
+              <span className="lq-desk__who">{who}</span>
+            </div>
+          ))}
+          <p className="lq-desk__note">Example</p>
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'pnl') {
+    // a profit and loss sheet: lines and bars only, no figures (we have none to show)
+    const lines = [
+      ['Sales', 92, 'in'],
+      ['Ads', 34, 'out'],
+      ['Team', 28, 'out'],
+      ['Stock and shipping', 18, 'out'],
+    ];
+    return (
+      <div className="lq-vis lq-vis--pnl">
+        <div className="lq-pnl">
+          <div className="lq-dash__top">
+            <span>Profit and loss</span>
+            <em>Up to date</em>
+          </div>
+          {lines.map(([name, w, dir], i) => (
+            <div className={`lq-pnl__row lq-pnl__row--${dir}`} style={{ '--w': `${w}%`, '--k': i }} key={name}>
+              <span>{name}</span>
+              <i />
+            </div>
+          ))}
+          <div className="lq-pnl__row lq-pnl__row--left" style={{ '--w': '12%', '--k': 4 }}>
+            <span>{"What's left"}</span>
+            <i />
           </div>
         </div>
       </div>

@@ -445,7 +445,7 @@ body:has(.lq) {
 .lq-hero__planet {
   --r: min(62vw, 260px); /* orbit radius */
   --cx: 50%;
-  --cy: 47svh; /* orbit centre: the planet's centre */
+  --cy: 40svh; /* orbit centre: the planet's centre (phones: high, so the headline sits right under the orbit) */
 }
 /* A pale planet with a lit top, a soft blue limb and an orange dawn along its edge. */
 .lq-hero__planet {
@@ -514,8 +514,12 @@ body:has(.lq) {
 }
 /* Phones: the art fills the top, the words sit below it on the planet. */
 @media (max-width: 1023px) {
+  /* the headline starts just under the orbit's arc, over the planet's faded lower half: no empty band */
+  .lq-hero {
+    min-height: 0;
+  }
   .lq-hero__copy {
-    padding-top: calc(47svh - 64px + 24px);
+    padding-top: calc(40svh - 64px - 34px);
     margin-top: 0;
   }
   .lq-hero__copy::before {
@@ -1732,6 +1736,179 @@ body:has(.lq) {
 @media (min-width: 768px) {
   .lq-dock {
     display: none;
+  }
+}
+
+/* ---------- Support desk and P&L visuals (services cards 3 and 4) ---------- */
+.lq-desk,
+.lq-pnl {
+  width: 88%;
+  max-width: 420px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 50px -24px rgba(11, 21, 38, 0.5);
+}
+.lq-desk__row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+.lq-desk__kind {
+  font: 500 0.66rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.lq-desk__what {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lq-desk__state {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e5f5ee;
+  color: #12805c;
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+.lq-desk__who {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 500 0.62rem/1 var(--mono);
+}
+.lq-desk__note {
+  margin: 10px 0 0;
+  font: 500 0.62rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lq-motion .lq-card:not(.is-in) .lq-desk__row {
+  opacity: 0;
+}
+.lq-motion .lq-card.is-in .lq-desk__row {
+  animation: lq-pop 500ms var(--out) calc(300ms + var(--k) * 260ms) backwards;
+}
+.lq-pnl__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+.lq-pnl__row i {
+  display: block;
+  width: var(--w);
+  height: 10px;
+  border-radius: 5px;
+  background: #c9d6ea;
+  transform-origin: left;
+}
+.lq-pnl__row--in i {
+  background: var(--ink);
+}
+.lq-pnl__row--left {
+  border-bottom: 0;
+  font-weight: 700;
+}
+.lq-pnl__row--left i {
+  background: var(--accent);
+}
+.lq-motion .lq-card:not(.is-in) .lq-pnl__row i {
+  transform: scaleX(0);
+}
+.lq-motion .lq-card.is-in .lq-pnl__row i {
+  transition: transform 800ms var(--out) calc(250ms + var(--k) * 140ms);
+}
+@media (max-width: 420px) {
+  .lq-desk__row {
+    grid-template-columns: 58px 1fr auto;
+  }
+  .lq-desk__who {
+    display: none;
+  }
+  .lq-pnl__row {
+    grid-template-columns: 96px 1fr;
+  }
+}
+
+/* ---------- The full list of services ---------- */
+.lq-all {
+  margin-top: 56px;
+}
+.lq-all__title {
+  margin: 0;
+  font: 400 clamp(1.8rem, 7vw, 2.6rem) / 1 var(--anton);
+  text-transform: uppercase;
+}
+.lq-all__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
+  margin-top: 24px;
+}
+.lq-all__g {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+  font: 500 0.72rem/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.lq-all__group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.lq-all__group li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.lq-all__group li::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  translate: 0 -1px;
+}
+@media (min-width: 900px) {
+  .lq-all__groups {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Three proof facts: the last one spans the row on phones (two columns there). */
+.lq-fact:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .lq-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lq-fact:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 
