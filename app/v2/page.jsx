@@ -61,7 +61,7 @@ function Film({ wide = false }) {
   const f = wide ? '-wide' : '';
   return (
     <div className={`lq-film ${wide ? 'lq-film--wide' : 'lq-film--tall'}`}>
-      <button type="button" className="lq-film__phone" data-lq-film-open aria-label="Watch our 30-second film with sound">
+      <button type="button" className="lq-film__phone" data-lq-film-open aria-label={`Watch our ${film.seconds}-second film with sound`}>
         {!wide && <span className="lq-phone__notch" aria-hidden="true" />}
         <span className="lq-film__screen">
           <img

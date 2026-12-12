@@ -91,10 +91,14 @@ export default function V2Motion() {
     const player = root.querySelector('.lq-player');
     const full = player?.querySelector('video');
     const saver = navigator.connection?.saveData;
-    let heroOn = true, playerOpen = false, lastFocus = null;
+    // filmStarted: false until the film's own start (900 ms after the lift). lift() fires a resize and the hero
+    // is on screen from the start, and neither should begin the download early: the hero's entrance gets the
+    // connection and the processor to itself first.
+    let heroOn = true, playerOpen = false, lastFocus = null, filmStarted = false;
     const pauseLoops = () => films.forEach((f) => f.querySelector('video').pause());
     const playLoop = () => {
       const f = showing();
+      filmStarted = true;
       if (!f || reduce || saver || playerOpen || !heroOn) return;
       films.forEach((o) => o !== f && o.querySelector('video').pause());
       const v = f.querySelector('video');
@@ -110,13 +114,13 @@ export default function V2Motion() {
         const e = entries.find((x) => x.target === showing());
         if (!e) return;
         heroOn = e.isIntersecting;
-        if (heroOn) lifted && playLoop();
+        if (heroOn) filmStarted && playLoop();
         else pauseLoops();
       });
       films.forEach((f) => fio.observe(f));
       cleanups.push(() => fio.disconnect());
       // turning a tablet, or resizing a window across the breakpoint, swaps the frame
-      on(window, 'resize', () => lifted && playLoop());
+      on(window, 'resize', () => filmStarted && playLoop());
     }
     const closePlayer = () => {
       if (!playerOpen) return;
