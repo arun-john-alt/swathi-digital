@@ -15,14 +15,21 @@ import { site } from '../../data/site';
 import { v2 } from '../../data/v2';
 
 const base = process.env.NEXT_PUBLIC_BASE || '';
+const SITE = 'https://arun-john-alt.github.io/swathi-digital'; // where the site is published
 const ig = { href: site.contact.href, target: '_blank', rel: 'noopener' };
 
 export const metadata = {
   title: 'The Extra Hands — websites, ads and the team behind your business',
   description: v2.hero.text,
   // its own link preview (WhatsApp, Instagram), instead of the main site's
-  openGraph: { title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.', type: 'website' },
-  twitter: { card: 'summary', title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.' },
+  // The picture (scripts/make-og-image.py) needs a full address: WhatsApp and Instagram don't follow relative ones.
+  // When the site moves to its own domain, change SITE below.
+  openGraph: {
+    title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.', type: 'website',
+    siteName: 'The Extra Hands', url: `${SITE}/v2/`,
+    images: [{ url: `${SITE}/v2/og.jpg`, width: 1200, height: 630, type: 'image/jpeg', alt: 'The Extra Hands: websites, ads and the extra hands to run it all.' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'The Extra Hands', description: 'Websites, ads and the team behind your business.', images: [`${SITE}/v2/og.jpg`] },
   // the brand's own tab and home-screen icons (the figure from the logo), not the main site's
   icons: { icon: `${base}/v2/favicon.svg`, apple: `${base}/v2/apple-touch-icon.png` },
 };
