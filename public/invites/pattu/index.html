@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7a0d47">
+<title>Kayal &amp; Vetri · Wedding invitation · Kanchipuram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mag:#9b1260; --mag-d:#5a0830; --mag-m:#7a0d47;
+  --pea:#0d5a76; --pea-d:#073a52;
+  --gold:#d9a93a; --gold-l:#f3d58a; --gold-d:#a8741a;
+  --ivory:#fbf3e3; --ivory-d:#f3e4c6; --ink:#3a1020;
+  --ta:'Noto Serif Tamil','Latha','Nirmala UI','Tamil Sangam MN',serif;
+  --en:'Cormorant Garamond','Palatino Linotype',Georgia,serif;
+  --ui:'Jost','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.js:not(.opened){overflow:hidden}
+body{margin:0;font:400 16px/1.65 var(--ui);color:var(--ink);background-color:var(--mag-m);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.decor{
+  background-color:var(--mag-m);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='%23e8bf5a' fill-opacity='.32' transform='translate(22 22)'%3E%3Cellipse cy='-5' rx='2.2' ry='4.5'/%3E%3Cellipse cy='-5' rx='2.2' ry='4.5' transform='rotate(90)'/%3E%3Cellipse cy='-5' rx='2.2' ry='4.5' transform='rotate(180)'/%3E%3Cellipse cy='-5' rx='2.2' ry='4.5' transform='rotate(270)'/%3E%3C/g%3E%3C/svg%3E"),
+    repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 90px,rgba(255,228,190,.09) 125px,rgba(255,255,255,0) 160px),
+    linear-gradient(180deg,#6e0a3e,#9b1260 50%,#6e0a3e);
+}
+:lang(ta){font-family:var(--ta);line-height:1.75}
+h1,h2,h3,p{margin:0}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+svg{display:block}
+.goldtxt{color:#e8c262;background:linear-gradient(100deg,#fbe9b0 0%,#d9a93a 38%,#f6dc92 58%,#b98021 100%);-webkit-background-clip:text;background-clip:text}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.goldtxt{color:transparent;-webkit-text-fill-color:transparent}}
+
+/* ---------- sample tag ---------- */
+#sample-tag{position:fixed;z-index:120;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));padding:4px 10px;border-radius:99px;background:rgba(30,8,20,.78);color:var(--gold-l);font:500 13px/1.4 var(--ui);letter-spacing:.02em;pointer-events:none}
+
+/* ---------- layout column ---------- */
+main{position:relative;width:min(100%,480px);margin:0 auto;background:var(--ivory);overflow:hidden}
+@media (min-width:700px){
+  main{box-shadow:0 0 0 5px var(--gold),0 0 0 10px var(--mag-d),0 30px 90px rgba(0,0,0,.55)}
+}
+.zband{height:44px;background:var(--mag-d);position:relative}
+.zband svg{width:100%;height:44px}
+section{position:relative;padding:58px 22px 66px}
+.sh{text-align:center;margin-bottom:34px}
+.eyebrow{font:500 15px/1.4 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--mag);margin-bottom:8px}
+.sh h2{display:flex;flex-direction:column;gap:2px}
+.sh h2 [lang=ta]{font-size:30px;font-weight:700;line-height:1.5;color:var(--mag-d)}
+.sh h2 .en{font:600 23px/1.2 var(--en);letter-spacing:.04em;color:var(--gold-d)}
+.dark .eyebrow{color:var(--gold-l)}
+.dark .sh h2 [lang=ta]{color:var(--ivory)}
+.dark .sh h2 .en{color:var(--gold-l)}
+.dark{color:var(--ivory)}
+.thread{display:block;width:150px;height:14px;margin:12px auto 0}
+
+/* ---------- cover ---------- */
+#cover{position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--mag-d);touch-action:none;-webkit-tap-highlight-color:transparent}
+html:not(.js) #cover{display:none}
+html.opened #cover{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s .5s}
+.cv-layer{position:absolute;inset:0;transform-origin:100% 50%;will-change:transform;backface-visibility:hidden}
+.cv-layer::after{content:"";position:absolute;top:0;bottom:0;right:0;width:46px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(20,0,12,.45));pointer-events:none}
+.cv-layer::before{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:linear-gradient(180deg,#f6dd96,#a8741a,#f0cd75);z-index:2}
+.cv-l1{z-index:4;cursor:pointer;overflow:hidden}
+.cv-l2{z-index:3;background-color:#0a4560;background-image:linear-gradient(180deg,#073a52,#0e6b86 50%,#073a52)}
+.cv-l3{z-index:2;background-color:#e9cf8c;background-image:linear-gradient(180deg,#d9b25a,#f6e3a8 50%,#d9b25a)}
+.cv-reveal{position:absolute;inset:0;z-index:1;display:flex;justify-content:center}
+.cv-art{position:relative;height:100%;width:min(100%,calc(100svh * .52),480px);margin:0 auto}
+@supports not (height:100svh){.cv-art{width:min(100%,calc(100vh * .52),480px)}}
+@media (min-width:700px){.cv-art{box-shadow:0 0 0 4px var(--gold),0 0 0 8px var(--mag-d)}}
+.cv-svg{position:absolute;inset:0;width:100%;height:100%}
+.cv-ta{font-family:var(--ta);font-weight:700;font-size:21px;text-anchor:middle}
+.cv-en{font-family:var(--en);font-weight:600;font-size:15px;letter-spacing:.34em;text-anchor:middle}
+.cv-small{font-family:var(--ta);font-weight:600;font-size:16px;text-anchor:middle}
+.cv-btn{position:absolute;left:50%;top:61%;transform:translate(-50%,-50%);z-index:5;min-height:56px;padding:0 26px;border:0;border-radius:99px;
+  background:linear-gradient(180deg,#fff6df,#f0d79a);color:var(--mag-d);font:700 17px/1.2 var(--ta);box-shadow:0 0 0 2px var(--gold),0 0 0 5px rgba(90,8,48,.8),0 10px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.cv-btn small{font:500 14px/1.2 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mag)}
+.cv-btn::after{content:"";position:absolute;inset:-6px;border-radius:99px;border:2px solid var(--gold-l);animation:ring 2.2s ease-out infinite;pointer-events:none}
+.cv-btn:focus-visible,#sound-toggle:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+#sound-toggle{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:6;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(40,6,24,.55);color:var(--gold-l);padding:0;display:grid;place-items:center;cursor:pointer}
+#sound-toggle svg{width:24px;height:24px}
+#sound-toggle .off{display:block}#sound-toggle .on{display:none}
+#sound-toggle[aria-pressed=true] .off{display:none}#sound-toggle[aria-pressed=true] .on{display:block}
+.sheen-wrap{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:3;animation:drift 9s ease-in-out infinite alternate}
+.sheen{position:absolute;top:0;bottom:0;left:-60%;width:120%;background:linear-gradient(104deg,rgba(255,236,200,0) 34%,rgba(255,236,200,.16) 44%,rgba(255,236,200,.30) 50%,rgba(255,236,200,.16) 56%,rgba(255,236,200,0) 66%);transform:translate3d(0,0,0);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.cv-l1 .sheen-wrap{z-index:3}
+@keyframes drift{from{transform:translate3d(-12%,0,0)}to{transform:translate3d(46%,0,0)}}
+@keyframes ring{0%{transform:scale(.96);opacity:.75}100%{transform:scale(1.18,1.5);opacity:0}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes nudge{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,7px,0)}}
+
+/* opening: three silks are pulled aside one after another */
+.cv-layer{transition:transform 1.75s cubic-bezier(.66,0,.22,1)}
+html.opening .cv-l1{transform:translate3d(-112%,0,0) skewX(-7deg)}
+html.opening .cv-l2{transform:translate3d(-112%,0,0) skewX(-5deg);transition-delay:.16s}
+html.opening .cv-l3{transform:translate3d(-112%,0,0) skewX(-3deg);transition-delay:.34s}
+.cv-reveal .col{transform:scale(1.07);opacity:.5;transition:transform 2s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease}
+html.opening .cv-reveal .col{transform:scale(1);opacity:1}
+.cv-reveal .col{width:min(100%,480px);height:100%}
+
+/* ---------- hero ---------- */
+.hero-bg{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;
+  background:radial-gradient(120% 60% at 50% 32%,#1d7a94 0%,#0d5a76 42%,#073a52 100%);color:var(--ivory);text-align:center}
+.cv-reveal .hero-bg{height:100%}
+.hero-bg>.bgsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;z-index:1;inset:62px 13px 62px;border:1.5px solid rgba(243,213,138,.6);box-shadow:inset 0 0 0 5px #073a52,inset 0 0 0 6.5px rgba(243,213,138,.35);pointer-events:none}
+.hero-bg .zband{z-index:2;flex:none}
+.hero-bg .zband:last-child{margin-top:auto}
+.hero-in{position:relative;z-index:2;padding:calc(7svh + 26px) 34px 22px;flex:1}
+.kicker{font:700 18px/1.5 var(--ta);color:var(--gold-l);letter-spacing:.04em}
+.names{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:0;font-weight:700}
+.nm{font:700 clamp(54px,17vw,78px)/1.35 var(--ta);display:block;padding:0 4px}
+.amp{display:flex;align-items:center;justify-content:center;gap:12px;margin:-2px 0}
+.amp b{font:600 40px/1 var(--en);color:var(--gold-l)}
+.amp svg{width:46px;height:52px}
+.amp .m1{transform-origin:50% 90%;animation:sway 3.6s ease-in-out infinite alternate}
+.amp .m2{transform:scaleX(-1);transform-origin:50% 90%;animation:sway 3.6s ease-in-out infinite alternate-reverse}
+.en-names{display:block;margin-top:2px;font:600 24px/1.3 var(--en);letter-spacing:.3em;text-transform:uppercase;color:var(--ivory)}
+.hero-date{margin-top:24px}
+.hero-date .d1{font:700 18px/1.6 var(--ta);color:var(--gold-l)}
+.hero-date .d2{font:600 22px/1.3 var(--en);letter-spacing:.12em;margin-top:2px}
+.hero-date .d3{font:500 16px/1.5 var(--ui);margin-top:6px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l)}
+.hero-line{margin:20px auto 0;max-width:330px;font-size:16.5px;line-height:1.8}
+.hero-line .e{display:block;margin-top:6px;font:500 19px/1.4 var(--en);color:#f4e7cb}
+.cue{position:relative;z-index:2;display:block;margin:6px auto 14px;width:30px;height:38px;animation:nudge 2.2s ease-in-out infinite}
+
+/* ---------- families ---------- */
+.s-fam{background:var(--ivory)}
+.fam{display:grid;gap:18px}
+.card{position:relative;background:#fff9ec;border:1.5px solid var(--gold);padding:24px 22px 24px 34px;box-shadow:0 8px 26px rgba(90,8,48,.1)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#d9a93a 0 6px,#9b1260 6px 12px)}
+.card .role{font:500 15px/1.4 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--mag)}
+.card .who{font:700 28px/1.5 var(--ta);color:var(--mag-d);margin-top:4px}
+.card .who-en{font:600 24px/1.2 var(--en);color:var(--gold-d);letter-spacing:.04em}
+.card .par{margin-top:12px;font-size:17px;line-height:1.85;color:var(--ink)}
+.card .par-en{margin-top:8px;font-size:16px;color:#5a3a45}
+.bless{margin:30px auto 0;max-width:340px;text-align:center;font-size:17px;line-height:1.9;color:var(--mag-d)}
+.bless .e{display:block;margin-top:6px;font:500 19px/1.4 var(--en);color:var(--gold-d)}
+
+/* ---------- countdown ---------- */
+.s-count{background:var(--mag-d);background-image:inherit;text-align:center}
+.s-count.decor{background-color:var(--mag-d)}
+#countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;perspective:600px}
+#countdown>[data-unit]{position:relative;background:linear-gradient(180deg,#0f6c88,#073a52);border:1.5px solid var(--gold);padding:16px 2px 10px;font:700 40px/1 var(--en);color:var(--gold-l);min-height:104px;transform-origin:50% 0}
+#countdown>[data-unit]::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(243,213,138,.35)}
+#countdown>[data-unit]::after{content:attr(data-label);display:block;margin-top:12px;font:500 14px/1.35 var(--ta);white-space:pre;color:var(--ivory);letter-spacing:.04em}
+#married{padding:26px 18px;border:1.5px solid var(--gold);font-size:19px;line-height:1.8}
+.cal-row{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:0;font:600 17px/1.2 var(--ui);letter-spacing:.04em;text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#f9e5a6,#d9a93a);color:var(--mag-d);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.btn.ghost{background:transparent;color:var(--gold-l);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn svg{width:20px;height:20px}
+.cal-note{font-size:15px;color:#f1dcc0}
+
+/* ---------- story ---------- */
+.s-story{background:var(--ivory-d)}
+.story{list-style:none;margin:0;padding:0;position:relative}
+.story::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:3px;background:repeating-linear-gradient(180deg,var(--gold) 0 8px,transparent 8px 13px);transform-origin:50% 0}
+.story li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;padding-bottom:30px}
+.story li:last-child{padding-bottom:0}
+.ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#1d7a94,#073a52);box-shadow:0 0 0 2px var(--gold),0 0 0 5px var(--ivory-d),0 0 0 6.5px rgba(217,169,58,.55);position:relative;z-index:1}
+.ico svg{width:40px;height:40px;fill:none;stroke:var(--gold-l);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.story h3{display:flex;flex-direction:column}
+.story h3 [lang=ta]{font:700 21px/1.5 var(--ta);color:var(--mag-d)}
+.story h3 .en{font:600 20px/1.2 var(--en);color:var(--gold-d);letter-spacing:.03em}
+.story p{margin-top:8px;font-size:16.5px;line-height:1.75}
+.story .p-ta{font-size:16.5px;line-height:1.85}
+.story .yr{display:inline-block;margin-bottom:2px;font:500 15px/1.4 var(--ui);letter-spacing:.18em;color:var(--mag)}
+
+/* ---------- events ---------- */
+.s-events{background:var(--pea-d);background-image:linear-gradient(180deg,#073a52,#0b4d6b 50%,#073a52)}
+.evs{display:grid;gap:22px}
+.ev{position:relative;padding:26px 22px 24px 36px;background:linear-gradient(135deg,#a3125e,#6e0a3e);border:1.5px solid var(--gold);color:var(--ivory);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:repeating-linear-gradient(180deg,#f3d58a 0 7px,#9b1260 7px 14px);border-right:1.5px solid var(--gold)}
+.ev::after{content:"";position:absolute;right:0;top:0;width:0;height:0;border-style:solid;border-width:0 38px 38px 0;border-color:transparent var(--gold) transparent transparent;opacity:.9}
+.ev .no{font:600 15px/1.4 var(--ui);letter-spacing:.24em;color:var(--gold-l)}
+.ev h3{display:flex;flex-direction:column;margin-top:2px}
+.ev h3 [lang=ta]{font:700 27px/1.5 var(--ta);color:#fff}
+.ev h3 .en{font:600 24px/1.2 var(--en);letter-spacing:.06em;color:var(--gold-l)}
+.ev .about{margin-top:8px;font-size:16px;color:#f7e6d2}
+.ev dl{margin:16px 0 0;display:grid;grid-template-columns:76px 1fr;gap:6px 12px;font-size:16.5px;line-height:1.55}
+.ev dt{font:500 15px/1.6 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l)}
+.ev dd{margin:0}
+.ev dd [lang=ta]{display:block}
+.ev.b2{background:linear-gradient(135deg,#0f6c88,#073a52)}
+.ev.b2::before{background:repeating-linear-gradient(180deg,#f3d58a 0 7px,#14808a 7px 14px)}
+.ev.b3{background:linear-gradient(135deg,#f7e8c3,#e7c978);color:var(--mag-d)}
+.ev.b3::before{background:repeating-linear-gradient(180deg,#9b1260 0 7px,#d9a93a 7px 14px)}
+.ev.b3 h3 [lang=ta]{color:var(--mag-d)}.ev.b3 h3 .en{color:#7a4a08}
+.ev.b3 .no,.ev.b3 dt{color:var(--mag)}
+.ev.b3 .about{color:#5a2a38}
+.ev.b3::after{border-color:transparent var(--mag-d) transparent transparent}
+
+/* ---------- venue ---------- */
+.s-venue{background:var(--ivory)}
+.map{border:1.5px solid var(--gold);background:#f6ead0;box-shadow:0 8px 26px rgba(90,8,48,.12);overflow:hidden}
+.map svg{width:100%;height:auto}
+.route{animation:march 2.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-24}}
+address{font-style:normal;text-align:center;margin-top:26px}
+address .vn{font:700 26px/1.5 var(--ta);color:var(--mag-d)}
+address .vn-en{font:600 24px/1.2 var(--en);color:var(--gold-d);letter-spacing:.04em}
+address p{margin-top:10px;font-size:17px;line-height:1.8}
+.venue-btn{display:flex;justify-content:center;margin-top:22px}
+
+/* ---------- notes ---------- */
+.s-notes{background:var(--ivory-d)}
+.notes{display:grid;gap:16px}
+.note{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:#fff9ec;border:1.5px solid var(--gold);padding:18px 18px 18px 16px;position:relative}
+.note .ico{width:56px;height:56px;box-shadow:0 0 0 2px var(--gold)}
+.note .ico svg{width:34px;height:34px}
+.note h3{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.note h3 [lang=ta]{font:700 20px/1.5 var(--ta);color:var(--mag-d)}
+.note h3 .en{font:600 20px/1.2 var(--en);color:var(--gold-d)}
+.note p{margin-top:6px;font-size:16.5px;line-height:1.7}
+
+/* ---------- rsvp ---------- */
+.s-rsvp{background:var(--pea-d);background-image:linear-gradient(180deg,#073a52,#0b4d6b 55%,#073a52);color:var(--ivory)}
+#rsvp form{display:grid;gap:18px}
+#rsvp label.f,#rsvp fieldset{display:block;margin:0;padding:0;border:0;min-width:0}
+#rsvp .lab{display:block;margin-bottom:7px;font:500 16px/1.5 var(--ta);color:var(--gold-l)}
+#rsvp input[type=text],#rsvp input[type=number],#rsvp textarea{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--gold);border-radius:4px;background:#fff9ec;color:var(--ink);font:400 17px/1.4 var(--ui)}
+#rsvp textarea{min-height:104px;resize:vertical}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:8px 10px;border:1.5px solid var(--gold);border-radius:4px;background:rgba(255,249,236,.08);font:600 16px/1.35 var(--ta);color:var(--ivory)}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice:has(input:checked){background:linear-gradient(180deg,#f9e5a6,#d9a93a);color:var(--mag-d)}
+.choice:has(input:focus-visible){outline:3px solid var(--gold-l);outline-offset:3px}
+.err{min-height:22px;font-size:16px;color:#ffd1b8}
+.small-note{font-size:15px;color:#d6e6ec;text-align:center}
+.thanks{display:none;text-align:center;padding:30px 18px;border:1.5px solid var(--gold);background:rgba(255,249,236,.08)}
+.thanks.show{display:block}
+.thanks h3{font:700 26px/1.5 var(--ta);color:var(--gold-l)}
+.thanks p{margin-top:8px;font-size:17px}
+#rsvp.done form{display:none}
+
+/* ---------- closing ---------- */
+.nw{white-space:nowrap}
+.s-close{background:var(--mag-d);text-align:center;color:var(--ivory);padding-top:72px;padding-bottom:calc(56px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cl-art{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-bottom:22px}
+.cl-art .g{width:64px;height:86px}
+.cl-art .p{width:54px;height:60px}
+.cl-art .p2{transform:scaleX(-1)}
+.s-close .cl-ta{font:700 30px/1.6 var(--ta)}
+.s-close .cl-en{font:600 26px/1.3 var(--en);letter-spacing:.06em;color:var(--gold-l);margin-top:4px}
+.s-close .sign{margin-top:18px;font:700 clamp(30px,8.6vw,42px)/1.4 var(--ta)}
+.s-close .sign-en{font:600 22px/1.3 var(--en);letter-spacing:.3em;text-transform:uppercase}
+.s-close .btn{margin-top:26px}
+#made-by{margin-top:34px;padding-top:18px;border-top:1px solid rgba(243,213,138,.4);font-size:16px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#f1dcc0}
+#made-by a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--gold-l);text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- scroll scenes ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html.js .sc{opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 1ms);will-change:transform,opacity}
+  html.js .sc.in{opacity:1;transform:none}
+  html.js [data-sc=unroll]{transform-origin:0 50%;transform:translate3d(-34px,0,0) skewX(8deg)}
+  html.js [data-sc=slideL]{transform:translate3d(-52px,0,0) skewX(5deg)}
+  html.js [data-sc=slideR]{transform:translate3d(52px,0,0) skewX(-5deg)}
+  html.js [data-sc=fold]{transform:rotateX(-70deg) scaleY(.5);transform-origin:50% 0}
+  html.js [data-sc=rise]{transform:translate3d(0,28px,0) scale(.97)}
+  html.js [data-sc=thread]{transform:scaleY(0);transform-origin:50% 0;transition-duration:1.6s}
+  html.js .draw path,html.js .draw circle,html.js .draw ellipse,html.js .draw rect{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease .3s}
+  html.js .in .draw path,html.js .in .draw circle,html.js .in .draw ellipse,html.js .in .draw rect,html.js .in.draw path,html.js .in.draw circle,html.js .in.draw rect{stroke-dashoffset:0}
+}
+html.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  #cover{display:none}
+  html.js:not(.opened){overflow:auto}
+  .sheen-wrap,.amp .m1,.amp .m2,.cue,.route{animation:none}
+}
+@media (min-width:700px){
+  .hero-bg{min-height:100svh}
+}
+@media (max-width:359px){
+  section{padding-left:16px;padding-right:16px}
+  #countdown>[data-unit]{font-size:32px}
+}
+</style>
+</head>
+<body class="decor">
+
+<!-- shared drawing library -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e3a0"/><stop offset=".42" stop-color="#d9a93a"/><stop offset=".72" stop-color="#a8741a"/><stop offset="1" stop-color="#f1cf78"/></linearGradient>
+  <linearGradient id="peacock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8aa3"/><stop offset="1" stop-color="#073a52"/></linearGradient>
+  <pattern id="rudra" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="6" fill="url(#gold)" stroke="#8a5a12" stroke-width=".7"/>
+    <path d="M8 3.5 V12.5 M4.4 5.5 Q8 8 4.4 10.5 M11.6 5.5 Q8 8 11.6 10.5" stroke="#8a5a12" stroke-width=".7" fill="none"/>
+  </pattern>
+  <pattern id="zari" width="28" height="24" patternUnits="userSpaceOnUse">
+    <path d="M14 2 L25 12 L14 22 L3 12Z" fill="none" stroke="url(#gold)" stroke-width="1.7"/>
+    <path d="M14 7.5 L19.5 12 L14 16.5 L8.5 12Z" fill="url(#gold)"/>
+    <path d="M0 12 H3 M25 12 H28" stroke="url(#gold)" stroke-width="1.7"/>
+    <circle cx="14" cy="12" r="1.3" fill="#5a0830"/>
+  </pattern>
+  <pattern id="toothD" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H16L8 12Z" fill="url(#gold)"/></pattern>
+  <pattern id="toothU" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 12H16L8 0Z" fill="url(#gold)"/></pattern>
+  <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" fill="#ffd98a" opacity=".07"/><rect y="1" width="3" height="1" fill="#000" opacity=".07"/></pattern>
+  <pattern id="butaG" width="46" height="46" patternUnits="userSpaceOnUse">
+    <g transform="translate(23 23)" fill="#e8bf5a"><ellipse cy="-5.5" rx="2.4" ry="5"/><ellipse cy="-5.5" rx="2.4" ry="5" transform="rotate(90)"/><ellipse cy="-5.5" rx="2.4" ry="5" transform="rotate(180)"/><ellipse cy="-5.5" rx="2.4" ry="5" transform="rotate(270)"/><circle r="1.9" fill="#5a0830"/></g>
+    <circle cx="0" cy="0" r="1.5" fill="#e8bf5a"/><circle cx="46" cy="0" r="1.5" fill="#e8bf5a"/><circle cx="0" cy="46" r="1.5" fill="#e8bf5a"/><circle cx="46" cy="46" r="1.5" fill="#e8bf5a"/>
+  </pattern>
+  <linearGradient id="foldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0016" stop-opacity=".38"/><stop offset=".45" stop-color="#ffd2e6" stop-opacity=".17"/><stop offset="1" stop-color="#2a0016" stop-opacity="0"/></linearGradient>
+  <linearGradient id="bandG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9c9" stop-opacity="0"/><stop offset=".5" stop-color="#ffe9c9" stop-opacity=".30"/><stop offset="1" stop-color="#ffe9c9" stop-opacity="0"/></linearGradient>
+
+  <!-- gopuram: a temple tower -->
+  <symbol id="gopuram" viewBox="0 0 60 80">
+    <g fill="url(#gold)" stroke="#8a5a12" stroke-width=".7" stroke-linejoin="round">
+      <rect x="8" y="68" width="44" height="10" rx="1"/>
+      <path d="M11 68 L13 56 H47 L49 68Z"/><path d="M15 56 L17 46 H43 L45 56Z"/><path d="M19 46 L21 37 H39 L41 46Z"/>
+      <path d="M23 37 L25 29 H35 L37 37Z"/><path d="M26 29 L28 22 H32 L34 29Z"/>
+      <path d="M30 22 C26.5 18 26.5 13 30 8 C33.5 13 33.5 18 30 22Z"/><circle cx="30" cy="5.5" r="2.4"/>
+    </g>
+    <g style="fill:var(--win,#6d0c3c)">
+      <rect x="17" y="59" width="4" height="6" rx="1.5"/><rect x="24" y="59" width="4" height="6" rx="1.5"/><rect x="32" y="59" width="4" height="6" rx="1.5"/><rect x="39" y="59" width="4" height="6" rx="1.5"/>
+      <rect x="22" y="49" width="4" height="5" rx="1.5"/><rect x="28" y="49" width="4" height="5" rx="1.5"/><rect x="34" y="49" width="4" height="5" rx="1.5"/>
+      <rect x="25.5" y="40" width="4" height="4" rx="1.5"/><rect x="31" y="40" width="4" height="4" rx="1.5"/>
+      <path d="M26 78 V73 a4 4 0 0 1 8 0 V78Z"/>
+    </g>
+  </symbol>
+
+  <!-- mayil: a peacock with an open fan -->
+  <symbol id="mayil" viewBox="0 0 80 90">
+    <g stroke="#c89a3a" stroke-width=".9">
+      <g transform="rotate(-54 34 58)"><ellipse cx="34" cy="30" rx="5.5" ry="13" fill="#0e6b86"/><circle cx="34" cy="21.5" r="3.4" fill="#f3d58a"/><circle cx="34" cy="21.5" r="1.5" fill="#073a52"/></g>
+      <g transform="rotate(-36 34 58)"><ellipse cx="34" cy="30" rx="5.5" ry="13" fill="#14808a"/><circle cx="34" cy="21.5" r="3.4" fill="#f3d58a"/><circle cx="34" cy="21.5" r="1.5" fill="#073a52"/></g>
+      <g transform="rotate(-18 34 58)"><ellipse cx="34" cy="30" rx="5.5" ry="13" fill="#0e6b86"/><circle cx="34" cy="21.5" r="3.4" fill="#f3d58a"/><circle cx="34" cy="21.5" r="1.5" fill="#073a52"/></g>
+      <g><ellipse cx="34" cy="30" rx="5.5" ry="13" fill="#14808a"/><circle cx="34" cy="21.5" r="3.4" fill="#f3d58a"/><circle cx="34" cy="21.5" r="1.5" fill="#073a52"/></g>
+      <g transform="rotate(18 34 58)"><ellipse cx="34" cy="30" rx="5.5" ry="13" fill="#0e6b86"/><circle cx="34" cy="21.5" r="3.4" fill="#f3d58a"/><circle cx="34" cy="21.5" r="1.5" fill="#073a52"/></g>
+      <g transform="rotate(36 34 58)"><ellipse cx="34" cy="30" rx="5.5" ry="13" fill="#14808a"/><circle cx="34" cy="21.5" r="3.4" fill="#f3d58a"/><circle cx="34" cy="21.5" r="1.5" fill="#073a52"/></g>
+      <g transform="rotate(54 34 58)"><ellipse cx="34" cy="30" rx="5.5" ry="13" fill="#0e6b86"/><circle cx="34" cy="21.5" r="3.4" fill="#f3d58a"/><circle cx="34" cy="21.5" r="1.5" fill="#073a52"/></g>
+    </g>
+    <path d="M24 66 C22 52 34 50 44 56 C52 60 50 70 40 72 C32 74 26 72 24 66Z" fill="#0a4563" stroke="#e8c262" stroke-width=".9"/>
+    <path d="M44 56 C52 50 50 42 55 35" fill="none" stroke="#0a4563" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M44 56 C52 50 50 42 55 35" fill="none" stroke="#e8c262" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="56" cy="32" r="4.7" fill="#0a4563" stroke="#e8c262" stroke-width=".9"/>
+    <path d="M60 31 L67 33 L60 35Z" fill="#e8c262"/><circle cx="57.4" cy="31.2" r="1" fill="#f3d58a"/>
+    <path d="M54 28 C52 22 51 20 50 17 M56.5 27 C56.5 21 57 18 58 15 M59 28.5 C61 24 63 21 65 19" fill="none" stroke="#e8c262" stroke-width="1"/>
+    <circle cx="50" cy="16.5" r="1.4" fill="#f3d58a"/><circle cx="58" cy="14.5" r="1.4" fill="#f3d58a"/><circle cx="65.4" cy="18.5" r="1.4" fill="#f3d58a"/>
+    <path d="M37 72 V84 M44 72 V84 M34 84 H40 M41 84 H47" stroke="#e8c262" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- zari border, top edge (the bottom is the same flipped) -->
+  <g id="bTop">
+    <rect width="400" height="80" style="fill:var(--bb,#5a0830)"/>
+    <rect y="5" width="400" height="3" fill="url(#gold)"/>
+    <rect y="11" width="400" height="1.6" fill="url(#gold)"/>
+    <g transform="translate(0 16)"><rect width="400" height="16" fill="url(#rudra)"/></g>
+    <rect y="35" width="400" height="1.6" fill="url(#gold)"/>
+    <g transform="translate(0 40)"><rect width="400" height="24" fill="url(#zari)"/></g>
+    <rect y="67" width="400" height="1.6" fill="url(#gold)"/>
+    <rect y="72" width="400" height="3" fill="url(#gold)"/>
+    <g transform="translate(0 80)"><rect width="400" height="12" fill="url(#toothD)"/></g>
+  </g>
+
+  <!-- central lotus medallion -->
+  <g id="medal">
+    <circle r="94" style="fill:var(--bb,#5a0830)" stroke="url(#gold)" stroke-width="3"/>
+    <circle r="87" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9.2"/>
+    <circle r="79" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
+    <g class="petA" fill="#d9a93a" fill-opacity=".16" stroke="url(#gold)" stroke-width="1.5"></g>
+    <g class="petB" fill="#0d5a76" stroke="url(#gold)" stroke-width="1.5"></g>
+    <circle r="31" fill="#7a0d47" stroke="url(#gold)" stroke-width="2.4"/>
+    <circle r="25" fill="none" stroke="url(#gold)" stroke-width=".9" stroke-dasharray="2 3"/>
+    <use href="#gopuram" x="-17" y="-24" width="34" height="46" style="--win:#7a0d47"/>
+  </g>
+ </defs>
+</svg>
+
+<!-- ======================== COVER ======================== -->
+<div id="cover" role="dialog" aria-label="Wedding invitation cover. Tap to open.">
+
+  <!-- under all silks: the names, woven in zari -->
+  <div class="cv-reveal decor" aria-hidden="true">
+    <div class="col hero-bg">
+      <svg class="bgsvg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#weave)"/><rect width="100%" height="100%" fill="url(#butaG)" opacity=".16"/></svg>
+      <div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+      <div class="hero-in">
+        <p class="kicker" lang="ta">திருமண அழைப்பிதழ்</p>
+        <div class="names">
+          <span class="nm goldtxt" lang="ta">கயல்</span>
+          <span class="amp"><svg viewBox="0 0 80 90"><use href="#mayil"/></svg><b>&amp;</b><svg viewBox="0 0 80 90" style="transform:scaleX(-1)"><use href="#mayil"/></svg></span>
+          <span class="nm goldtxt" lang="ta">வெற்றி</span>
+          <span class="en-names">Kayal &amp; Vetri</span>
+        </div>
+      </div>
+      <div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+    </div>
+  </div>
+
+  <!-- third silk: zari gold -->
+  <div class="cv-layer cv-l3 decor-g" aria-hidden="true">
+    <div class="cv-art">
+      <svg class="cv-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="800" fill="url(#weave)"/>
+        <rect width="400" height="800" fill="url(#butaG)" opacity=".35"/>
+        <use href="#bTop" style="--bb:#8a1050"/>
+        <use href="#bTop" transform="translate(0 800) scale(1 -1)" style="--bb:#8a1050"/>
+        <g transform="translate(0 320)"><rect width="400" height="24" fill="url(#zari)"/></g>
+        <g transform="translate(0 456)"><rect width="400" height="24" fill="url(#zari)"/></g>
+        <rect y="352" width="400" height="96" fill="#9b1260" opacity=".92"/>
+        <use href="#gopuram" x="170" y="360" width="60" height="80" style="--win:#5a0830"/>
+        <use href="#mayil" x="60" y="362" width="72" height="80"/>
+        <use href="#mayil" x="268" y="362" width="72" height="80" transform="translate(608 0) scale(-1 1)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- second silk: peacock blue -->
+  <div class="cv-layer cv-l2" aria-hidden="true">
+    <div class="cv-art">
+      <svg class="cv-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="800" fill="url(#weave)"/>
+        <rect width="400" height="800" fill="url(#butaG)" opacity=".28"/>
+        <path d="M-10 160 C100 140 260 190 410 150 L410 300 C250 330 100 280 -10 310Z" fill="url(#foldG)"/>
+        <path d="M-10 470 C100 500 260 450 410 480 L410 620 C260 600 110 650 -10 610Z" fill="url(#foldG)"/>
+        <g transform="skewX(-18)"><rect x="170" y="-20" width="110" height="860" fill="url(#bandG)"/><rect x="340" y="-20" width="60" height="860" fill="url(#bandG)" opacity=".7"/></g>
+        <use href="#bTop" style="--bb:#052f45"/>
+        <use href="#bTop" transform="translate(0 800) scale(1 -1)" style="--bb:#052f45"/>
+        <use href="#medal" transform="translate(200 400) scale(.95)" style="--bb:#052f45"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- first silk: the cover -->
+  <div class="cv-layer cv-l1 decor">
+    <div class="cv-art">
+      <svg class="cv-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect width="400" height="800" fill="#8a1050"/>
+        <rect width="400" height="800" fill="url(#peacock)" opacity="0"/>
+        <rect width="400" height="800" fill="url(#weave)"/>
+        <rect width="400" height="800" fill="url(#butaG)" opacity=".5"/>
+        <path d="M-10 140 C90 118 210 160 410 130 L410 262 C220 292 90 244 -10 272Z" fill="url(#foldG)"/>
+        <path d="M-10 410 C100 440 260 390 410 420 L410 560 C260 540 110 586 -10 548Z" fill="url(#foldG)"/>
+        <path d="M-10 140 C90 118 210 160 410 130" fill="none" stroke="#ffd2e6" stroke-opacity=".28"/>
+        <path d="M-10 410 C100 440 260 390 410 420" fill="none" stroke="#ffd2e6" stroke-opacity=".28"/>
+        <path d="M-10 272 C90 244 220 292 410 262" fill="none" stroke="#2a0016" stroke-opacity=".4"/>
+        <path d="M-10 548 C110 586 260 540 410 560" fill="none" stroke="#2a0016" stroke-opacity=".4"/>
+        <g transform="skewX(-18)"><rect x="120" y="-20" width="100" height="860" fill="url(#bandG)"/><rect x="290" y="-20" width="46" height="860" fill="url(#bandG)" opacity=".75"/><rect x="420" y="-20" width="120" height="860" fill="url(#bandG)" opacity=".6"/></g>
+
+        <use href="#bTop" style="--bb:#5a0830"/>
+
+        <!-- wide gopuram and mayil border -->
+        <rect y="604" width="400" height="104" fill="#6e0a3e"/>
+        <g transform="translate(0 592)"><rect width="400" height="12" fill="url(#toothU)"/></g>
+        <rect y="610" width="400" height="2.5" fill="url(#gold)"/>
+        <rect y="697" width="400" height="2.5" fill="url(#gold)"/>
+        <use href="#gopuram" x="14" y="621" width="52" height="70" style="--win:#6e0a3e"/>
+        <use href="#mayil" x="87" y="619" width="66" height="74"/>
+        <use href="#gopuram" x="174" y="621" width="52" height="70" style="--win:#6e0a3e"/>
+        <use href="#mayil" x="247" y="619" width="66" height="74" transform="translate(560 0) scale(-1 1)"/>
+        <use href="#gopuram" x="334" y="621" width="52" height="70" style="--win:#6e0a3e"/>
+        <use href="#bTop" transform="translate(0 800) scale(1 -1)" style="--bb:#5a0830"/>
+
+        <!-- title -->
+        <text class="cv-ta" x="200" y="140" fill="url(#gold)" lang="ta">திருமண அழைப்பிதழ்</text>
+        <text class="cv-en" x="200" y="172" fill="#fbe9b0">WEDDING INVITATION</text>
+        <path d="M120 188 H182 M218 188 H280" stroke="url(#gold)" stroke-width="1.6"/>
+        <path d="M200 181 L207 188 L200 195 L193 188Z" fill="url(#gold)"/>
+
+        <!-- medallion and peacocks -->
+        <use href="#medal" transform="translate(200 318) scale(.96)" style="--bb:#5a0830"/>
+        <use href="#mayil" x="22" y="286" width="62" height="70"/>
+        <use href="#mayil" x="316" y="286" width="62" height="70" transform="translate(694 0) scale(-1 1)"/>
+
+        <text class="cv-small" x="200" y="448" fill="#fbe9b0" lang="ta">காஞ்சிபுரம் · 18 · 04 · 2027</text>
+        <path d="M168 568 L174 574 L168 580 L162 574Z M200 566 L208 574 L200 582 L192 574Z M232 568 L238 574 L232 580 L226 574Z" fill="url(#gold)"/>
+      </svg>
+
+      <button id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off. Tap to turn on the opening chime.">
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+      <button id="open-invite" class="cv-btn" type="button"><span lang="ta">திறக்க தொடுங்கள்</span><small>Tap to open</small></button>
+    </div>
+    <div class="sheen-wrap"><div class="sheen"></div></div>
+  </div>
+</div>
+
+<div id="sample-tag">Sample invite · made-up couple</div>
+
+<main>
+<!-- ======================== HERO ======================== -->
+<section id="hero" class="hero-bg" style="padding:0" aria-label="Kayal and Vetri">
+  <svg class="bgsvg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#weave)"/><rect width="100%" height="100%" fill="url(#butaG)" opacity=".16"/></svg>
+  <div class="sheen-wrap"><div class="sheen"></div></div>
+  <div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+  <div class="hero-in">
+    <p class="kicker" lang="ta">திருமண அழைப்பிதழ்</p>
+    <h1 class="names">
+      <span class="nm goldtxt" lang="ta">கயல்</span>
+      <span class="amp"><svg class="m1" viewBox="0 0 80 90" aria-hidden="true"><use href="#mayil"/></svg><b>&amp;</b><svg class="m2" viewBox="0 0 80 90" aria-hidden="true"><use href="#mayil"/></svg></span>
+      <span class="nm goldtxt" lang="ta">வெற்றி</span>
+      <span class="en-names">Kayal &amp; Vetri</span>
+    </h1>
+    <div class="hero-date sc" data-sc="rise" style="--d:150">
+      <p class="d1" lang="ta"><span class="nw">ஞாயிற்றுக்கிழமை,</span> <span class="nw">18 ஏப்ரல் 2027</span></p>
+      <p class="d2">Sunday, 18 April 2027</p>
+      <p class="d3">Kanchipuram</p>
+    </div>
+    <p class="hero-line sc" data-sc="rise" style="--d:300"><span lang="ta">எங்கள் திருமண விழாவில் கலந்துகொண்டு வாழ்த்த அன்புடன் அழைக்கிறோம்.</span><span class="e">With joy in our hearts, we invite you to bless our wedding.</span></p>
+  </div>
+  <svg class="cue" viewBox="0 0 30 38" fill="none" stroke="#f3d58a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3 V30 M6 22 L15 31 L24 22"/></svg>
+  <div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+</section>
+
+<!-- ======================== FAMILIES ======================== -->
+<section class="s-fam" id="families">
+  <header class="sh sc" data-sc="unroll">
+    <p class="eyebrow">With the blessings of our elders</p>
+    <h2><span lang="ta">பெரியோர் ஆசியுடன்</span><span class="en">Our Families</span></h2>
+  </header>
+  <div class="fam">
+    <article class="card sc" data-sc="slideL">
+      <p class="role">The bride</p>
+      <p class="who" lang="ta">செல்வி. கயல்</p>
+      <p class="who-en">Kayal</p>
+      <p class="par" lang="ta">திரு. மு. செல்வராஜன் மற்றும் திருமதி. சு. மீனாட்சி அவர்களின் அன்புப் புதல்வி, காஞ்சிபுரம்.</p>
+      <p class="par-en">Daughter of Mr. M. Selvarajan and Mrs. S. Meenakshi, Kanchipuram.</p>
+    </article>
+    <article class="card sc" data-sc="slideR" style="--d:120">
+      <p class="role">The groom</p>
+      <p class="who" lang="ta">செல்வன். வெற்றி</p>
+      <p class="who-en">Vetri</p>
+      <p class="par" lang="ta">திரு. ரா. இளங்கோ மற்றும் திருமதி. க. தாமரை அவர்களின் அன்புப் புதல்வன், வாலாஜாபாத்.</p>
+      <p class="par-en">Son of Mr. R. Ilango and Mrs. K. Thamarai, Walajabad.</p>
+    </article>
+  </div>
+  <p class="bless sc" data-sc="rise" style="--d:80"><span lang="ta">இரு குடும்பங்களும் இணையும் இந்த இனிய நாளில் உங்கள் வருகையே எங்கள் பெரும் பாக்கியம்.</span><span class="e">Two families, one new thread. Your presence is the finest gift.</span></p>
+</section>
+
+<div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+
+<!-- ======================== COUNTDOWN ======================== -->
+<section class="s-count decor dark" id="countdown-section">
+  <header class="sh sc" data-sc="unroll">
+    <p class="eyebrow">Until the muhurtham</p>
+    <h2><span lang="ta">மணநாள் வரை</span><span class="en">The Countdown</span></h2>
+  </header>
+  <div id="countdown" role="timer" aria-label="Time left until 18 April 2027, 8:00 AM IST">
+    <div data-unit="days" data-label="நாள்&#10;Days" class="sc" data-sc="fold">000</div>
+    <div data-unit="hours" data-label="மணி&#10;Hours" class="sc" data-sc="fold" style="--d:110">00</div>
+    <div data-unit="minutes" data-label="நிமிடம்&#10;Minutes" class="sc" data-sc="fold" style="--d:220">00</div>
+    <div data-unit="seconds" data-label="வினாடி&#10;Seconds" class="sc" data-sc="fold" style="--d:330">00</div>
+  </div>
+  <p id="married" hidden><span lang="ta">எங்களுக்குத் திருமணம் ஆயிற்று. உங்கள் ஆசிகளுக்கு மிக்க நன்றி.</span><br>We are married. Thank you for every blessing.</p>
+  <div class="cal-row sc" data-sc="rise" style="--d:150">
+    <a id="add-to-calendar" class="btn" href="#" download="kayal-vetri-muhurtham.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5"/></svg>Add to calendar</a>
+    <p class="cal-note">Muhurtham, 18 April 2027, 8:00 AM IST</p>
+  </div>
+</section>
+
+<div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+
+<!-- ======================== STORY ======================== -->
+<section class="s-story" id="story">
+  <header class="sh sc" data-sc="unroll">
+    <p class="eyebrow">How a thread became a knot</p>
+    <h2><span lang="ta">எங்கள் கதை</span><span class="en">Our Story</span></h2>
+  </header>
+  <ol class="story">
+    <li class="sc" data-sc="slideL">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M9 41 V23 a15 15 0 0 1 30 0 V41"/><path pathLength="1" d="M13 41 V24 a11 11 0 0 1 22 0 V41"/><circle pathLength="1" cx="24" cy="12" r="2.6"/><circle pathLength="1" cx="15.5" cy="15" r="2.2"/><circle pathLength="1" cx="32.5" cy="15" r="2.2"/><path pathLength="1" d="M6 41 H42"/></svg></span>
+      <div>
+        <span class="yr">2021</span>
+        <h3><span lang="ta">ஒரு திருமண மண்டபத்தில்</span><span class="en">A wedding hall, a wrong turn</span></h3>
+        <p lang="ta" class="p-ta">தன் உறவினரின் திருமணத்திற்கு வந்த வெற்றி மண்டபத்தைத் தேடிக் குழம்பி நின்றார். வழி சொன்னவர் கயல்.</p>
+        <p>Vetri came to a cousin's wedding and could not find the hall. Kayal, a guest herself, pointed him to the right door.</p>
+      </div>
+    </li>
+    <li class="sc" data-sc="slideR" style="--d:60">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M12 8 H36 a3 3 0 0 1 3 3 V34 H9 V11 a3 3 0 0 1 3-3Z"/><rect pathLength="1" x="14" y="13" width="20" height="9" rx="1.5"/><circle pathLength="1" cx="15.5" cy="29" r="1.8"/><circle pathLength="1" cx="32.5" cy="29" r="1.8"/><path pathLength="1" d="M14 38 L10 44 M34 38 L38 44 M5 44 H43"/></svg></span>
+      <div>
+        <span class="yr">2022</span>
+        <h3><span lang="ta">ஞாயிறு ரயில்</span><span class="en">The Sunday train</span></h3>
+        <p lang="ta" class="p-ta">சென்னையிலிருந்து ஒவ்வொரு ஞாயிறும் காஞ்சிபுரத்துக்கு ஒரு ரயில். பட்டு நெசவு, பேச்சு, ஒரு தேநீர்.</p>
+        <p>Every Sunday he took the early train from Chennai. A loom visit, long talks and one very strong tea.</p>
+      </div>
+    </li>
+    <li class="sc" data-sc="slideL" style="--d:60">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 34 C17 29 17 21 24 11 C31 21 31 29 24 34Z"/><path pathLength="1" d="M24 34 C14 33 9 27 9 20 C16 20 22 25 24 34Z"/><path pathLength="1" d="M24 34 C34 33 39 27 39 20 C32 20 26 25 24 34Z"/><path pathLength="1" d="M5 39 Q24 46 43 39"/></svg></span>
+      <div>
+        <span class="yr">2025</span>
+        <h3><span lang="ta">கோயில் குளக்கரையில்</span><span class="en">By the temple tank</span></h3>
+        <p lang="ta" class="p-ta">மாலை நேரம், தாமரை மலர்ந்த குளம். வெற்றி கேட்டார், கயல் புன்னகையுடன் சம்மதித்தார்.</p>
+        <p>At dusk, beside lotuses on still water, Vetri asked. Kayal laughed, then said yes.</p>
+      </div>
+    </li>
+    <li class="sc" data-sc="slideR" style="--d:60">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M14 22 H34 C36 31 32 41 24 41 C16 41 12 31 14 22Z"/><path pathLength="1" d="M16.5 22 C17 20 31 20 31.5 22"/><circle pathLength="1" cx="24" cy="15" r="5"/><path pathLength="1" d="M24 10 C20 3 13 5 13 5 C15 10 20 12 24 10Z"/><path pathLength="1" d="M24 10 C28 3 35 5 35 5 C33 10 28 12 24 10Z"/></svg></span>
+      <div>
+        <span class="yr">2026</span>
+        <h3><span lang="ta">இரு குடும்பங்கள்</span><span class="en">Two families say yes</span></h3>
+        <p lang="ta" class="p-ta">பெரியோர்கள் சந்தித்தனர். பூ, பழம், இனிப்புடன் நாளும் குறிக்கப்பட்டது: 18 ஏப்ரல் 2027.</p>
+        <p>The elders met over flowers, fruit and sweets, and the day was fixed: 18 April 2027.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+
+<!-- ======================== EVENTS ======================== -->
+<section class="s-events dark" id="events">
+  <header class="sh sc" data-sc="unroll">
+    <p class="eyebrow">Three days of silk and joy</p>
+    <h2><span lang="ta">திருமண நிகழ்வுகள்</span><span class="en">The Celebrations</span></h2>
+  </header>
+  <div class="evs">
+    <article class="ev sc" data-sc="slideL">
+      <p class="no">01</p>
+      <h3><span lang="ta">நிச்சயதார்த்தம்</span><span class="en">Nichayathartham</span></h3>
+      <p class="about">The betrothal, with exchange of plates and blessings.</p>
+      <dl>
+        <dt>Day</dt><dd><span lang="ta">சனிக்கிழமை</span>Saturday</dd>
+        <dt>Date</dt><dd><time datetime="2027-04-17">17 April 2027</time></dd>
+        <dt>Time</dt><dd><time datetime="2027-04-17T17:30">5:30 PM</time> <span lang="ta">மாலை 5:30 மணி</span></dd>
+        <dt>Place</dt><dd>Pattu Maaligai, Kanchipuram</dd>
+      </dl>
+    </article>
+    <article class="ev b2 sc" data-sc="slideR" style="--d:80">
+      <p class="no">02</p>
+      <h3><span lang="ta">முகூர்த்தம்</span><span class="en">Muhurtham</span></h3>
+      <p class="about">The wedding itself: the thali, the knot and the seven steps.</p>
+      <dl>
+        <dt>Day</dt><dd><span lang="ta">ஞாயிற்றுக்கிழமை</span>Sunday</dd>
+        <dt>Date</dt><dd><time datetime="2027-04-18">18 April 2027</time></dd>
+        <dt>Time</dt><dd><time datetime="2027-04-18T08:00">8:00 AM</time> <span lang="ta">காலை 8:00 மணி</span></dd>
+        <dt>Place</dt><dd>Pattu Maaligai, Kanchipuram</dd>
+      </dl>
+    </article>
+    <article class="ev b3 sc" data-sc="slideL" style="--d:80">
+      <p class="no">03</p>
+      <h3><span lang="ta">வரவேற்பு</span><span class="en">Reception</span></h3>
+      <p class="about">An evening of dinner, music and photographs with family.</p>
+      <dl>
+        <dt>Day</dt><dd><span lang="ta">ஞாயிற்றுக்கிழமை</span>Sunday</dd>
+        <dt>Date</dt><dd><time datetime="2027-04-18">18 April 2027</time></dd>
+        <dt>Time</dt><dd><time datetime="2027-04-18T18:30">6:30 PM</time> <span lang="ta">மாலை 6:30 மணி</span></dd>
+        <dt>Place</dt><dd>Pattu Maaligai, Kanchipuram</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+
+<!-- ======================== VENUE ======================== -->
+<section class="s-venue" id="venue">
+  <header class="sh sc" data-sc="unroll">
+    <p class="eyebrow">Where to find us</p>
+    <h2><span lang="ta">மணவிழா நடைபெறும் இடம்</span><span class="en">The Venue</span></h2>
+  </header>
+  <div class="map sc" data-sc="rise">
+    <svg viewBox="0 0 340 230" role="img" aria-label="Drawn map: the railway station on the left, a river below, and Pattu Maaligai on Silk Weavers Street marked with a peacock pin">
+      <rect width="340" height="230" fill="#f6ead0"/>
+      <rect width="340" height="230" fill="url(#weave)" opacity=".8"/>
+      <path d="M-10 178 C60 150 110 205 180 186 C250 166 290 205 350 186" fill="none" stroke="#7fb8c4" stroke-width="22" stroke-linecap="round"/>
+      <path d="M-10 178 C60 150 110 205 180 186 C250 166 290 205 350 186" fill="none" stroke="#a9d3da" stroke-width="12" stroke-linecap="round"/>
+      <g fill="none" stroke="#fff9ec" stroke-width="12" stroke-linecap="round"><path d="M-10 70 H350"/><path d="M96 -10 V150"/><path d="M232 -10 V150"/><path d="M96 70 C140 40 190 40 232 70"/></g>
+      <g fill="none" stroke="#c9a763" stroke-width="1.4" stroke-linecap="round"><path d="M-10 64 H350 M-10 76 H350 M90 -10 V150 M102 -10 V150 M226 -10 V150 M238 -10 V150"/></g>
+      <g fill="#e6cf9b" stroke="#c9a763" stroke-width="1"><rect x="12" y="14" width="30" height="26" rx="2"/><rect x="50" y="22" width="30" height="34" rx="2"/><rect x="114" y="92" width="34" height="26" rx="2"/><rect x="156" y="98" width="52" height="32" rx="2"/><rect x="250" y="94" width="34" height="30" rx="2"/><rect x="292" y="100" width="36" height="26" rx="2"/><rect x="250" y="12" width="40" height="34" rx="2"/><rect x="12" y="92" width="34" height="30" rx="2"/><rect x="118" y="12" width="40" height="32" rx="2"/></g>
+      <g transform="translate(22 108)"><rect width="36" height="22" rx="3" fill="#0d5a76" stroke="#073a52"/><path d="M5 22 V16 h8 v6 M23 22 V16 h8 v6" fill="none" stroke="#f3d58a"/><text x="18" y="-4" text-anchor="middle" font-family="Jost,sans-serif" font-size="9" fill="#5a0830">Station</text></g>
+      <path class="route" d="M40 108 C40 90 60 70 96 70 H200 C206 70 208 66 208 58" fill="none" stroke="#9b1260" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 6"/>
+      <text x="170" y="58" text-anchor="middle" font-family="Jost,sans-serif" font-size="9.5" fill="#7a4a08" letter-spacing="1">SILK WEAVERS STREET</text>
+      <text x="12" y="212" font-family="Jost,sans-serif" font-size="9.5" fill="#245968" letter-spacing="1">RIVER</text>
+      <g transform="translate(208 30)">
+        <use href="#gopuram" x="-17" y="-22" width="34" height="46" style="--win:#6e0a3e"/>
+        <path d="M0 30 C-10 18 -9 6 0 -4" fill="none"/>
+      </g>
+      <g transform="translate(208 12)">
+        <path d="M0 0 C-14 0 -17 -22 0 -40 C17 -22 14 0 0 0Z" transform="translate(0 4)" fill="#9b1260" stroke="#f3d58a" stroke-width="1.6"/>
+        <circle cx="0" cy="-22" r="6.5" fill="#0d5a76" stroke="#f3d58a" stroke-width="1.4"/><circle cx="0" cy="-22" r="2.4" fill="#f3d58a"/>
+      </g>
+      <g transform="translate(300 28)" fill="none" stroke="#5a0830" stroke-width="1.4"><circle r="13"/><path d="M0 -10 L4 4 L0 1 L-4 4Z" fill="#9b1260"/><text y="-17" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5a0830" stroke="none">N</text></g>
+    </svg>
+  </div>
+  <address id="venue-address" class="sc" data-sc="rise" style="--d:100">
+    <p class="vn" lang="ta">பட்டு மாளிகை</p>
+    <p class="vn-en">Pattu Maaligai</p>
+    <p>Kalyana Mandapam, 12 Silk Weavers Street<br>Near the Old Weavers' Colony<br>Kanchipuram, Tamil Nadu 631 501</p>
+  </address>
+  <div class="venue-btn sc" data-sc="rise" style="--d:160">
+    <a id="map-link" class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kanchipuram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Open in Maps</a>
+  </div>
+</section>
+
+<div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+
+<!-- ======================== NOTES ======================== -->
+<section class="s-notes" id="notes">
+  <header class="sh sc" data-sc="unroll">
+    <p class="eyebrow">A few helpful notes</p>
+    <h2><span lang="ta">சில குறிப்புகள்</span><span class="en">Good to Know</span></h2>
+  </header>
+  <div class="notes">
+    <article class="note sc" data-sc="slideL">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M16 8 L24 5 L32 8 L41 17 L35 23 L32 20.5 V41 H16 V20.5 L13 23 L7 17Z"/><path pathLength="1" d="M16 8 Q24 15 32 8"/></svg></span>
+      <div><h3><span lang="ta">உடை</span><span class="en">Dress</span></h3><p>Silk sarees and veshtis are most welcome. Magenta, peacock blue, ivory and gold will look lovely with the hall.</p></div>
+    </article>
+    <article class="note sc" data-sc="slideR" style="--d:60">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M10 40 C20 40 18 26 26 26 C35 26 31 15 38 10"/><circle pathLength="1" cx="10" cy="40" r="3"/><circle pathLength="1" cx="38" cy="9" r="3.4"/></svg></span>
+      <div><h3><span lang="ta">பயணம்</span><span class="en">Travel</span></h3><p>Kanchipuram is about two hours from Chennai by road or train. The hall is a short auto ride from the station.</p></div>
+    </article>
+    <article class="note sc" data-sc="slideL" style="--d:60">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M7 24 L24 9 L41 24"/><path pathLength="1" d="M11 21 V40 H37 V21"/><path pathLength="1" d="M20 40 V30 H28 V40"/></svg></span>
+      <div><h3><span lang="ta">தங்குமிடம்</span><span class="en">Stay</span></h3><p>Rooms for out-of-town guests are held at nearby lodges. Please tell us by 1 April 2027 and we will arrange them.</p></div>
+    </article>
+    <article class="note sc" data-sc="slideR" style="--d:60">
+      <span class="ico draw"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M10 21 H38 V41 H10Z"/><path pathLength="1" d="M7 14 H41 V21 H7Z"/><path pathLength="1" d="M24 14 V41"/><path pathLength="1" d="M24 14 C17 4 11 11 24 14 C37 11 31 4 24 14Z"/></svg></span>
+      <div><h3><span lang="ta">பரிசு</span><span class="en">Gifts</span></h3><p>Your blessings are all we ask. If you wish to give something, a handloom piece or a sapling for the family garden would make us happy.</p></div>
+    </article>
+  </div>
+</section>
+
+<div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+
+<!-- ======================== RSVP ======================== -->
+<section class="s-rsvp dark" id="rsvp">
+  <header class="sh sc" data-sc="unroll">
+    <p class="eyebrow">Will you join us?</p>
+    <h2><span lang="ta">உங்கள் வருகையைத் தெரிவிக்கவும்</span><span class="en">RSVP</span></h2>
+  </header>
+  <form class="sc" data-sc="rise" novalidate>
+    <label class="f"><span class="lab"><span lang="ta">பெயர்</span> · Your name</span><input type="text" name="who" autocomplete="name" required></label>
+    <label class="f"><span class="lab"><span lang="ta">விருந்தினர் எண்ணிக்கை</span> · Guests</span><input type="number" name="guests" min="1" max="10" value="1" inputmode="numeric" required></label>
+    <fieldset><legend class="lab"><span lang="ta">வருகை</span> · Attending?</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="attend" value="yes"><span><span lang="ta">வருகிறேன்</span><br>Joyfully yes</span></label>
+        <label class="choice"><input type="radio" name="attend" value="no"><span><span lang="ta">வர இயலாது</span><br>Cannot make it</span></label>
+      </div>
+    </fieldset>
+    <label class="f"><span class="lab"><span lang="ta">வாழ்த்துச் செய்தி</span> · A message (optional)</span><textarea name="msg" maxlength="300"></textarea></label>
+    <p class="err" role="alert" aria-live="polite"></p>
+    <button class="btn" type="submit">Send our reply</button>
+    <p class="small-note">Sample invite: replies are not sent.</p>
+  </form>
+  <div class="thanks" role="status" aria-live="polite">
+    <h3 lang="ta">மிக்க நன்றி!</h3>
+    <p class="thanks-msg">Thank you.</p>
+    <p class="small-note">Sample invite: replies are not sent.</p>
+  </div>
+</section>
+
+<div class="zband"><svg aria-hidden="true"><rect y="3" width="100%" height="2" fill="url(#gold)"/><g transform="translate(0 10)"><rect width="100%" height="24" fill="url(#zari)"/></g><rect y="39" width="100%" height="2" fill="url(#gold)"/></svg></div>
+
+<!-- ======================== CLOSING ======================== -->
+<section class="s-close decor" id="closing">
+  <div class="cl-art sc" data-sc="rise" aria-hidden="true"><svg class="p" viewBox="0 0 80 90"><use href="#mayil"/></svg><svg class="g" viewBox="0 0 60 80"><use href="#gopuram"/></svg><svg class="p p2" viewBox="0 0 80 90"><use href="#mayil"/></svg></div>
+  <div class="sc" data-sc="rise">
+    <p class="cl-ta" lang="ta">வாருங்கள், வாழ்த்துங்கள்</p>
+    <p class="cl-en">Come, and bless us</p>
+  </div>
+  <p class="sign goldtxt sc" data-sc="unroll" lang="ta" style="--d:120">கயல் &amp; வெற்றி</p>
+  <p class="sign-en sc" data-sc="rise" style="--d:200">Kayal &amp; Vetri</p>
+  <a id="share-whatsapp" class="btn sc" data-sc="rise" style="--d:260" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.4-2-1-.8.8a3.6 3.6 0 0 1-1.6-1.6l.8-.8-1-2L9 9.5z"/></svg>Share on WhatsApp</a>
+  <p id="made-by"><span>Made by <a href="../../">The Extra Hands</a></span><a href="https://www.instagram.com/swathi_krithvi/" target="_blank" rel="noopener">Get an invite like this</a></p>
+</section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function $(s,c){return (c||document).querySelector(s);}
+  function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* lotus petals for the medallion */
+  function petals(g,n,len,wid,rot){
+    var s='';
+    for(var i=0;i<n;i++){
+      s+='<path transform="rotate('+(rot+i*360/n)+')" d="M0 -'+len+' C'+wid+' -'+(len*.74)+' '+wid+' -'+(len*.32)+' 0 -'+(len*.14)+' C-'+wid+' -'+(len*.32)+' -'+wid+' -'+(len*.74)+' 0 -'+len+'Z"/>';
+    }
+    g.innerHTML=s;
+  }
+  petals($('#medal .petA'),16,76,17,0);
+  petals($('#medal .petB'),16,54,12,11.25);
+
+  /* sheen follows a finger or the cursor */
+  function follow(box,el){
+    var raf=0,tx=0;
+    function set(e){
+      var r=box.getBoundingClientRect();
+      tx=e.clientX-r.left;
+      if(!raf){raf=requestAnimationFrame(function(){raf=0;el.style.transform='translate3d('+tx+'px,0,0)';});}
+    }
+    box.addEventListener('pointermove',set,{passive:true});
+    box.addEventListener('pointerdown',set,{passive:true});
+  }
+  follow($('.cv-l1'),$('.cv-l1 .sheen'));
+  follow($('#hero'),$('#hero .sheen'));
+
+  /* opening chime, off unless asked for */
+  var soundOn=false,ac;
+  function chime(){
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      [523.25,659.25,783.99,1046.5].forEach(function(f,i){
+        var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.16;
+        o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+        o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.3);
+      });
+    }catch(e){}
+  }
+  var st=$('#sound-toggle');
+  st.addEventListener('click',function(e){
+    e.stopPropagation();
+    soundOn=!soundOn;
+    st.setAttribute('aria-pressed',soundOn);
+    st.setAttribute('aria-label',soundOn?'Sound on. Tap to turn off.':'Sound off. Tap to turn on the opening chime.');
+    if(soundOn)chime();
+  });
+
+  /* the opening */
+  var cover=$('#cover'),opened=false;
+  function finish(){
+    root.classList.add('opened');
+    window.scrollTo(0,0);
+    cover.setAttribute('aria-hidden','true');
+  }
+  function openInvite(){
+    if(opened)return;
+    opened=true;
+    root.classList.add('opening');
+    if(soundOn)chime();
+    setTimeout(finish,2300);
+  }
+  $('#open-invite').addEventListener('click',function(e){e.stopPropagation();openInvite();});
+  $('.cv-l1').addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sound-toggle'))return;openInvite();});
+  if(reduce){opened=true;finish();}
+
+  /* scroll scenes */
+  var sc=$$('.sc');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    sc.forEach(function(n){io.observe(n);});
+  }else{sc.forEach(function(n){n.classList.add('in');});}
+
+  /* pause ambient loops when the tab is hidden */
+  document.addEventListener('visibilitychange',function(){root.classList.toggle('paused',document.hidden);});
+
+  /* countdown to 18 April 2027, 8:00 AM IST */
+  var target=new Date('2027-04-18T08:00:00+05:30').getTime();
+  var units={days:$('[data-unit=days]'),hours:$('[data-unit=hours]'),minutes:$('[data-unit=minutes]'),seconds:$('[data-unit=seconds]')};
+  function pad(n,l){n=String(n);while(n.length<l)n='0'+n;return n;}
+  function put(k,v){if(units[k].textContent!==v)units[k].textContent=v;}
+  function tick(){
+    var d=target-Date.now();
+    if(d<=0){$('#countdown').hidden=true;$('#married').hidden=false;return false;}
+    var s=Math.floor(d/1000);
+    put('days',pad(Math.floor(s/86400),3));
+    put('hours',pad(Math.floor(s%86400/3600),2));
+    put('minutes',pad(Math.floor(s%3600/60),2));
+    put('seconds',pad(s%60,2));
+    return true;
+  }
+  if(tick()){var timer=setInterval(function(){if(!tick())clearInterval(timer);},1000);}
+
+  /* add to calendar */
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Extra Hands//Sample Invite//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+    'UID:kayal-vetri-muhurtham@sample.invite','DTSTAMP:20261214T000000Z','DTSTART:20270418T023000Z','DTEND:20270418T050000Z',
+    'SUMMARY:Kayal & Vetri Muhurtham','LOCATION:Pattu Maaligai\\, Kanchipuram','DESCRIPTION:Wedding of Kayal and Vetri. Sample invite.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  try{$('#add-to-calendar').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));}catch(e){}
+
+  /* whatsapp share */
+  var msg='Kayal & Vetri invite you to their wedding on 18 April 2027 in Kanchipuram. '+location.href;
+  $('#share-whatsapp').href='https://wa.me/?text='+encodeURIComponent(msg);
+
+  /* rsvp (sample only: nothing is sent) */
+  var box=$('#rsvp'),form=$('form',box),err=$('.err',box);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var who=form.elements.who.value.trim(),g=parseInt(form.elements.guests.value,10),a=form.elements.attend.value;
+    if(!who){err.textContent='Please add your name.';form.elements.who.focus();return;}
+    if(!g||g<1||g>10){err.textContent='Please choose between 1 and 10 guests.';form.elements.guests.focus();return;}
+    if(!a){err.textContent='Please tell us if you can come.';return;}
+    err.textContent='';
+    $('.thanks-msg',box).textContent=a==='yes'?('Thank you, '+who+'. We cannot wait to see you'+(g>1?' and your '+(g-1)+' guest'+(g>2?'s':''):'')+'.'):('Thank you, '+who+'. You will be missed, and we will carry your blessings with us.');
+    box.classList.add('done');
+    $('.thanks',box).classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
