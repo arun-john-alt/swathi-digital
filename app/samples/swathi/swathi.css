@@ -291,53 +291,84 @@ body:has(.sw) {
   object-position: 50% 22%;
   filter: grayscale(1) contrast(1.08);
 }
-/* her name, written across the photo. Each stroke is a letter; they are drawn one after another. */
+/* her signature, across the photo: signed fast, stroke after stroke */
 .sw-sign {
   position: absolute;
-  left: -38%;
-  top: 34%;
-  width: 176%;
+  left: -40%;
+  top: 30%;
+  width: 180%;
   overflow: visible;
   pointer-events: none;
-  rotate: -6deg;
+  rotate: -8deg;
 }
 .sw-sign path {
   fill: none;
   stroke: var(--acc);
-  stroke-width: 9;
+  stroke-width: 7;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
-  stroke-dashoffset: 0; /* written, until the script is there to write it */
+  stroke-dashoffset: 0; /* signed, until the script is there to sign it */
 }
 .sw-live .sw-sign path {
   stroke-dashoffset: 1;
 }
 .sw-live .sw-note.is-in .sw-sign path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 420ms ease-in-out;
-}
-.sw-live .sw-note.is-in .sw-sign path:nth-child(1) {
-  transition-delay: 300ms;
+  transition: stroke-dashoffset 520ms cubic-bezier(0.5, 0, 0.3, 1) 300ms;
 }
 .sw-live .sw-note.is-in .sw-sign path:nth-child(2) {
-  transition-delay: 720ms;
+  transition-duration: 900ms;
+  transition-delay: 760ms;
 }
 .sw-live .sw-note.is-in .sw-sign path:nth-child(3) {
-  transition-delay: 1140ms;
+  transition-duration: 200ms;
+  transition-delay: 1640ms;
 }
 .sw-live .sw-note.is-in .sw-sign path:nth-child(4) {
-  transition-delay: 1560ms;
+  transition-duration: 100ms;
+  transition-delay: 1840ms;
 }
 .sw-live .sw-note.is-in .sw-sign path:nth-child(5) {
-  transition-delay: 1980ms;
+  transition-duration: 620ms;
+  transition-delay: 1960ms;
 }
-.sw-live .sw-note.is-in .sw-sign path:nth-child(6) {
-  transition-delay: 2400ms;
-}
-.sw-live .sw-note.is-in .sw-sign path:nth-child(7) {
-  transition-delay: 2900ms;
-  transition-duration: 600ms;
+/* phones: the photo fills the width, and the two lines of words run above and below it where they can be read
+   (behind a narrow photo they were cut in half, with a lot of empty green around) */
+@media (max-width: 899px) {
+  .sw-note {
+    display: grid;
+    /* one column as wide as the screen: the long sliding rows must not stretch it */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    min-height: 0;
+    padding: 56px 0 64px;
+  }
+  .sw-rows {
+    display: contents;
+  }
+  .sw-row {
+    font-size: 13vw;
+  }
+  .sw-row--serif {
+    order: 1;
+    font-size: 14vw;
+    opacity: 0.75;
+  }
+  .sw-note__card {
+    order: 2;
+    width: 78vw;
+    justify-self: center;
+  }
+  .sw-row:not(.sw-row--serif) {
+    order: 3;
+  }
+  /* the photo is nearly as wide as the screen here, so the signature stays within it */
+  .sw-sign {
+    left: -13%;
+    width: 126%;
+    top: 38%;
+  }
 }
 
 /* ---------- the statement: one job rolls up, the next takes its place ---------- */

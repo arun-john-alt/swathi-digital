@@ -211,30 +211,27 @@ function HamperScene() {
   );
 }
 
-// The portfolio's card: her portrait, trying on her hats one after another, with the word keeping step. CSS only.
-const JOBS = [['design', 'Web designer'], ['ads', 'Runs the ads'], ['backend', 'Keeps the backend moving'], ['mom', 'Awesome mom']];
+// The portfolio's card: she stands at the foot of the card and her hats drop onto her head one after another until
+// she is wearing them all; then they lift off and it starts again. The words stay still. CSS only.
 function SwathiScene({ base }) {
   return (
     <span className="lq-scene lq-scene--swathi" aria-hidden="true">
+      <span className="lq-sw__words">
+        <small>Swathi</small>
+        does it all
+        <i>Websites · Ads · Backend · Mom · and more</i>
+      </span>
       <span className="lq-sw__box">
         <img src={`${base}/samples/swathi/hero.webp`} alt="" width="1320" height="1450" loading="lazy" decoding="async" />
         <svg viewBox="0 0 660 725" stroke="#16130f" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
           <g transform={HEAD}>
-            {JOBS.map(([id], i) => (
-              <g className="lq-bq__look" key={id} style={{ '--i': i }}>
+            {['backend', 'design', 'ads', 'mom'].map((id, i) => (
+              <g className={`lq-sw__hat lq-sw__hat--${id}`} key={id} style={{ '--i': i }}>
                 {HATS[id]}
               </g>
             ))}
           </g>
         </svg>
-      </span>
-      <span className="lq-sw__words">
-        <small>Swathi</small>
-        {JOBS.map(([id, job], i) => (
-          <span className="lq-bq__look" key={id} style={{ '--i': i }}>
-            {job}
-          </span>
-        ))}
       </span>
     </span>
   );

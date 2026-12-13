@@ -1925,16 +1925,16 @@ body:has(.lq) {
 .lq-bq__words span {
   grid-area: 1 / 1;
 }
-/* the portfolio (SampleScene.jsx): her portrait, trying on her hats one after another (3 s each, the same loop
-   as the boutique's outfits), with the word keeping step. Sizes follow the card's width. */
+/* the portfolio (SampleScene.jsx): she stands at the foot of the card, cut off by its edge like a real portrait,
+   and her hats drop on one after another. The words stay still. */
 .lq-scene--swathi {
   background: #f1efe6;
 }
 .lq-sw__box {
   position: absolute;
-  left: 52cqw;
-  top: 7cqw;
-  width: 34cqw;
+  right: 7cqw;
+  bottom: -14%;
+  height: 86%;
   aspect-ratio: 660 / 725;
 }
 /* (the longer selector outranks the cards' own picture rule, which would stretch her to fill the card) */
@@ -1955,24 +1955,59 @@ body:has(.lq) {
   overflow: visible;
   filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
 }
+/* where each hat rests in the stack (the same as on her page) */
+.lq-sw__hat--ads {
+  translate: 6px -56px;
+  rotate: -7deg;
+}
+.lq-sw__hat--mom {
+  translate: -2px -132px;
+  rotate: 6deg;
+}
 .lq-sw__words {
   position: absolute;
   left: 5cqw;
-  bottom: 4cqw;
+  bottom: 5cqw;
   display: grid;
-  max-width: 44cqw;
-  font: 400 clamp(1.4rem, 6.4cqw, 4.4rem) / 0.96 'DM Serif Display', Georgia, serif;
+  max-width: 50cqw;
+  font: 400 clamp(1.7rem, 8.4cqw, 5.6rem) / 0.94 'DM Serif Display', Georgia, serif;
   color: #16130f;
 }
 .lq-sw__words small {
-  margin-bottom: 0.6em;
+  margin-bottom: 0.5em;
   font: 600 clamp(0.6rem, 1.3cqw, 0.75rem) / 1 var(--body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8d897c;
 }
-.lq-sw__words .lq-bq__look {
-  grid-area: 2 / 1;
+.lq-sw__words i {
+  margin-top: 1em;
+  font: 600 clamp(0.56rem, 1.25cqw, 0.72rem) / 1.4 var(--body);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9480f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lq-sw__hat {
+    animation: lq-sw-drop 7s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 0.55s + 0.4s) infinite backwards;
+  }
+}
+@keyframes lq-sw-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-260px) rotate(-18deg);
+  }
+  7%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) rotate(10deg);
+  }
 }
 /* an odd number of samples: the first one takes the whole row, on a wider picture */
 @media (min-width: 768px) {

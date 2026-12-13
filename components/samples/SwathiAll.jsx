@@ -217,15 +217,13 @@ export default function SwathiAll({ base = '', contact, work }) {
           </div>
           <figure className="sw-note__card">
             <img src={`${base}/samples/swathi/note.jpg`} alt="Swathi, smiling, looking down" width="760" height="1013" loading="lazy" decoding="async" />
-            {/* her name, written in one go: each stroke follows the one before */}
-            <svg className="sw-sign" viewBox="0 0 640 300" role="img" aria-label="Swathi">
-              <path pathLength="1" d="M150 76 C 118 50, 74 72, 90 110 C 104 142, 162 150, 152 192 C 144 224, 88 224, 78 194" />
-              <path pathLength="1" d="M186 150 C 184 178, 190 206, 206 200 C 222 194, 224 166, 224 150 C 224 178, 230 206, 246 200 C 262 194, 266 166, 260 148 C 266 160, 280 158, 292 150" />
-              <path pathLength="1" d="M330 156 C 316 138, 288 148, 288 176 C 288 204, 318 206, 330 180 L 332 150 C 330 186, 334 206, 352 198" />
-              <path pathLength="1" d="M352 198 C 364 190, 372 150, 376 96 C 374 140, 370 190, 386 200 C 396 204, 406 196, 412 188 M 354 132 L 402 128" />
-              <path pathLength="1" d="M412 188 C 424 160, 432 110, 428 74 C 426 60, 418 62, 418 80 L 418 200 C 418 166, 444 140, 452 166 C 456 182, 452 200, 466 200 C 476 200, 482 190, 488 180" />
-              <path pathLength="1" d="M488 180 C 492 168, 496 156, 498 150 C 496 176, 496 200, 512 200 C 526 200, 534 188, 544 174 M 500 122 l 1 1" />
-              <path pathLength="1" d="M70 256 C 220 232, 420 238, 580 250" />
+            {/* her signature: an S, the rest of her name in one quick run, a cross, a dot and a flourish under it */}
+            <svg className="sw-sign" viewBox="0 0 640 300" role="img" aria-label="Swathi's signature">
+              <path pathLength="1" d="M176 58 C 118 22, 44 66, 80 122 C 112 168, 196 150, 172 218 C 154 266, 58 252, 40 198 C 30 166, 112 192, 182 168" />
+              <path pathLength="1" d="M182 168 C 198 118, 208 216, 228 174 C 242 130, 252 214, 274 170 C 288 148, 302 150, 302 178 C 302 200, 322 196, 332 168 C 346 108, 354 68, 358 36 C 352 120, 346 202, 374 196 C 394 190, 402 108, 406 32 C 402 110, 400 150, 404 200 C 410 150, 442 140, 442 180 C 442 200, 458 196, 470 176 C 476 162, 482 152, 484 148 C 480 180, 488 202, 510 190 C 544 170, 584 128, 616 92" />
+              <path pathLength="1" d="M318 112 C 378 92, 432 84, 478 90" />
+              <path pathLength="1" d="M490 110 l 7 -9" />
+              <path pathLength="1" d="M626 150 C 520 252, 262 264, 56 238 C 190 256, 424 280, 606 240" />
             </svg>
           </figure>
         </section>
