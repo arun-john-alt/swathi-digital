@@ -1,35 +1,37 @@
 // Words for the staff-pass design sample at /samples/pass/ (the lanyard-pass story, after ruslanlabs.store/motion
 // at the owner's request, 2 Dec 2026).
-// Since 13 Dec 2026 (owner: "make each sample a made-up brand") the page is for Nook & Desk, a coworking space we
-// invented to show the design. Nothing here is a claim about a real business: the desks, plans and spaces are
-// made up, the pictures are drawings (scripts/make-pass-art.py), the tag on the page says "Made-up brand", and
-// the last step says so in words and leads to The Extra Hands.
+// The page is for Slow Sunday Yoga, a brand we invented to show the design (owner, 13 Dec 2026: "make each
+// sample a made-up brand"; 14 Dec: the first attempt, a coworking space, didn't say what it was about, so the
+// pass is a person's again: a yoga teacher introduces herself, her classes are on the screen, and the tickets
+// are class passes). Nothing here is a claim about a real business or person: Tara, the years and the classes
+// are made up, the pictures are drawings (scripts/make-pass-art.py), the tag on the page says "Made-up brand",
+// and the last step says so in words and leads to The Extra Hands.
 import { site } from './site';
 
 export const v3 = {
-  brand: 'Nook & Desk',
-  madeUp: 'Nook & Desk is a made-up brand. Design sample by The Extra Hands.',
-  person: { hello: 'Your desk is ready', role: 'Member pass', photo: '/samples/pass/member.svg' },
-  back: { big: '120', label: 'desks under one roof', years: 'Open 24/7', note: 'Wi-Fi · Coffee · Meeting rooms' },
-  tag: { big: '4', small: 'spaces' },
+  brand: 'Slow Sunday Yoga',
+  madeUp: 'Slow Sunday Yoga is a made-up brand. Design sample by The Extra Hands.',
+  person: { hello: "Hi, I'm Tara", role: 'Yoga teacher', photo: '/samples/pass/tara.svg' },
+  back: { big: '9', label: 'years of teaching', years: 'Since 2017', note: 'Small groups · All levels · Mats provided' },
+  tag: { big: '4', small: 'classes' },
   // the screen in step 3
   slides: [
-    { slug: 'hot-desks', name: 'Hot desks', type: 'sit anywhere' },
-    { slug: 'meeting-room', name: 'Meeting rooms', type: 'book by the hour' },
-    { slug: 'phone-booth', name: 'Phone booths', type: 'for quiet calls' },
-    { slug: 'cafe', name: 'The café', type: 'coffee on the house' },
+    { slug: 'morning-flow', name: 'Morning flow', type: 'wake up gently' },
+    { slug: 'strength', name: 'Strength', type: 'build it slowly' },
+    { slug: 'balance', name: 'Balance', type: 'steady on one foot' },
+    { slug: 'rest', name: 'Breath & rest', type: 'wind down' },
   ],
   tickets: [
-    { title: 'Day pass', sub: 'walk in, plug in', tone: 'accent' },
-    { title: 'Hot desk', sub: 'any desk, all month', tone: 'paper' },
-    { title: 'Fixed desk', sub: 'yours, with a locker', tone: 'ink' },
-    { title: 'Team room', sub: 'for 4 to 8 people', tone: 'paper' },
+    { title: 'Drop-in', sub: 'one class, any day', tone: 'accent' },
+    { title: 'Class pack', sub: 'ten classes, no rush', tone: 'paper' },
+    { title: 'Monthly', sub: 'come as often as you like', tone: 'ink' },
+    { title: 'One-to-one', sub: 'just you and Tara', tone: 'paper' },
   ],
   steps: [
-    { title: 'A desk whenever you need one.', line: 'Coworking for freelancers and small teams.', cta: 'Turn the pass over' },
-    { title: '120 desks, open all day.', line: 'Fast Wi-Fi, good coffee and quiet corners.', cta: 'See the spaces' },
-    { title: 'Four kinds of space.', line: 'An open floor, meeting rooms, phone booths and a café.', cta: 'See the plans' },
-    { title: 'Pick a plan.', line: 'By the day or by the month.', cta: 'Get your pass' },
+    { title: "Hi, I'm Tara. I teach yoga.", line: 'Small classes for people who sit all day.', cta: 'Turn the pass over' },
+    { title: '9 years on the mat.', line: 'Small groups, all levels, no pressure.', cta: 'See the classes' },
+    { title: 'Four classes a week.', line: 'Flow, strength, balance and rest.', cta: 'See the passes' },
+    { title: 'Pick your pass.', line: 'One class, or the whole month.', cta: 'Get your pass' },
     {
       title: 'This brand is made up. The design is real.',
       line: 'Want a site like this for your business? Tell us on Instagram.',
@@ -40,6 +42,6 @@ export const v3 = {
   ],
   message: (shop) =>
     shop
-      ? `Hi The Extra Hands! I run ${shop}. I saw the Nook & Desk sample and I'd like a site like that.`
-      : "Hi The Extra Hands! I saw the Nook & Desk sample and I'd like a site like that.",
+      ? `Hi The Extra Hands! I run ${shop}. I saw the Slow Sunday Yoga sample and I'd like a site like that.`
+      : "Hi The Extra Hands! I saw the Slow Sunday Yoga sample and I'd like a site like that.",
 };

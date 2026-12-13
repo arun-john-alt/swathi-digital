@@ -10,7 +10,7 @@ import SampleTag from '../../../components/SampleTag';
 import { v3 } from '../../../data/v3';
 
 const title = `${v3.brand} — a design sample by The Extra Hands`;
-const description = 'A made-up coworking brand, designed and built by The Extra Hands to show what a site can do.';
+const description = "A made-up yoga teacher's brand, designed and built by The Extra Hands to show what a site can do.";
 
 export const metadata = { title, description, openGraph: { title, description, type: 'website' } };
 

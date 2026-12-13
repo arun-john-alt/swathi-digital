@@ -21,9 +21,9 @@ export const samples = {
     {
       slug: 'pass',
       scene: 'pass',
-      name: 'Nook & Desk',
+      name: 'Slow Sunday Yoga',
       style: 'A story you pull',
-      text: 'A member pass on a lanyard. Pull it, flip it, follow the story.',
+      text: "A yoga teacher's pass on a lanyard. Pull it, flip it, follow her story.",
     },
   ],
 };

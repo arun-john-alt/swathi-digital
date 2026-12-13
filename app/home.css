@@ -1742,7 +1742,8 @@ body:has(.lq) {
   container-type: inline-size; /* sizes inside follow the card's width */
   contain: layout paint;
 }
-/* the pendulum: a weight swings across; the question gives way to the answer as it passes */
+/* the pendulum (SampleScene.jsx): the weight swings across and is the edge between two layers of words: the
+   answer on its left, the question on its right. The script moves the arm and the edge together. */
 .lq-scene--pendulum {
   background: radial-gradient(circle at 50% 40%, #ff8a4a, #ff6a2b 70%);
 }
@@ -1751,20 +1752,15 @@ body:has(.lq) {
   inset: 0;
   display: grid;
   place-items: center;
-  font: 400 clamp(1.5rem, 13cqw, 3.4rem) / 0.95 'Archivo Black', var(--anton);
+  padding: 0 14%;
+  font: 400 clamp(1.4rem, 11.5cqw, 3.2rem) / 0.95 'Archivo Black', var(--anton);
   text-transform: uppercase;
   text-align: center;
   color: #2b1208;
 }
-.lq-scene__q,
-.lq-scene__a {
-  grid-area: 1 / 1;
-  padding: 0 8%;
-  animation: lq-scene-q 5.6s ease-in-out infinite;
-}
 .lq-scene__a {
   color: #fff8f1;
-  animation-name: lq-scene-a;
+  clip-path: inset(0 100% 0 0); /* still picture: the question, whole */
 }
 .lq-scene__arm {
   position: absolute;
@@ -1774,7 +1770,8 @@ body:has(.lq) {
   height: 84%;
   background: #2b1208;
   transform-origin: 50% 0;
-  animation: lq-scene-swing 2.8s ease-in-out infinite alternate;
+  transform: rotate(46deg);
+  will-change: transform;
 }
 .lq-scene__arm i {
   position: absolute;
@@ -1800,49 +1797,14 @@ body:has(.lq) {
   box-shadow: 0 0.62em 0 0.02em #fff8f1; /* the i under its dot */
   font-size: clamp(14px, 5.6cqw, 24px);
 }
-@keyframes lq-scene-swing {
-  from {
-    transform: rotate(34deg);
-  }
-  to {
-    transform: rotate(-34deg);
-  }
-}
-@keyframes lq-scene-q {
-  0%,
-  42% {
-    opacity: 1;
-    transform: none;
-  }
-  50%,
-  92% {
-    opacity: 0;
-    transform: translateX(-6%);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes lq-scene-a {
-  0%,
-  42% {
-    opacity: 0;
-    transform: translateX(6%);
-  }
-  50%,
-  92% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(6%);
-  }
-}
-/* the pass: a member card sways on its lanyard */
+/* the pass (SampleScene.jsx): a card on a lanyard that can be pulled; it springs back and bounces */
 .lq-scene--pass {
   background: #ece8e1;
+  touch-action: pan-y; /* a sideways pull is ours; up and down still scrolls the page */
+  cursor: grab;
+}
+.lq-scene--pass:active {
+  cursor: grabbing;
 }
 .lq-scene__hang {
   position: absolute;
@@ -1850,16 +1812,17 @@ body:has(.lq) {
   top: 0;
   width: 0;
   height: 100%;
-  transform-origin: 50% -40%;
-  animation: lq-scene-sway 3.6s ease-in-out infinite alternate;
+  transform-origin: 50% -30%;
+  transform: rotate(-4deg);
+  will-change: transform;
 }
 .lq-scene__strap {
   position: absolute;
   left: -5px;
-  top: -20%;
+  top: -60%;
   width: 10px;
-  height: 36%;
-  background: repeating-linear-gradient(180deg, #ff6a2b 0 6px, #e85a1f 6px 8px);
+  height: 76%;
+  background: repeating-linear-gradient(180deg, #2f6f73 0 6px, #285f63 6px 8px);
 }
 .lq-scene__clip {
   position: absolute;
@@ -1886,6 +1849,7 @@ body:has(.lq) {
   color: #141414;
   box-shadow: 0 22px 30px -18px rgba(40, 30, 20, 0.55);
   font-family: var(--body);
+  user-select: none;
 }
 .lq-scene__top {
   display: flex;
@@ -1901,39 +1865,27 @@ body:has(.lq) {
   min-height: 0;
   width: 100%;
   object-fit: cover;
+  object-position: 50% 20%;
   border-radius: 6px;
+  pointer-events: none;
 }
 .lq-scene__name {
   font: 700 clamp(0.62rem, 3.6cqw, 1rem) / 1.1 var(--body);
   letter-spacing: -0.01em;
 }
-@keyframes lq-scene-sway {
-  from {
-    transform: rotate(5deg);
-  }
-  to {
-    transform: rotate(-5deg);
-  }
+/* shown only where the scene is live (the script adds is-live) */
+.lq-scene__hint {
+  position: absolute;
+  right: 6%;
+  top: 8%;
+  display: none;
+  font: 500 0.68rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6860;
 }
-@media (hover: hover) {
-  .lq-sample a:hover .lq-scene__hang,
-  .lq-sample a:hover .lq-scene__arm {
-    animation-duration: 1.6s;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lq-scene__arm,
-  .lq-scene__hang,
-  .lq-scene__q,
-  .lq-scene__a {
-    animation: none !important;
-  }
-  .lq-scene__arm {
-    transform: rotate(-22deg);
-  }
-  .lq-scene__a {
-    opacity: 0;
-  }
+.lq-scene.is-live .lq-scene__hint {
+  display: block;
 }
 .lq-sample__meta {
   display: flex;
