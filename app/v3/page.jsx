@@ -1,17 +1,8 @@
-// /v3/: the lanyard-pass story (plan: spec-v3.md). Styles in ./v3.css, every class prefixed p3-.
-import '@fontsource/bricolage-grotesque/600.css';
-import '@fontsource/bricolage-grotesque/800.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/600.css';
-import './v3.css';
-import PassStory from '../../components/v3/PassStory';
-import { v3 } from '../../data/v3';
+// /v3/ was the staff-pass page until it moved to /samples/pass/ (13 Dec 2026). Old links land here and go on.
+import Forward from '../../components/Forward';
 
-export const metadata = {
-  title: 'Swathi Digital — hi, I’m Swathi',
-  description: `${v3.steps[0].title} ${v3.steps[0].line}`,
-};
+export const metadata = { title: 'The staff pass — a design sample by The Extra Hands' };
 
-export default function V3() {
-  return <PassStory />;
+export default function OldV3() {
+  return <Forward to="/samples/pass/" label="Open the staff pass sample" />;
 }

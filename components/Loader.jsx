@@ -11,7 +11,7 @@
 import { useEffect, useRef } from 'react';
 import Logo from './Logo';
 
-const OPENING_MS = 2800; // the logo's opening in globals.css: word, DIGITAL, thread, tile, swing to rest
+const OPENING_MS = 1900; // the logo's opening in globals.css: the words rise, the figure's arms go up, a beat to read it
 const MAX_MS = 5000;
 
 // Time left for the opening to finish, counted from when the screen first painted (when the CSS animation began).

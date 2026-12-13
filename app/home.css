@@ -1622,6 +1622,122 @@ body:has(.lq) {
 }
 
 /* ---------- Proof ---------- */
+/* ---------- Design samples (home section and the /samples/ page; SampleCards.jsx) ---------- */
+.lq-samples {
+  padding: 104px 0;
+  background: var(--mist);
+}
+.lq-samples__list {
+  display: grid;
+  gap: 22px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lq-sample a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  text-decoration: none;
+  transition:
+    transform 300ms var(--out),
+    box-shadow 300ms var(--out);
+}
+.lq-sample__img {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+}
+.lq-sample__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--out);
+}
+.lq-sample__meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  padding: 20px 20px 22px;
+}
+.lq-sample__n {
+  font: 500 0.72rem/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.lq-sample__name {
+  font: 400 1.9rem/1 var(--anton);
+  text-transform: uppercase;
+}
+.lq-sample__text {
+  color: var(--muted);
+}
+.lq-sample__go {
+  margin-top: auto;
+  padding-top: 10px;
+  font-weight: 700;
+}
+.lq-samples__all {
+  margin-top: 28px;
+}
+@media (hover: hover) {
+  .lq-sample a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 40px -28px rgba(11, 21, 38, 0.45);
+  }
+  .lq-sample a:hover .lq-sample__img img {
+    transform: scale(1.04);
+  }
+  .lq-sample a:hover .lq-sample__go {
+    color: var(--accent-text);
+  }
+}
+@media (min-width: 768px) {
+  .lq-samples__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+/* three across only once there are three or more samples (two fill the row until then) */
+@media (min-width: 1280px) {
+  .lq-samples__list:has(> li:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* The /samples/ page: the same header and footer as the home page, no loader, nothing waiting on a script. */
+.lq-page {
+  padding: 128px 0 96px;
+  min-height: 80svh;
+  background: var(--mist);
+}
+.lq-page .lq-h1 {
+  font-size: clamp(2.6rem, 10vw, 5.6rem);
+}
+.lq-bar__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  font-weight: 700;
+  text-decoration: none;
+}
+.lq-bar__back + .lq-bar__cta {
+  margin-left: 0;
+}
+/* phones: the logo and "Home" fill the bar; the message button is in the page itself */
+@media (min-width: 600px) {
+  .lq-bar__back + .lq-bar__cta {
+    display: inline-flex;
+  }
+}
+
 .lq-proof {
   padding: 104px 0;
 }

@@ -1,9 +1,11 @@
 // Every word on the site lives here. Facts only: no invented clients, numbers or results.
 
 export const site = {
-  name: 'Swathi Digital',
-  mark: 'SD', // the letters on the pendulum's weight
-  title: 'Swathi Digital — we got you',
+  // The pendulum page is now a design sample under /samples/pendulum/ and carries the agency's new name
+  // (owner, 13 Dec 2026). `work` and `contact` below are shared with the home page.
+  name: 'The Extra Hands',
+  mark: 'XH', // the letters on the pendulum's weight (fallback text; the weight shows the logo's figure)
+  title: 'The pendulum — a design sample by The Extra Hands',
   description:
     'Websites, Google Ads, Meta ads and Shopify set-up for businesses in Tamil Nadu. Need it? We got you.',
   answer: 'We got you.',

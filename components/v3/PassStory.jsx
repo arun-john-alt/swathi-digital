@@ -262,7 +262,7 @@ export default function PassStory() {
     let raf = 0;
     if (step === 1 && window.matchMedia('(prefers-reduced-motion: reduce)').matches) setCount(v3.back.big);
     else if (step === 1) {
-      // the back counts up to 50+
+      // the back counts up to its number (100+)
       const end = parseInt(v3.back.big, 10);
       const t0 = performance.now();
       const tick = (now) => {
@@ -306,8 +306,8 @@ export default function PassStory() {
   return (
     <div className="p3" data-step={step} ref={root}>
       <header className="p3-top">
-        <a className="p3-brand" href={`${base}/`} aria-label="Swathi Digital, home">
-          Swathi Digital<i aria-hidden="true" />
+        <a className="p3-brand" href={`${base}/`} aria-label={`${v3.brand}, home`}>
+          {v3.brand}<i aria-hidden="true" />
         </a>
         <div className="p3-nav">
           {step > 0 && (
@@ -388,7 +388,7 @@ export default function PassStory() {
           <div className="p3-turn">
             <div className="p3-face p3-face--front">
               <span className="p3-face__top">
-                <b>Swathi Digital</b>
+                <b>{v3.brand}</b>
                 <small>Pass</small>
               </span>
               <img className="p3-photo" src={`${base}${v3.person.photo}`} alt="" width="800" height="1000" decoding="async" fetchPriority="high" />
@@ -400,7 +400,7 @@ export default function PassStory() {
             </div>
             <div className="p3-face p3-face--back">
               <span className="p3-face__top">
-                <b>Swathi Digital</b>
+                <b>{v3.brand}</b>
                 <small>{v3.back.years}</small>
               </span>
               <span className="p3-big">{count}</span>
@@ -415,7 +415,7 @@ export default function PassStory() {
           <div className="p3-turn">
             <div className="p3-face p3-face--front">
               <span className="p3-face__top">
-                <b>Swathi Digital</b>
+                <b>{v3.brand}</b>
                 <small>Pass</small>
               </span>
               <span className="p3-at">@</span>
@@ -430,7 +430,7 @@ export default function PassStory() {
       </div>
 
       <div className="p3-copy">
-        <h1 className="p3-sr">Swathi Digital</h1>
+        <h1 className="p3-sr">{v3.brand}</h1>
         {/* With JavaScript: the current step. Without: every step in order (see .p3:not(.p3-on)). */}
         <div className="p3-now" aria-live="polite" key={step}>
           <h2 className="p3-title">{s.title}</h2>

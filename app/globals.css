@@ -299,10 +299,108 @@ a {
     animation: none !important;
   }
 }
+/* The Extra Hands logo (Logo.jsx, from 13 Dec 2026): the words rise, then the figure's arms go up and its head
+   pops out. The rules above belong to the earlier wordmark and no longer match anything. */
+.logo {
+  color: var(--cream);
+}
+.logo--play .xh-type {
+  animation: logo-word 800ms var(--ease-out) both;
+}
+.logo--play .xh-type--2 {
+  animation-delay: 160ms;
+}
+.logo--play .xh-legs {
+  animation: xh-fade 300ms ease 300ms both;
+}
+.logo--play .xh-arms {
+  transform-box: view-box;
+  transform-origin: var(--xh-cut);
+  animation: xh-arms-up 560ms cubic-bezier(0.2, 1.4, 0.4, 1) 700ms backwards;
+}
+.logo--play .xh-head {
+  transform-box: view-box;
+  transform-origin: var(--xh-head);
+  animation: xh-head-pop 400ms cubic-bezier(0.2, 1.6, 0.4, 1) 1000ms backwards;
+}
+@keyframes xh-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes xh-arms-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes xh-head-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo [class^='xh-'] {
+    animation: none !important;
+  }
+}
 .foot__logo {
   display: block;
   width: 170px;
   min-height: 44px;
+}
+
+/* ---------- Sample tag (SampleTag.jsx) ----------
+   On every design sample: says what the page is and leads back to the list. Bottom left, clear of the headers. */
+.sample-tag {
+  position: fixed;
+  z-index: 90;
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #0b1526;
+  color: #fff;
+  font: 600 0.8125rem/1 system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+}
+.sample-tag b {
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  font-weight: 700;
+  color: #ff8a52;
+}
+/* Phones and tablets: both samples keep their buttons along the bottom, so the tag becomes a tab on the right edge. */
+@media (max-width: 1023px) {
+  .sample-tag {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: 44%;
+    writing-mode: vertical-rl;
+    min-height: 0;
+    min-width: 44px;
+    justify-content: center;
+    padding: 14px 0;
+    border-radius: 12px 0 0 12px;
+    font-size: 0.75rem;
+  }
+  .sample-tag b {
+    padding: 8px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .sample-tag span {
+    display: none;
+  }
+}
+.sample-tag:focus-visible {
+  outline: 3px solid #ff6a2b;
+  outline-offset: 3px;
 }
 
 .pill {
@@ -548,11 +646,12 @@ a {
   stroke-width: 4;
   stroke-linecap: round;
 }
-.mark__dot rect {
-  fill: var(--orange);
-}
 .mark__dot {
-  transform: rotate(calc(-9deg + var(--dot, 0deg)));
+  fill: var(--orange);
+  /* the figure's arms and head sway against the swing, pivoting where the arms meet the legs */
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--dot, 0deg));
 }
 /* The ring the cord ties to. */
 .pd-tile::before {

@@ -2,16 +2,16 @@ import '@fontsource/archivo-black/400.css';
 import '@fontsource/archivo/400.css';
 import '@fontsource/archivo/600.css';
 import './globals.css';
-import { site } from '../data/site';
 
 const base = process.env.NEXT_PUBLIC_BASE || '';
 
+// Defaults for every page (each page sets its own title and description on top).
 export const metadata = {
-  title: site.title,
-  description: site.description,
+  title: 'The Extra Hands',
+  description: 'Websites, ads and the team behind your business.',
   robots: { index: false, follow: false }, // draft until the owner says to list it
-  icons: { icon: `${base}/favicon.svg`, apple: `${base}/apple-touch-icon.png` }, // the logo's icon (brand/build_logo.py)
-  openGraph: { title: site.title, description: site.description, type: 'website' },
+  // The Extra Hands icon: the figure from the logo (brand/build_extra_hands_logo.py)
+  icons: { icon: `${base}/v2/favicon.svg`, apple: `${base}/v2/apple-touch-icon.png` },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#ff6a2b' };
