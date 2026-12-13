@@ -156,7 +156,7 @@ export const v2 = {
       { title: 'Free chat', text: 'Message us. We tell you what would help.', shot: 'kattam' },
       { title: 'Fixed plan', text: 'Scope, timeline and price, agreed before work starts.', shot: 'mira-by-shilpa' },
       { title: 'We set it up', text: 'The site, the ads or the team. You see it as it happens.', shot: 'the-purple-passion' },
-      { title: 'You grow', text: 'We keep running it, or hand it over.', shot: 'ramya-shiva' },
+      { title: 'You grow', text: 'We keep running it, or hand it over.', shot: 'ecr-resorts' },
     ],
   },
 
@@ -171,7 +171,7 @@ export const v2 = {
       },
       {
         q: 'Who do you work with?',
-        a: 'Shops and brands that sell online, and local businesses that want more customers. The sites on this page include clothing, jewellery, skin care, travel, make-up and industrial businesses.',
+        a: 'Shops and brands that sell online, and local businesses that want more customers. The sites on this page include clothing, jewellery, resorts, skin care, travel, make-up and industrial businesses.',
       },
       {
         q: 'Do you provide people for support?',

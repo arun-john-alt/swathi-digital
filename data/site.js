@@ -40,6 +40,8 @@ export const site = {
   closingCta: 'Get a site like this',
   madeBy: 'Tinker Home Repairs is a made-up brand. Design sample by The Extra Hands.',
   work: [
+    // Added first at the owner's request (16 Dec 2026: "that is a good site"). Platform checked on the live site.
+    { slug: 'ecr-resorts', name: 'ECR Resorts', type: 'WordPress website', what: 'Private pool villas on ECR, Chennai', url: 'https://ecrresorts.in/' },
     { slug: 'kattam', name: 'Kattam', type: 'Shopify store', what: 'Temple, American diamond and kundan jewellery', url: 'https://www.kattam.in/' },
     { slug: 'tunic-closet', name: 'Tunic Closet', type: 'Shopify store', what: "Women's ethnic wear", url: 'https://tuniccloset.com/' },
     { slug: 'vastara-the-label', name: 'Vastara the Label', type: 'Shopify store', what: 'Organic cotton clothing label', url: 'https://vastarathelabel.com/' },
