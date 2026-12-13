@@ -1925,6 +1925,109 @@ body:has(.lq) {
 .lq-bq__words span {
   grid-area: 1 / 1;
 }
+/* the portfolio (SampleScene.jsx): her portrait, with the lens circling her face. Sizes follow the card's width.
+   Her face is at 65.8cqw, 12.7cqw; the lens goes round it once in 12 s, and the word keeps step (3 s a job). */
+.lq-scene--swathi {
+  background: #f1efe6;
+}
+/* (the longer selector outranks the cards own picture rule, which would stretch her to fill the card) */
+.lq-sample .lq-scene--swathi .lq-sw__fig {
+  position: absolute;
+  left: 52cqw;
+  top: 3cqw;
+  width: 34cqw;
+  height: auto;
+  max-width: none;
+  object-fit: fill;
+  transform: none;
+}
+.lq-sw__lens {
+  position: absolute;
+  inset: 0;
+  background: #12312c;
+  clip-path: circle(4.6cqw at 62.6cqw 9.5cqw);
+}
+.lq-sw__ring {
+  position: absolute;
+  left: 62.6cqw;
+  top: 9.5cqw;
+  width: 9.2cqw;
+  height: 9.2cqw;
+  margin: -4.6cqw 0 0 -4.6cqw;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #ff6a2b;
+}
+.lq-sw__words {
+  position: absolute;
+  left: 5cqw;
+  bottom: 4cqw;
+  display: grid;
+  max-width: 44cqw;
+  font: 400 clamp(1.4rem, 6.4cqw, 4.4rem) / 0.96 'DM Serif Display', Georgia, serif;
+  color: #16130f;
+}
+.lq-sw__words small {
+  margin-bottom: 0.6em;
+  font: 600 clamp(0.6rem, 1.3cqw, 0.75rem) / 1 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8d897c;
+}
+.lq-sw__words .lq-bq__look {
+  grid-area: 2 / 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lq-sw__lens {
+    animation: lq-sw-lens 12s linear infinite;
+  }
+  .lq-sw__ring {
+    animation: lq-sw-ring 12s linear infinite;
+  }
+}
+/* up-left, up-right, down-right, down-left of her face: the same order as the words */
+@keyframes lq-sw-lens {
+  0%,
+  100% {
+    clip-path: circle(4.6cqw at 62.6cqw 9.5cqw);
+  }
+  25% {
+    clip-path: circle(4.6cqw at 69cqw 9.5cqw);
+  }
+  50% {
+    clip-path: circle(4.6cqw at 69cqw 15.9cqw);
+  }
+  75% {
+    clip-path: circle(4.6cqw at 62.6cqw 15.9cqw);
+  }
+}
+@keyframes lq-sw-ring {
+  0%,
+  100% {
+    left: 62.6cqw;
+    top: 9.5cqw;
+  }
+  25% {
+    left: 69cqw;
+    top: 9.5cqw;
+  }
+  50% {
+    left: 69cqw;
+    top: 15.9cqw;
+  }
+  75% {
+    left: 62.6cqw;
+    top: 15.9cqw;
+  }
+}
+/* an odd number of samples: the first one takes the whole row, on a wider picture */
+@media (min-width: 768px) {
+  .lq-samples__list > li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .lq-samples__list > li:first-child:nth-last-child(odd) .lq-sample__img {
+    aspect-ratio: 21 / 9;
+  }
+}
 /* the hamper (SampleScene.jsx): three gifts drop into the basket, then the bow ties itself */
 .lq-scene--hamper {
   background-color: #0b6b4f;

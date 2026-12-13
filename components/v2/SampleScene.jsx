@@ -210,9 +210,32 @@ function HamperScene() {
   );
 }
 
+// The portfolio's card: her portrait, with the lens circling her face and the word changing with it. CSS only.
+const JOBS = ['Web designer', 'Runs the ads', 'Awesome mom', 'Keeps the backend moving'];
+function SwathiScene({ base }) {
+  return (
+    <span className="lq-scene lq-scene--swathi" aria-hidden="true">
+      <img className="lq-sw__fig" src={`${base}/samples/swathi/hero.webp`} alt="" width="660" height="725" loading="lazy" decoding="async" />
+      <span className="lq-sw__lens">
+        <img className="lq-sw__fig" src={`${base}/samples/swathi/sketch.webp`} alt="" width="660" height="725" loading="lazy" decoding="async" />
+      </span>
+      <span className="lq-sw__ring" />
+      <span className="lq-sw__words">
+        <small>Swathi</small>
+        {JOBS.map((j, i) => (
+          <span className="lq-bq__look" key={j} style={{ '--i': i }}>
+            {j}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 export default function SampleScene({ kind, base = '', pass }) {
   const ref = useRef(null);
   useOnScreen(ref, kind === 'pendulum' ? runPendulum : kind === 'pass' ? runPass : null);
+  if (kind === 'swathi') return <SwathiScene base={base} />;
   if (kind === 'boutique') return <BoutiqueScene />;
   if (kind === 'hamper') return <HamperScene />;
   if (kind === 'pendulum')

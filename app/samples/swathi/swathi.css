@@ -1,0 +1,593 @@
+/* /samples/swathi/: "Swathi does it all". A pale paper ground with faint contour lines, her cut-out portrait, a
+   dark-green lens that shows her as a line drawing, orange doodles; then dark-green sections. DM Serif Display
+   for the big words, Bricolage Grotesque for the block capitals, Inter for the rest. Classes are prefixed sw-. */
+body:has(.sw) {
+  background: #f1efe6;
+  color: #16130f;
+}
+.sw {
+  --paper: #f1efe6;
+  --ink: #16130f;
+  --muted: #8d897c;
+  --green: #1f2a22;
+  --lens: #12312c;
+  --acc: #ff6a2b;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --block: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --gut: clamp(16px, 4vw, 44px);
+  font: 400 1rem/1.55 var(--sans);
+  color: var(--ink);
+  overflow-x: clip;
+}
+.sw * {
+  box-sizing: border-box;
+}
+.sw h1,
+.sw h2,
+.sw p,
+.sw ul,
+.sw figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sw button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.sw :focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 4px;
+}
+.sw-top {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px var(--gut);
+  pointer-events: none;
+  mix-blend-mode: difference; /* reads on the paper and on the dark sections alike */
+  color: #fff;
+}
+.sw-top > * {
+  pointer-events: auto;
+}
+.sw-mark {
+  display: grid;
+  min-height: 44px;
+  align-content: center;
+  font: 800 1.2rem/0.95 var(--block);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+}
+.sw-mark span {
+  opacity: 0.55;
+}
+.sw-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  font: 600 0.875rem/1 var(--sans);
+  text-decoration: none;
+}
+
+/* ---------- the hero ---------- */
+.sw-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  touch-action: pan-y; /* a sideways finger moves the lens; up and down scrolls the page */
+  --lx: 50%;
+  --ly: 30%;
+  --lr: 0px;
+}
+.sw-contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sw-contours path {
+  fill: none;
+  stroke: #d9d5c8;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+/* her portrait: the same box for the photo and for the drawing inside the lens, so the two line up exactly */
+.sw-figure {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: min(72svh, 168vw);
+  aspect-ratio: 660 / 725;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.sw-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+}
+.sw-lens {
+  position: absolute;
+  inset: 0;
+  background: var(--lens);
+  clip-path: circle(var(--lr) at var(--lx) var(--ly));
+  pointer-events: none;
+}
+.sw-ring {
+  position: absolute;
+  left: var(--lx);
+  top: var(--ly);
+  width: calc(var(--lr) * 2);
+  height: calc(var(--lr) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px var(--acc),
+    0 26px 60px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+/* the doodles: each role's marks draw themselves when its turn comes */
+.sw-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* phones: the marks are pulled in around her head, so they stay on the screen */
+@media (max-width: 899px) {
+  .sw-doodles {
+    transform: scale(0.6);
+    transform-origin: 40.5% 25.5%;
+    stroke-width: 8;
+  }
+}
+.sw-doodle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 260ms ease;
+}
+.sw-doodle text {
+  font: 800 46px var(--block);
+  fill: var(--acc);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.sw-doodle.is-on path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sw-doodle.is-on path:nth-child(2) {
+  transition-delay: 160ms;
+}
+.sw-doodle.is-on path:nth-child(3) {
+  transition-delay: 320ms;
+}
+.sw-doodle.is-on path:nth-child(4) {
+  transition-delay: 460ms;
+}
+.sw-doodle.is-on text {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+.sw-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 84px;
+  text-align: center;
+  font: 600 0.6875rem/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sw-hint__mouse {
+  display: none;
+}
+/* the big word */
+.sw-title {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  right: var(--gut);
+  top: 112px;
+  text-align: center;
+  font-weight: 400;
+  pointer-events: none;
+}
+.sw-title__name {
+  display: block;
+  font: 600 0.75rem/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sw-title__word {
+  display: block;
+  margin-top: 8px;
+  font: 400 clamp(2.5rem, 12.5vw, 7.4rem) / 0.94 var(--serif);
+  animation: sw-word 420ms cubic-bezier(0.2, 1, 0.3, 1);
+}
+@keyframes sw-word {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+/* the four roles: a row of buttons on a phone, placed around her on a laptop */
+.sw-roles {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 52px 0 var(--gut) !important; /* clear of the sample tab on the right edge */
+}
+.sw-role button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(241, 239, 230, 0.9);
+  font: 600 0.6875rem/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #55524a;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+.sw-role button.is-on {
+  background: var(--acc);
+  color: #1a0b03;
+}
+
+/* ---------- the signature ---------- */
+.sw-note {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 96px var(--gut);
+  background: var(--green);
+  color: #ece9dc;
+  overflow: hidden;
+}
+.sw-rows {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+.sw-row {
+  white-space: nowrap;
+  font: 800 clamp(3.4rem, 15vw, 9rem) / 1 var(--block);
+  text-transform: uppercase;
+}
+.sw-row--serif {
+  font: 400 clamp(3.8rem, 17vw, 10rem) / 1 var(--serif);
+  text-transform: none;
+  opacity: 0.45;
+}
+.sw-row span {
+  display: inline-block;
+  animation: sw-slide 60s linear infinite;
+}
+.sw-row--serif span {
+  animation-direction: reverse;
+}
+@keyframes sw-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.sw-note__card {
+  position: relative;
+  width: min(62vw, 340px);
+}
+.sw-note__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: grayscale(1) contrast(1.08);
+}
+.sw-note__card figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font: 600 0.6875rem/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.sw-sign {
+  position: absolute;
+  left: -46%;
+  top: 22%;
+  width: 192%;
+  overflow: visible;
+  pointer-events: none;
+}
+.sw-sign path {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0; /* drawn, until the script is there to draw it in */
+}
+.sw-live .sw-sign path {
+  stroke-dashoffset: 1;
+}
+.sw-live .sw-note.is-in .sw-sign path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.5, 0, 0.3, 1) 0.25s;
+}
+
+/* ---------- the statement ---------- */
+.sw-say {
+  display: grid;
+  place-items: center;
+  min-height: 92svh;
+  padding: 80px var(--gut);
+  background: var(--green);
+  color: #ece9dc;
+}
+.sw-say p {
+  max-width: 1100px;
+  text-align: center;
+  font: 800 clamp(1.9rem, 6.6vw, 4.8rem) / 1.05 var(--block);
+  text-transform: uppercase;
+}
+.sw-say em {
+  font: 400 1.08em/1 var(--serif);
+  font-style: normal;
+  text-transform: none;
+  color: var(--acc);
+}
+.sw-live .sw-say em {
+  color: inherit;
+  transition: color 500ms ease calc(var(--i) * 380ms + 200ms);
+}
+.sw-live .sw-say.is-in em {
+  color: var(--acc);
+}
+
+/* ---------- the wall ---------- */
+.sw-wall {
+  position: relative;
+  background: #e8e5d9;
+}
+.sw-wall__head {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  bottom: 22px;
+  max-width: min(22rem, 70%);
+  padding: 14px 16px;
+  background: rgba(232, 229, 217, 0.92);
+  pointer-events: none;
+}
+.sw-wall__head h2 {
+  font: 400 clamp(1.7rem, 6vw, 2.4rem) / 1.08 var(--serif);
+}
+.sw-wall__head p {
+  margin-top: 6px;
+  font: 600 0.6875rem/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.sw-wall__view {
+  height: 88svh;
+  min-height: 520px;
+  overflow: auto; /* scrolls by itself until the script takes over */
+  touch-action: pan-y;
+}
+.sw-live .sw-wall__view {
+  overflow: hidden;
+  cursor: grab;
+}
+.sw-live .sw-wall__view.is-held {
+  cursor: grabbing;
+}
+.sw-wall__board {
+  position: relative;
+  width: 2440px;
+  height: 1400px;
+  will-change: transform;
+}
+.sw-tile {
+  position: absolute;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sw-tile a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.sw-tile span {
+  display: block;
+  margin-bottom: 8px;
+  font: 600 0.6875rem/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6d6a5f;
+}
+.sw-tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  background: #d8d4c6;
+  transition: transform 500ms cubic-bezier(0.2, 1, 0.3, 1);
+}
+.sw-tile--photo img {
+  aspect-ratio: 3 / 4;
+  object-position: 50% 20%;
+}
+@media (hover: hover) {
+  .sw-tile a:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- the end ---------- */
+.sw-end {
+  padding: 96px var(--gut) 130px;
+  background: var(--ink);
+  color: #f1efe6;
+  text-align: center;
+}
+.sw-end ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  font: 600 0.75rem/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.sw-end h2 {
+  margin-top: 22px;
+  font: 400 clamp(3rem, 13vw, 7rem) / 0.98 var(--serif);
+}
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-top: 28px;
+  padding: 0 28px;
+  border-radius: 12px;
+  background: var(--acc);
+  color: #1a0b03;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+.sw-btn:active {
+  transform: scale(0.97);
+}
+.sw-end > p {
+  margin-top: 26px;
+  font-size: 0.8125rem;
+  opacity: 0.6;
+}
+
+/* ---------- laptops ---------- */
+@media (min-width: 900px) {
+  .sw-hint {
+    top: 30px;
+  }
+  .sw-hint__mouse {
+    display: inline;
+  }
+  .sw-hint__touch {
+    display: none;
+  }
+  .sw-figure {
+    left: 62%;
+    height: min(96svh, 62vw);
+  }
+  .sw-title {
+    top: auto;
+    right: auto;
+    bottom: 7svh;
+    max-width: 44vw;
+    text-align: left;
+  }
+  .sw-title__word {
+    font-size: clamp(4rem, 8.6vw, 8.4rem);
+  }
+  /* the roles sit around her, two on each side */
+  .sw-roles {
+    position: static;
+    padding: 0 !important;
+  }
+  .sw-role {
+    position: absolute;
+    z-index: 3;
+  }
+  .sw-role--design {
+    left: 13%;
+    top: 22%;
+  }
+  .sw-role--ads {
+    right: 5%;
+    top: 26%;
+  }
+  .sw-role--backend {
+    left: 10%;
+    top: 40%;
+  }
+  .sw-role--mom {
+    right: 4%;
+    top: 58%;
+  }
+  .sw-role button {
+    background: none;
+    padding: 0 8px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .sw-role button::before {
+    content: '○';
+    margin-right: 10px;
+  }
+  .sw-role button.is-on {
+    background: none;
+    color: var(--acc);
+  }
+  .sw-role button.is-on::before {
+    content: '●';
+  }
+  .sw-note__card {
+    width: 340px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-row span,
+  .sw-title__word {
+    animation: none !important;
+  }
+  .sw-live .sw-sign path {
+    stroke-dashoffset: 0;
+  }
+  .sw-live .sw-say em {
+    color: var(--acc);
+  }
+  .sw-doodle path,
+  .sw-doodle.is-on path {
+    transition: none;
+  }
+}

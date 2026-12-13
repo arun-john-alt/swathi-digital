@@ -7,10 +7,18 @@
 export const samples = {
   kicker: 'Design samples',
   title: ['Same team,', 'different looks.'],
-  text: 'Made-up brands, real designs. Open one and play with it.',
+  text: 'Real designs, mostly for made-up brands. Open one and play with it.',
   all: 'See all samples',
   open: 'Open the sample',
   items: [
+    {
+      slug: 'swathi',
+      scene: 'swathi',
+      name: 'Swathi does it all',
+      style: 'A portfolio with a secret',
+      text: 'Move over her face and a lens shows the four jobs she does, one at a time.',
+      real: true, // a real person's page, not a made-up brand
+    },
     {
       slug: 'pendulum',
       scene: 'pendulum',
