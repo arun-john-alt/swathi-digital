@@ -8,6 +8,8 @@
 // Without JavaScript, or with reduced motion, each scene is a still picture (styles: "Live scenes" in home.css).
 // The loops run only while the card is on screen.
 import { useEffect, useRef } from 'react';
+import { Sticker } from '../samples/HamperPlay';
+import { Head, INK, OUTFITS } from '../samples/Wardrobe';
 
 const QUESTIONS = ['Tap leaking?', 'Fan stopped?', 'Door stuck?', 'Walls need paint?'];
 const ANSWER = 'We got you.';
@@ -156,59 +158,54 @@ function runPass(el) {
   };
 }
 
-// The stay and the bakery scenes need no script: they are small drawings that loop in CSS (a day passing over
-// the cottage; a cake stacking itself).
-function StayScene() {
+// The boutique and the hamper scenes need no script: they loop in CSS. The boutique's figure turns and comes back
+// in the next outfit, with the word; the hamper's gifts drop into the basket one by one and the bow ties itself.
+// They use the samples' own drawings.
+const LOOKS = [['saree', 'Weddings'], ['kurta', 'Fridays'], ['lehenga', 'Festivals'], ['dress', 'Brunch']];
+function BoutiqueScene() {
   return (
-    <span className="lq-scene lq-scene--stay" aria-hidden="true">
-      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice">
-        <rect width="320" height="200" fill="#bfe0ee" />
-        <rect className="lq-stay__dusk" width="320" height="200" fill="#f0a27a" />
-        <rect className="lq-stay__night" width="320" height="200" fill="#141b45" />
-        <g className="lq-stay__stars" fill="#fff">
-          <circle cx="40" cy="30" r="1.6" /><circle cx="90" cy="54" r="1.2" /><circle cx="150" cy="24" r="1.6" /><circle cx="210" cy="48" r="1.2" /><circle cx="270" cy="28" r="1.6" /><circle cx="300" cy="66" r="1.2" />
-        </g>
-        <circle className="lq-stay__sun" r="20" fill="#ffd27a" />
-        <path d="M0 140 Q60 100 120 130 T240 118 T320 136 V200 H0Z" fill="#9fc3b4" />
-        <path d="M0 165 Q80 122 170 156 T320 148 V200 H0Z" fill="#5f9a82" />
-        <path d="M0 186 Q100 150 200 178 T320 170 V200 H0Z" fill="#2f6f5a" />
-        <rect className="lq-stay__dark" width="320" height="200" fill="#0b1030" />
-        <g transform="translate(196 128)">
-          <rect x="0" y="12" width="56" height="28" fill="#f3e6d3" />
-          <path d="M-6 13 L28 -8 L62 13Z" fill="#a8482f" />
-          <rect className="lq-stay__win" x="7" y="19" width="12" height="12" rx="1.5" />
-          <rect className="lq-stay__win" x="37" y="19" width="12" height="12" rx="1.5" />
-          <rect x="23" y="22" width="10" height="18" rx="1.5" fill="#7c3a27" />
+    <span className="lq-scene lq-scene--boutique" aria-hidden="true">
+      <svg viewBox="0 0 320 520" fill="none" stroke={INK} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="160" cy="512" rx="92" ry="5" fill="#ededed" stroke="none" />
+        <g className="lq-bq__body">
+          {LOOKS.map(([id], i) => (
+            <g className="lq-bq__look" key={id} style={{ '--i': i }}>
+              {OUTFITS[id]}
+            </g>
+          ))}
+          <Head />
         </g>
       </svg>
-      <span className="lq-scene__hint lq-scene__hint--on">A day in a scroll</span>
+      <span className="lq-bq__words">
+        {LOOKS.map(([id, word], i) => (
+          <span className="lq-bq__look" key={id} style={{ '--i': i }}>
+            {word}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }
 
-function CakeScene() {
+function HamperScene() {
   return (
-    <span className="lq-scene lq-scene--cake" aria-hidden="true">
-      <svg viewBox="0 0 320 200">
-        <ellipse cx="160" cy="176" rx="96" ry="9" fill="#ead9c6" />
-        {[[150, 134, '#6b3f2a', '#3d2217'], [112, 96, '#b3263a', '#fff4ee'], [76, 58, '#f3d9a4', '#fffaf0']].map(([w, y, sponge, icing], i) => (
-          <g className="lq-cake__tier" key={i} style={{ '--i': i }}>
-            <rect x={160 - w / 2} y={y} width={w} height="38" rx="7" fill={sponge} />
-            <rect x={160 - w / 2} y={y} width={w} height="11" rx="5.5" fill={icing} />
-            <rect x={160 - w / 2 + 10} y={y + 4} width="8" height="15" rx="4" fill={icing} />
-            <rect x={160 + w / 2 - 22} y={y + 4} width="8" height="19" rx="4" fill={icing} />
-          </g>
-        ))}
-        <g className="lq-cake__tier" style={{ '--i': 3 }}>
-          {[146, 160, 174].map((x, i) => (
-            <g key={x}>
-              <rect x={x - 2.5} y="34" width="5" height="24" rx="2" fill={['#3aa6b9', '#e2557b', '#f2b134'][i]} />
-              <path className="lq-cake__flame" d={`M${x} 20 q6 8 0 13 q-6 -5 0 -13Z`} fill="#ffb627" />
-            </g>
-          ))}
+    <span className="lq-scene lq-scene--hamper" aria-hidden="true">
+      {['candle', 'chocolate', 'plant'].map((id, i) => (
+        <span className="lq-hp__gift" key={id} style={{ '--i': i }}>
+          <Sticker id={id} />
+        </span>
+      ))}
+      <svg className="lq-hp__basket" viewBox="0 0 240 120" stroke="#0d2b22" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 20 h212 l-18 92 h-176Z" fill="#f1bd7c" />
+        <path d="M22 50 h196 M28 80 h184 M70 20 l10 92 M120 20 v92 M170 20 l-10 92" fill="none" stroke="#b77a4e" />
+        <rect x="6" y="10" width="228" height="18" rx="9" fill="#e9a960" />
+        <g className="lq-hp__bow">
+          <path d="M120 66 q-44 -34 -52 -4 q-4 26 52 4Z M120 66 q44 -34 52 -4 q4 26 -52 4Z" fill="#ff6b9d" />
+          <path d="M120 66 l-18 40 M120 66 l18 40" fill="none" stroke="#ff6b9d" strokeWidth="9" />
+          <circle cx="120" cy="66" r="9" fill="#ff6b9d" />
         </g>
       </svg>
-      <span className="lq-scene__hint lq-scene__hint--on">Build your own</span>
+      <span className="lq-scene__hint lq-scene__hint--on">Drag them in</span>
     </span>
   );
 }
@@ -216,8 +213,8 @@ function CakeScene() {
 export default function SampleScene({ kind, base = '', pass }) {
   const ref = useRef(null);
   useOnScreen(ref, kind === 'pendulum' ? runPendulum : kind === 'pass' ? runPass : null);
-  if (kind === 'stay') return <StayScene />;
-  if (kind === 'cake') return <CakeScene />;
+  if (kind === 'boutique') return <BoutiqueScene />;
+  if (kind === 'hamper') return <HamperScene />;
   if (kind === 'pendulum')
     return (
       <span className="lq-scene lq-scene--pendulum" aria-hidden="true" ref={ref}>

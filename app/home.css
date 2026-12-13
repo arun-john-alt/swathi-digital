@@ -1888,144 +1888,145 @@ body:has(.lq) {
 .lq-scene__hint--on {
   display: block;
 }
-/* the stay and the bakery (SampleScene.jsx): small drawings that loop in CSS */
-.lq-scene--stay svg,
-.lq-scene--cake svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* the boutique (SampleScene.jsx): the figure turns and comes back in the next outfit, with the word. 12 s loop,
+   3 s an outfit; each outfit and its word are shown for their own quarter. */
+.lq-scene--boutique {
+  background: #fff;
 }
-.lq-stay__dusk,
-.lq-stay__night,
-.lq-stay__stars,
-.lq-stay__dark {
+.lq-scene--boutique svg {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  height: 66%;
+  width: auto;
+  translate: -50% 0;
+  overflow: visible;
+}
+.lq-bq__body {
+  transform-box: view-box;
+  transform-origin: 160px 300px;
+}
+.lq-bq__look {
   opacity: 0;
 }
-.lq-stay__win {
-  fill: #5b4a3a;
+.lq-bq__look:first-child {
+  opacity: 1; /* still picture: the first outfit */
 }
-.lq-stay__sun {
-  transform: translate(60px, 70px);
+.lq-bq__words {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5%;
+  display: grid;
+  justify-items: center;
+  font: 400 clamp(1.5rem, 9cqw, 2.6rem) / 1 'DM Serif Display', Georgia, serif;
+  color: #141414;
 }
-.lq-scene--stay .lq-scene__hint {
-  color: #1d2b26;
+.lq-bq__words span {
+  grid-area: 1 / 1;
 }
-.lq-scene--cake {
-  background: radial-gradient(circle at 50% 80%, #fde3e8, #fff6ec 70%);
+/* the hamper (SampleScene.jsx): three gifts drop into the basket, then the bow ties itself */
+.lq-scene--hamper {
+  background-color: #0b6b4f;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.lq-scene--hamper .lq-scene__hint {
+  color: #ffe14d;
+}
+.lq-hp__basket {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 46%;
+  translate: -50% 0;
+  overflow: visible;
+}
+.lq-hp__gift {
+  position: absolute;
+  bottom: 44%;
+  left: calc(34% + var(--i) * 11%);
+  width: 13%;
+  rotate: calc((var(--i) - 1) * 9deg);
+}
+.lq-hp__gift svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+}
+.lq-hp__bow {
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lq-stay__sun {
-    animation: lq-stay-sun 12s linear infinite;
+  .lq-bq__body {
+    animation: lq-bq-turn 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
   }
-  .lq-stay__dusk {
-    animation: lq-stay-dusk 12s linear infinite;
-  }
-  .lq-stay__night,
-  .lq-stay__stars {
-    animation: lq-stay-night 12s linear infinite;
-  }
-  .lq-stay__dark {
-    animation: lq-stay-dark 12s linear infinite;
-  }
-  .lq-stay__win {
-    animation: lq-stay-win 12s linear infinite;
-  }
-  .lq-cake__tier {
-    animation: lq-cake-drop 5.2s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 0.38s) infinite backwards;
-  }
-  .lq-cake__flame {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: lq-cake-flame 1.2s ease-in-out infinite alternate;
-  }
-}
-@keyframes lq-stay-sun {
-  0% {
-    transform: translate(20px, 150px);
-  }
-  28% {
-    transform: translate(130px, 36px);
-  }
-  56% {
-    transform: translate(270px, 120px);
-  }
-  64%,
-  100% {
-    transform: translate(300px, 210px);
-  }
-}
-@keyframes lq-stay-dusk {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  14%,
-  44% {
+  .lq-bq__look,
+  .lq-bq__look:first-child {
     opacity: 0;
+    animation: lq-bq-show 12s step-end infinite;
+    animation-delay: calc(var(--i) * 3s - 12s);
   }
-  60% {
+  .lq-hp__gift {
+    animation: lq-hp-drop 6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 0.7s) infinite backwards;
+  }
+  .lq-hp__bow {
+    animation: lq-hp-bow 6s cubic-bezier(0.2, 1.7, 0.4, 1) infinite;
+  }
+}
+/* turned edge-on at each change, so the swap happens out of sight */
+@keyframes lq-bq-turn {
+  0% {
+    transform: scaleX(0.04);
+  }
+  12%,
+  88% {
+    transform: none;
+  }
+  100% {
+    transform: scaleX(0.04);
+  }
+}
+@keyframes lq-bq-show {
+  0% {
     opacity: 1;
   }
-}
-@keyframes lq-stay-night {
-  0%,
-  58% {
-    opacity: 0;
-  }
-  70%,
-  92% {
-    opacity: 1;
-  }
+  25%,
   100% {
     opacity: 0;
   }
 }
-@keyframes lq-stay-dark {
-  0%,
-  56% {
-    opacity: 0;
-  }
-  70%,
-  92% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes lq-stay-win {
-  0%,
-  60% {
-    fill: #5b4a3a;
-  }
-  68%,
-  94% {
-    fill: #ffd27a;
-  }
-  100% {
-    fill: #5b4a3a;
-  }
-}
-@keyframes lq-cake-drop {
+@keyframes lq-hp-drop {
   0% {
     opacity: 0;
-    transform: translateY(-40px);
+    transform: translateY(-160%);
   }
-  9%,
-  84% {
+  10%,
+  78% {
     opacity: 1;
     transform: none;
   }
-  94%,
+  90%,
   100% {
     opacity: 0;
     transform: none;
   }
 }
-@keyframes lq-cake-flame {
-  to {
-    transform: scale(1.15, 0.9) rotate(6deg);
+@keyframes lq-hp-bow {
+  0%,
+  40% {
+    transform: scale(0);
+  }
+  50%,
+  80% {
+    transform: none;
+  }
+  90%,
+  100% {
+    transform: scale(0);
   }
 }
 .lq-sample__meta {
