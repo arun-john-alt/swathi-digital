@@ -8,6 +8,57 @@ import { Box3, Group, MeshBasicMaterial, PerspectiveCamera, Scene, SRGBColorSpac
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 const MAX_TURN = 0.6;
+const HOME_Y = -0.75;
+
+// One frame of her motion, kept apart from three.js so it can be checked with plain numbers.
+// Scrolling arrives in lumps (a mouse wheel moves the page about 100 px at a time, a phone sends uneven touch
+// moves), so nothing here follows the scroll position directly: the lumps feed a smoothed speed, and her steps
+// and sway run from that speed. Driving her steps straight from the scroll made her jump between poses.
+export function newMotion() {
+  return { want: 0, turn: 0, turnV: 0, hop: 1, hopAgain: false, moved: 0, vel: 0, walk: 0, walkAmt: 0, lean: 0, lookX: 0, lookY: 0, lx: 0, ly: 0, t: 0 };
+}
+const ease = (rate, dt) => 1 - Math.exp(-rate * dt); // the same glide at 30, 60 or 120 frames a second
+
+export function stepMotion(s, dt) {
+  s.t += dt;
+  // a soft spring to the wanted turn, in small steps so a slow frame cannot make it lurch
+  const parts = Math.max(1, Math.ceil(dt / 0.008));
+  const h = dt / parts;
+  for (let i = 0; i < parts; i++) {
+    s.turnV += ((s.want - s.turn) * 42 - s.turnV * 10.5) * h;
+    s.turn += s.turnV * h;
+  }
+  // scroll speed in screens a second, smoothed
+  const raw = Math.max(-6, Math.min(6, s.moved / dt));
+  s.moved = 0;
+  s.vel += (raw - s.vel) * ease(7, dt);
+  const speed = Math.abs(s.vel);
+  s.walk += 7.5 * Math.tanh(s.vel * 1.6) * dt; // her pace tops out, however fast the page is flung
+  const amt = Math.min(1, speed * 1.4);
+  s.walkAmt += (amt - s.walkAmt) * ease(amt > s.walkAmt ? 6 : 2.6, dt);
+  s.lean += (Math.tanh(s.vel * 0.8) - s.lean) * ease(5, dt);
+  s.lx += (s.lookX - s.lx) * ease(5, dt);
+  s.ly += (s.lookY - s.ly) * ease(5, dt);
+
+  if (s.hop < 1) s.hop = Math.min(1, s.hop + dt / 0.62);
+  else if (s.hopAgain) {
+    s.hopAgain = false;
+    s.hop = 0;
+  }
+  const up = s.hop < 1 ? Math.sin(Math.PI * s.hop) : 0;
+  const hopY = up * up * 0.13; // eased at take-off and landing
+  const land = s.hop > 0.8 && s.hop < 1 ? Math.sin((Math.PI * (s.hop - 0.8)) / 0.2) : 0;
+  const breathe = Math.sin(s.t * 1.9) * 0.006;
+  const sway = Math.sin(s.walk);
+  const squash = 1 + breathe - land * 0.035 + hopY * 0.25;
+  return {
+    y: HOME_Y + hopY + sway * sway * 0.03 * s.walkAmt,
+    ry: s.turn + s.lx * 0.12,
+    rx: s.ly * 0.05 + s.lean * 0.035,
+    rz: sway * 0.06 * s.walkAmt,
+    squash,
+  };
+}
 
 export async function mountGirl(canvas, url) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -33,11 +84,11 @@ export async function mountGirl(canvas, url) {
     o.material = new MeshBasicMaterial({ map });
   });
   const pivot = new Group(); // turns, hops and squashes about her feet
-  pivot.position.y = -0.75;
+  pivot.position.y = HOME_Y;
   pivot.add(model);
   scene.add(pivot);
 
-  const s = { want: 0, turn: 0, turnV: 0, hop: 1, walk: 0, walkAmt: 0, lookX: 0, lookY: 0, lx: 0, ly: 0, t: 0 };
+  const s = newMotion();
   let raf = 0;
   let last = 0;
   let running = false;
@@ -57,27 +108,13 @@ export async function mountGirl(canvas, url) {
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    const dt = Math.max(0.001, Math.min(0.05, (now - last) / 1000 || 0.016));
     last = now;
-    s.t += dt;
-    // a soft spring to the wanted turn, with a little overshoot so the turn has weight
-    s.turnV += ((s.want - s.turn) * 60 - s.turnV * 11) * dt;
-    s.turn += s.turnV * dt;
-    s.hop = Math.min(1, s.hop + dt / 0.55);
-    s.walkAmt += ((0 - s.walkAmt) * 5) * dt; // the waddle fades when scrolling stops
-    s.lx += (s.lookX - s.lx) * Math.min(1, dt * 5);
-    s.ly += (s.lookY - s.ly) * Math.min(1, dt * 5);
-
-    const hopY = Math.sin(Math.PI * s.hop) * 0.13 * (s.hop < 1 ? 1 : 0);
-    const land = s.hop < 1 ? Math.max(0, Math.sin(Math.PI * (s.hop - 0.82) / 0.18)) * (s.hop > 0.82 ? 1 : 0) : 0;
-    const breathe = Math.sin(s.t * 1.9) * 0.006;
-    const step = Math.sin(s.walk);
-    pivot.position.y = -0.75 + hopY + Math.abs(step) * 0.035 * s.walkAmt;
-    pivot.rotation.y = s.turn + s.lx * 0.12;
-    pivot.rotation.x = s.ly * 0.05;
-    pivot.rotation.z = step * 0.07 * s.walkAmt;
-    const squash = 1 + breathe - land * 0.05 + hopY * 0.25;
-    pivot.scale.set(1 / Math.sqrt(squash), squash, 1 / Math.sqrt(squash));
+    const p = stepMotion(s, dt);
+    pivot.position.y = p.y;
+    pivot.rotation.set(p.rx, p.ry, p.rz);
+    const wide = 1 / Math.sqrt(p.squash);
+    pivot.scale.set(wide, p.squash, wide);
     renderer.render(scene, camera);
   }
 
@@ -103,19 +140,20 @@ export async function mountGirl(canvas, url) {
     // which way she looks: -1 left, 0 ahead, 1 right (as the visitor sees it)
     face(dir, hop = true) {
       s.want = Math.max(-MAX_TURN, Math.min(MAX_TURN, dir * 0.45));
-      if (hop) s.hop = 0;
+      if (hop) this.hop();
     },
     // called with the scroll distance moved since the last call, in screen heights
     walk(delta) {
-      s.walk += delta * 22;
-      s.walkAmt = Math.min(1, s.walkAmt + Math.abs(delta) * 30);
+      s.moved += delta;
     },
     look(x, y) {
       s.lookX = x;
       s.lookY = y;
     },
+    // a hop asked for while she is in the air waits until she lands, so she never snaps back to the floor
     hop() {
-      s.hop = 0;
+      if (s.hop >= 1) s.hop = 0;
+      else if (s.hop > 0.5) s.hopAgain = true;
     },
     dispose() {
       stop();
