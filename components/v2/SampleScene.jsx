@@ -18,7 +18,7 @@ function useOnScreen(ref, run) {
   // run(isOn) starts or stops the loop as the card enters or leaves the screen
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el || !run || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let stop = null;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !stop) stop = run(el);
@@ -156,9 +156,68 @@ function runPass(el) {
   };
 }
 
+// The stay and the bakery scenes need no script: they are small drawings that loop in CSS (a day passing over
+// the cottage; a cake stacking itself).
+function StayScene() {
+  return (
+    <span className="lq-scene lq-scene--stay" aria-hidden="true">
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice">
+        <rect width="320" height="200" fill="#bfe0ee" />
+        <rect className="lq-stay__dusk" width="320" height="200" fill="#f0a27a" />
+        <rect className="lq-stay__night" width="320" height="200" fill="#141b45" />
+        <g className="lq-stay__stars" fill="#fff">
+          <circle cx="40" cy="30" r="1.6" /><circle cx="90" cy="54" r="1.2" /><circle cx="150" cy="24" r="1.6" /><circle cx="210" cy="48" r="1.2" /><circle cx="270" cy="28" r="1.6" /><circle cx="300" cy="66" r="1.2" />
+        </g>
+        <circle className="lq-stay__sun" r="20" fill="#ffd27a" />
+        <path d="M0 140 Q60 100 120 130 T240 118 T320 136 V200 H0Z" fill="#9fc3b4" />
+        <path d="M0 165 Q80 122 170 156 T320 148 V200 H0Z" fill="#5f9a82" />
+        <path d="M0 186 Q100 150 200 178 T320 170 V200 H0Z" fill="#2f6f5a" />
+        <rect className="lq-stay__dark" width="320" height="200" fill="#0b1030" />
+        <g transform="translate(196 128)">
+          <rect x="0" y="12" width="56" height="28" fill="#f3e6d3" />
+          <path d="M-6 13 L28 -8 L62 13Z" fill="#a8482f" />
+          <rect className="lq-stay__win" x="7" y="19" width="12" height="12" rx="1.5" />
+          <rect className="lq-stay__win" x="37" y="19" width="12" height="12" rx="1.5" />
+          <rect x="23" y="22" width="10" height="18" rx="1.5" fill="#7c3a27" />
+        </g>
+      </svg>
+      <span className="lq-scene__hint lq-scene__hint--on">A day in a scroll</span>
+    </span>
+  );
+}
+
+function CakeScene() {
+  return (
+    <span className="lq-scene lq-scene--cake" aria-hidden="true">
+      <svg viewBox="0 0 320 200">
+        <ellipse cx="160" cy="176" rx="96" ry="9" fill="#ead9c6" />
+        {[[150, 134, '#6b3f2a', '#3d2217'], [112, 96, '#b3263a', '#fff4ee'], [76, 58, '#f3d9a4', '#fffaf0']].map(([w, y, sponge, icing], i) => (
+          <g className="lq-cake__tier" key={i} style={{ '--i': i }}>
+            <rect x={160 - w / 2} y={y} width={w} height="38" rx="7" fill={sponge} />
+            <rect x={160 - w / 2} y={y} width={w} height="11" rx="5.5" fill={icing} />
+            <rect x={160 - w / 2 + 10} y={y + 4} width="8" height="15" rx="4" fill={icing} />
+            <rect x={160 + w / 2 - 22} y={y + 4} width="8" height="19" rx="4" fill={icing} />
+          </g>
+        ))}
+        <g className="lq-cake__tier" style={{ '--i': 3 }}>
+          {[146, 160, 174].map((x, i) => (
+            <g key={x}>
+              <rect x={x - 2.5} y="34" width="5" height="24" rx="2" fill={['#3aa6b9', '#e2557b', '#f2b134'][i]} />
+              <path className="lq-cake__flame" d={`M${x} 20 q6 8 0 13 q-6 -5 0 -13Z`} fill="#ffb627" />
+            </g>
+          ))}
+        </g>
+      </svg>
+      <span className="lq-scene__hint lq-scene__hint--on">Build your own</span>
+    </span>
+  );
+}
+
 export default function SampleScene({ kind, base = '', pass }) {
   const ref = useRef(null);
-  useOnScreen(ref, kind === 'pendulum' ? runPendulum : runPass);
+  useOnScreen(ref, kind === 'pendulum' ? runPendulum : kind === 'pass' ? runPass : null);
+  if (kind === 'stay') return <StayScene />;
+  if (kind === 'cake') return <CakeScene />;
   if (kind === 'pendulum')
     return (
       <span className="lq-scene lq-scene--pendulum" aria-hidden="true" ref={ref}>

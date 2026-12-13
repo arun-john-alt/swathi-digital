@@ -25,5 +25,19 @@ export const samples = {
       style: 'A story you pull',
       text: "A yoga teacher's pass on a lanyard. Pull it, flip it, follow her story.",
     },
+    {
+      slug: 'stay',
+      scene: 'stay',
+      name: 'Mistfall Cottages',
+      style: 'Calm and slow',
+      text: 'A hill stay where scrolling the page is a whole day, from dawn to a lit window at night.',
+    },
+    {
+      slug: 'bakery',
+      scene: 'cake',
+      name: 'Crumb & Candle',
+      style: 'Sweet and hands-on',
+      text: 'A home baker where you build your cake on the page and watch it stack up.',
+    },
   ],
 };

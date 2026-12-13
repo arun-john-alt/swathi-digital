@@ -1,0 +1,277 @@
+/* /samples/stay/: Mistfall Cottages (a made-up hill stay). The sky is fixed behind the page and changes with the
+   scroll (StayDay.jsx); the words ride over it on paper cards. DM Serif Display for headings, Inter for text.
+   Every class is prefixed st-. */
+body:has(.st) {
+  background: #fde9cf;
+  color: #1d2b26;
+}
+.st {
+  --ink: #1d2b26;
+  --paper: #fbf7ef;
+  --muted: #55655e;
+  --leaf: #2f6f5a;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --gut: clamp(18px, 5vw, 56px);
+  position: relative;
+  font: 400 1.0625rem/1.6 var(--sans);
+  color: var(--ink);
+  overflow-x: clip;
+}
+.st * {
+  box-sizing: border-box;
+}
+.st h1,
+.st h2,
+.st h3,
+.st p,
+.st ul {
+  margin: 0;
+  padding: 0;
+}
+.st :focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: 3px;
+}
+
+/* the sky and the hillside */
+.st-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #f7c9a3, #fde9cf); /* morning, until the script takes over */
+}
+.st-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.st-stars,
+.st-moon {
+  opacity: 0;
+}
+.st-moon__bite {
+  fill: #18204a;
+}
+.st-win {
+  fill: #5b4a3a;
+}
+.st-mist {
+  animation: st-drift 26s ease-in-out infinite alternate;
+}
+@keyframes st-drift {
+  to {
+    transform: translateX(90px);
+  }
+}
+
+/* the top line: the name, and the time of day */
+.st-top {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--gut);
+  pointer-events: none;
+}
+.st-top > * {
+  pointer-events: auto;
+}
+/* on a pill of paper, like the clock, so the cards can pass underneath */
+.st-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(251, 247, 239, 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 400 1.2rem/1 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+.st-clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(251, 247, 239, 0.86);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.st-clock span {
+  color: var(--muted);
+}
+.st-clock b {
+  font: 600 0.9375rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  min-width: 4.6em;
+  text-align: right;
+}
+
+/* the page over the sky */
+.st-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 46svh; /* sky between the cards: the day needs room to pass */
+  padding: 0 var(--gut) 34svh;
+}
+.st-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 92svh;
+  padding-top: 22svh;
+  margin-bottom: -20svh;
+}
+.st-kicker {
+  font: 600 0.75rem/1.2 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+.st h1 {
+  max-width: 11ch;
+  margin-top: 14px;
+  font: 400 clamp(3rem, 13vw, 6.4rem) / 0.98 var(--serif);
+  letter-spacing: -0.01em;
+}
+.st-hint {
+  margin-top: 22px;
+  font-weight: 600;
+}
+.st-hint span {
+  display: inline-block;
+  animation: st-nudge 1.8s ease-in-out infinite;
+}
+@keyframes st-nudge {
+  50% {
+    transform: translateY(5px);
+  }
+}
+/* a moment of the day: words straight on the sky */
+.st-moment {
+  max-width: 30rem;
+  padding: 22px 24px 26px;
+  border-radius: 18px;
+  background: rgba(251, 247, 239, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.st-time {
+  font: 600 0.75rem/1.2 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+.st h2 {
+  margin-top: 10px;
+  font: 400 clamp(2rem, 8vw, 3.2rem) / 1.04 var(--serif);
+}
+.st-moment p:last-child,
+.st-card > p:not(.st-kicker):not(.st-small) {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.st-card {
+  max-width: 34rem;
+  padding: 26px 24px 28px;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 30px 50px -34px rgba(20, 30, 40, 0.5);
+}
+.st-cottages {
+  margin-top: 20px !important;
+  list-style: none;
+}
+.st-cottages li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #e6dccb;
+}
+.st-cottages svg {
+  width: 56px;
+}
+.st-cottages h3 {
+  font: 400 1.45rem/1.1 var(--serif);
+}
+.st-cottages p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.st-cottages span {
+  font: 600 0.8125rem/1 var(--sans);
+  color: var(--leaf);
+  white-space: nowrap;
+}
+.st-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px !important;
+  list-style: none;
+}
+.st-chips li {
+  padding: 10px 16px;
+  border: 1px solid #d9cdb8;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 22px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+.st-btn:active {
+  transform: scale(0.97);
+}
+.st-small {
+  margin-top: 18px !important;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+/* at night the last card glows a little, like the windows */
+.st-card--book {
+  box-shadow:
+    0 30px 50px -34px rgba(0, 0, 0, 0.6),
+    0 0 calc(var(--lit, 0) * 60px) rgba(255, 210, 122, calc(var(--lit, 0) * 0.35));
+}
+@media (min-width: 900px) {
+  .st-main {
+    padding-left: max(var(--gut), 7vw);
+  }
+  .st-moment:nth-of-type(odd) {
+    align-self: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-mist,
+  .st-hint span {
+    animation: none;
+  }
+}
