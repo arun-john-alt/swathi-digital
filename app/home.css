@@ -2763,3 +2763,338 @@ body:has(.lq) {
     animation: none !important;
   }
 }
+
+/* ---------- Phone screens that play as a loop of frames (Screens.jsx, V2Motion) ----------
+   First, how the extra parts look when nothing is animating (no JavaScript, or reduced motion): each screen is
+   simply complete. Then, under .lq-motion, what each frame (data-f) shows. */
+.lq-type > span {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.lq-search__load {
+  display: block;
+  height: 2px;
+  margin: 8px 12px 0;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.lq-result {
+  position: relative;
+}
+.lq-result--other,
+.lq-result--mine {
+  margin-top: 14px;
+}
+.lq-result__name {
+  color: #1d4fb8;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.lq-search__gone {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: center;
+}
+/* a fingertip: only ever seen while it taps */
+.lq-tap {
+  position: absolute;
+  right: 20%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border-radius: 50%;
+  background: rgba(11, 21, 38, 0.2);
+  box-shadow: 0 0 0 2px rgba(11, 21, 38, 0.22);
+  opacity: 0;
+  pointer-events: none;
+}
+.lq-found {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 44px 14px 14px;
+  background: #fff;
+}
+.lq-result--mine {
+  margin-inline: -6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff4ec;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.lq-result--mine em {
+  color: var(--accent-text);
+  font: 500 0.62rem/1 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lq-site__shot {
+  position: absolute;
+  inset: 0;
+}
+.lq-site__shot + .lq-site__shot {
+  opacity: 0;
+}
+.lq-site__chip {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(11, 21, 38, 0.9);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+.lq-site__chip strong {
+  color: #fff;
+  font-size: 0.8rem;
+}
+.lq-post__shop {
+  position: relative;
+}
+.lq-post__cart {
+  display: none;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.45),
+    0 0 0 1px var(--line);
+  font-weight: 700;
+}
+.lq-post__cart span {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #1f9d55;
+  color: #fff;
+  font-size: 0.7rem;
+}
+.lq-dm__input {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.lq-dm__reply,
+.lq-dm__typed {
+  display: none;
+}
+
+/* the loops replace the one-off pop-ins these screens had */
+.lq-motion [data-f] .lq-result,
+.lq-motion [data-f] .lq-msg,
+.lq-motion [data-f] .lq-post__like {
+  animation: none !important;
+}
+.lq-motion [data-f] .lq-result,
+.lq-motion [data-f] .lq-msg,
+.lq-motion [data-f] .lq-search__gone {
+  transition:
+    opacity 350ms ease,
+    transform 450ms var(--out),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+@keyframes lq-typing {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: var(--w);
+  }
+}
+@keyframes lq-tap {
+  0% {
+    opacity: 0;
+    scale: 1.7;
+  }
+  30% {
+    opacity: 1;
+    scale: 1;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.78;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+@keyframes lq-load {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Search. 0: the search is typed. 1: other shops come up. 2: yours is not among them. 3: they tap another shop. */
+.lq-motion .lq-scr--search[data-f='0'] .lq-result,
+.lq-motion .lq-scr--search[data-f='0'] .lq-search__gone,
+.lq-motion .lq-scr--search[data-f='1'] .lq-result--you,
+.lq-motion .lq-scr--search[data-f='1'] .lq-search__gone,
+.lq-motion .lq-scr--search[data-f='2'] .lq-search__gone {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.lq-motion .lq-scr--search[data-f='0'] .lq-result,
+.lq-motion .lq-scr--search[data-f='0'] .lq-search__gone {
+  transition-duration: 200ms;
+}
+.lq-motion [data-f='0'] > .lq-search .lq-type > span,
+.lq-motion [data-f='1'] > .lq-dm__input .lq-type > span {
+  overflow: hidden;
+  animation: lq-typing 1700ms steps(var(--n)) 200ms both;
+}
+.lq-motion .lq-scr--search[data-f='1'] .lq-search__load {
+  animation: lq-load 700ms ease-out both;
+}
+.lq-motion .lq-scr--search[data-f='1'] .lq-result--other {
+  transition-delay: calc(350ms + var(--m) * 220ms);
+}
+.lq-motion .lq-scr--search[data-f='3'] .lq-tap {
+  animation: lq-tap 900ms ease-out 200ms both;
+}
+.lq-motion .lq-scr--search[data-f='3'] .lq-search__load + .lq-result--other {
+  border-radius: 6px;
+  background: var(--mist);
+  box-shadow: 0 0 0 8px var(--mist);
+  transition-delay: 500ms;
+}
+.lq-motion .lq-scr--search[data-f='3'] .lq-search__gone {
+  transition-delay: 900ms;
+}
+
+/* Site. 0: the same search with your shop in it, and a tap. 1 to 5: sites we built, one sliding in after another. */
+.lq-motion .lq-scr--site[data-f] .lq-found {
+  display: block;
+  transition:
+    opacity 400ms ease,
+    transform 500ms var(--out);
+}
+.lq-motion .lq-scr--site[data-f]:not([data-f='0']) .lq-found {
+  opacity: 0;
+  transform: translateY(-5%);
+}
+.lq-motion .lq-scr--site[data-f='0'] .lq-result--mine {
+  animation: lq-pop 500ms var(--out) 350ms backwards !important;
+}
+.lq-motion .lq-scr--site[data-f='0'] .lq-tap {
+  animation: lq-tap 900ms ease-out 1500ms both;
+}
+.lq-motion .lq-scr--site[data-f] .lq-site__shot {
+  opacity: 0;
+  transform: translateX(16%);
+  transition:
+    opacity 450ms ease,
+    transform 650ms var(--out);
+}
+.lq-motion .lq-scr--site[data-f='0'] .lq-site__shot:nth-of-type(2),
+.lq-motion .lq-scr--site[data-f='1'] .lq-site__shot:nth-of-type(2),
+.lq-motion .lq-scr--site[data-f='2'] .lq-site__shot:nth-of-type(3),
+.lq-motion .lq-scr--site[data-f='3'] .lq-site__shot:nth-of-type(4),
+.lq-motion .lq-scr--site[data-f='4'] .lq-site__shot:nth-of-type(5),
+.lq-motion .lq-scr--site[data-f='5'] .lq-site__shot:nth-of-type(6) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ad. 0: the ad in the feed. 1: a like. 2: a tap on Shop now. 3: the item is in the cart. */
+.lq-motion .lq-scr--ad[data-f='1'] .lq-post__like {
+  animation: lq-like 1100ms var(--out) 100ms both !important;
+}
+.lq-motion .lq-scr--ad[data-f] .lq-post__icons svg:first-child {
+  transition:
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+.lq-motion .lq-scr--ad:not([data-f='0']) .lq-post__icons svg:first-child {
+  fill: #e0245e;
+  stroke: #e0245e;
+}
+.lq-motion .lq-scr--ad[data-f='2'] .lq-tap {
+  animation: lq-tap 900ms ease-out 150ms both;
+}
+.lq-motion .lq-scr--ad[data-f] .lq-post__cart {
+  display: block;
+  opacity: 0;
+  transform: translateY(130%);
+  transition:
+    opacity 300ms ease,
+    transform 550ms var(--out);
+}
+.lq-motion .lq-scr--ad[data-f='3'] .lq-post__cart {
+  opacity: 1;
+  transform: none;
+}
+
+/* Chat: one more message each frame. */
+.lq-motion .lq-chat[data-f='0'] .lq-msg:nth-child(n + 2),
+.lq-motion .lq-chat[data-f='1'] .lq-msg:nth-child(n + 3),
+.lq-motion .lq-chat[data-f='2'] .lq-msg:nth-child(n + 4),
+.lq-motion .lq-chat[data-f='3'] .lq-msg:nth-child(n + 5) {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+
+/* Message to us. 0: an empty box. 1: the message is typed. 2: sent. 3: we are typing back. */
+.lq-motion .lq-scr--dm[data-f] .lq-dm__reply {
+  display: flex;
+}
+.lq-motion .lq-scr--dm[data-f='0'] .lq-msg,
+.lq-motion .lq-scr--dm[data-f='1'] .lq-msg,
+.lq-motion .lq-scr--dm[data-f='2'] .lq-dm__reply {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+.lq-motion .lq-scr--dm[data-f='1'] .lq-dm__ph {
+  display: none;
+}
+.lq-motion .lq-scr--dm[data-f='1'] .lq-dm__typed {
+  display: inline-block;
+  color: var(--ink);
+  font-size: 0.7rem;
+}
+
+/* Service card 01: the three sites are dealt out when the card arrives. */
+.lq-motion .lq-vis--sites img {
+  transition:
+    transform 900ms var(--out) calc(200ms + var(--k) * 140ms),
+    opacity 500ms ease calc(200ms + var(--k) * 140ms);
+}
+.lq-motion .lq-card:not(.is-in) .lq-vis--sites img {
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+}

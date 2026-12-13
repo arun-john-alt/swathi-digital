@@ -59,7 +59,7 @@ function Phone({ screen, className = '' }) {
     <div className={`lq-phone ${className}`} aria-hidden="true">
       <div className="lq-phone__notch" />
       <div className="lq-phone__screen">
-        <PhoneScreen kind={screen} base={base} />
+        <PhoneScreen kind={screen} base={base} work={site.work} />
       </div>
     </div>
   );
@@ -207,7 +207,7 @@ export default function V2() {
               <div className="lq-phone__screen">
                 {v2.story.steps.map((s, i) => (
                   <div className="lq-stage__screen" data-lq-screen={i} key={s.screen}>
-                    <PhoneScreen kind={s.screen} base={base} />
+                    <PhoneScreen kind={s.screen} base={base} work={site.work} />
                   </div>
                 ))}
               </div>

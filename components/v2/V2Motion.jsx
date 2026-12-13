@@ -202,7 +202,51 @@ export default function V2Motion() {
     };
     const stage = root.querySelector('.lq-story__stage');
     const screens = stage ? [...stage.querySelectorAll('[data-lq-screen]')] : [];
-    const showScreen = (i) => screens.forEach((s) => s.classList.toggle('is-on', Number(s.dataset.lqScreen) === i));
+    // ---------- Phone screens that play as a loop of frames (Screens.jsx) ----------
+    // data-lq-frames lists how long each frame stays; data-f is the frame showing. A loop runs only while its
+    // screen is in view (and, on the pinned phone, while it is the screen showing), and starts from the first frame.
+    const loops = [];
+    if (!reduce) {
+      const lio = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          const l = loops.find((x) => x.el === e.target);
+          l.seen = e.isIntersecting;
+          if (l.seen) l.kick();
+        }
+      }, { threshold: 0.35 });
+      root.querySelectorAll('[data-lq-frames]').forEach((el) => {
+        const ms = el.dataset.lqFrames.split(',').map(Number);
+        const screen = el.closest('[data-lq-screen]');
+        const l = { el, seen: false, timer: 0, f: 0 };
+        const live = () => l.seen && !document.hidden && (!screen || screen.classList.contains('is-on'));
+        const show = () => {
+          el.dataset.f = l.f;
+          l.timer = setTimeout(() => {
+            l.timer = 0;
+            if (!live()) return;
+            l.f = (l.f + 1) % ms.length;
+            show();
+          }, ms[l.f]);
+        };
+        l.kick = () => {
+          if (l.timer || !live()) return;
+          l.f = 0;
+          show();
+        };
+        el.dataset.f = 0;
+        loops.push(l);
+        lio.observe(el);
+      });
+      on(document, 'visibilitychange', () => loops.forEach((l) => l.kick()));
+      cleanups.push(() => {
+        lio.disconnect();
+        loops.forEach((l) => clearTimeout(l.timer));
+      });
+    }
+    const showScreen = (i) => {
+      screens.forEach((s) => s.classList.toggle('is-on', Number(s.dataset.lqScreen) === i));
+      loops.forEach((l) => l.kick());
+    };
     showScreen(0);
     watch('[data-lq-step]', 'data-lq-step', (i) => {
       if (stage) stage.dataset.active = i;
