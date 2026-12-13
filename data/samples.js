@@ -12,12 +12,21 @@ export const samples = {
   open: 'Open the sample',
   items: [
     {
+      slug: 'swathi-3d',
+      name: 'Swathi in 3D',
+      style: 'A character leads the page',
+      text: 'A 3D character stays centre screen and walks you through what Swathi does.',
+      real: true, home: false, // Swathi pages stay off the landing page (owner, 17 Dec 2026)
+     
+    },
+    {
       slug: 'swathi',
       scene: 'swathi',
       name: 'Swathi does it all',
       style: 'A portfolio in many hats',
       text: 'She wears a lot of hats. Move around her and she tries each one on.',
-      real: true, // a real person's page, not a made-up brand
+      real: true, home: false, // Swathi pages stay off the landing page (owner, 17 Dec 2026)
+      // a real person's page, not a made-up brand
     },
     {
       slug: 'pendulum',

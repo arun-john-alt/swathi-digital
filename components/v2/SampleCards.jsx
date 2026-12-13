@@ -7,8 +7,10 @@ import SampleScene from './SampleScene';
 
 const pass = { brand: v3.brand, hello: v3.person.hello, photo: v3.person.photo };
 
-export default function SampleCards({ base = '', reveal = false, limit = 0 }) {
-  const items = limit ? samples.items.slice(0, limit) : samples.items;
+// home: the landing page's section, which leaves out samples marked home: false in the list
+export default function SampleCards({ base = '', reveal = false, limit = 0, home = false }) {
+  const shown = home ? samples.items.filter((s) => s.home !== false) : samples.items;
+  const items = limit ? shown.slice(0, limit) : shown;
   return (
     <ul className="lq-samples__list">
       {items.map((s, i) => (

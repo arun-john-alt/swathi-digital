@@ -1,0 +1,111 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>loading</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f1efe6; overflow: hidden; font-family: Georgia, serif; color: #16130f; }
+  canvas { position: fixed; inset: 0; }
+  .t { position: fixed; left: 5vw; bottom: 9vh; max-width: 44vw; }
+  .t small { display: block; font: 600 13px/1 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8d897c; margin-bottom: 12px; }
+  .t b { font: 400 clamp(44px, 8vw, 112px)/.94 Georgia, serif; }
+</style>
+<div class="t"><small id="k"></small><b id="w"></b></div>
+<script type="importmap">{ "imports": { "three": "./three.module.js", "three/addons/": "./jsm/" } }</script>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const turn = parseFloat(q.get('turn') || '0');
+const WORDS = { '0': ['Hi, I am', 'Swathi'], '0.6': ['She is', 'Building websites'], '-0.6': ['She is', 'Running the ads'] };
+const [a, b] = WORDS[String(turn)] || ['', ''];
+document.getElementById('k').textContent = a; document.getElementById('w').textContent = b;
+const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(2); r.setSize(innerWidth, innerHeight);
+r.toneMapping = T.NoToneMapping; // the texture is a finished painting: show its colours as they are
+r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const sc = new T.Scene();
+const portrait = innerWidth < innerHeight;
+const cam = new T.PerspectiveCamera(portrait ? 30 : 24, innerWidth / innerHeight, 0.1, 50);
+cam.position.set(portrait ? 0 : -0.55, 0.1, portrait ? 4.2 : 4.6); cam.lookAt(portrait ? 0 : -0.55, 0.02, 0);
+if (q.get('face')) { cam.fov = 18; cam.updateProjectionMatrix(); cam.position.set(0.25, 0.36, 2.6); cam.lookAt(0.25, 0.36, 0); document.querySelector('.t').style.display = 'none'; }
+const sun = new T.DirectionalLight(0xffffff, 0.55); sun.position.set(2, 4, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5;
+Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2 }); sc.add(sun, new T.HemisphereLight(0xffffff, 0xfff4e6, 2.5));
+
+new GLTFLoader().load('./' + (q.get('m') || 'girl-1-3d') + '.glb', async (g) => {
+  const m = g.scene;
+  // The file stores the mesh turned on its side, with a rotation on its parent to stand it up. Bake that in, so the
+  // mesh's own axes are the plain ones (y up, z towards the viewer) and the drawing can be aimed along z.
+  m.updateMatrixWorld(true);
+  let hadNormals = true;
+  m.traverse((o) => { if (o.isMesh) { o.geometry.applyMatrix4(o.matrixWorld); if (!o.geometry.attributes.normal) { hadNormals = false; o.geometry.computeVertexNormals(); } } });
+  window.__hadNormals = hadNormals;
+  m.traverse((o) => { o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); });
+  m.updateMatrixWorld(true);
+  const box = new T.Box3().setFromObject(m), size = box.getSize(new T.Vector3()), c = box.getCenter(new T.Vector3());
+  const s = 1.5 / size.y; m.scale.setScalar(s); m.position.set(-c.x * s + (portrait ? 0 : 0.25), -box.min.y * s - 0.75, -c.z * s);
+  m.rotation.y = turn;
+  // Paint the original drawing back onto the front of the model: it was built from that drawing, so the two line up,
+  // and the drawing is far crisper than the generator's own texture. Sides and back keep the baked texture.
+  let src = null, bx = null;
+  if (q.get('proj')) {
+    bx = await (await fetch('./girl-1-box.json')).json();
+    try { window.__map = (await (await fetch('./girl-1-map.json')).json()).m; } catch (e) { window.__map = null; }
+    src = await new T.TextureLoader().loadAsync('./girl-1-proj.png'); src.colorSpace = T.SRGBColorSpace; src.anisotropy = 8;
+  }
+  const persp = parseFloat(q.get('k') || '0');
+  let tris = 0;
+  m.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.material.metalness = 0; o.material.roughness = 1;
+    if (o.material.map) o.material.map.anisotropy = 8;
+    tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    if (!src) return;
+    o.geometry.computeBoundingBox();
+    const gb = o.geometry.boundingBox;
+    o.material.onBeforeCompile = (sh) => { window.__called = (window.__called || 0) + 1; window.__hasMap = sh.fragmentShader.includes('#include <map_fragment>'); window.__matType = o.material.type;
+      Object.assign(sh.uniforms, { srcMap: { value: src }, gMin: { value: gb.min }, gMax: { value: gb.max }, sBox: { value: new T.Vector4(bx.u0, bx.v0, bx.u1, bx.v1) }, persp: { value: persp }, useMap: { value: window.__map ? 1 : 0 }, mapM: { value: new T.Matrix3().set(...(window.__map ? window.__map.flat() : [1, 0, 0, 0, 1, 0, 0, 0, 1])) } });
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying vec3 vObjN;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; vObjN = normal;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform sampler2D srcMap; uniform vec3 gMin; uniform vec3 gMax; uniform vec4 sBox; uniform float persp; uniform float useMap; uniform mat3 mapM; varying vec3 vObj; varying vec3 vObjN;')
+        .replace('#include <map_fragment>', [
+          '#include <map_fragment>',
+          'vec3 t = (vObj - gMin) / (gMax - gMin);',
+          'vec2 cc = (t.xy - 0.5) * (1.0 + persp * (t.z - 0.5)) + 0.5;',
+          'vec2 suv = vec2(mix(sBox.x, sBox.z, cc.x), 1.0 - mix(sBox.y, sBox.w, 1.0 - cc.y));',
+          'if (useMap > 0.5) { vec3 hm = mapM * vec3(t.xy, 1.0); suv = hm.xy / hm.z; cc = t.xy; }',
+          'vec3 scol = texture2D(srcMap, suv).rgb;',
+          'float facing = smoothstep(0.35, 0.75, normalize(vObjN).z);',
+          'vec4 pc = texture2D(srcMap, t.xy);',
+          'diffuseColor.rgb = mix(diffuseColor.rgb, pc.rgb, facing * pc.a);',
+          '#if 0',
+          'float inside = step(0.0, cc.x) * step(cc.x, 1.0) * step(0.0, cc.y) * step(cc.y, 1.0);',
+          'float notWhite = 1.0 - smoothstep(0.86, 0.97, min(scol.r, min(scol.g, scol.b)));',
+          'diffuseColor.rgb = mix(diffuseColor.rgb, scol, facing * inside * notWhite);',
+          '#endif',
+        ].join('\n'));
+    };
+    o.material.needsUpdate = true;
+  });
+  sc.add(m);
+  if (q.get('ortho')) {
+    const W = 1000, Hh = Math.round(W * size.y / size.x);
+    window.__orthoSize = [W, Hh];
+    const b2 = new T.Box3().setFromObject(m), s2 = b2.getSize(new T.Vector3()), c2 = b2.getCenter(new T.Vector3());
+    const oc = new T.OrthographicCamera(-s2.x / 2, s2.x / 2, s2.y / 2, -s2.y / 2, 0.01, 20);
+    oc.position.set(c2.x, c2.y, 8); oc.lookAt(c2.x, c2.y, 0);
+    m.traverse((o) => { if (o.isMesh) o.material = new T.MeshBasicMaterial({ map: o.material.map }); });
+    document.querySelector('.t').style.display = 'none'; document.body.style.background = '#fff';
+    const draw = () => { r.setSize(innerWidth, innerHeight); r.render(sc, oc); };
+    addEventListener('resize', draw); draw();
+    document.title = 'ready ortho';
+    return;
+  }
+  const floor = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ opacity: 0.16 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.75; floor.receiveShadow = true; sc.add(floor);
+  r.render(sc, cam);
+  document.title = 'ready ' + Math.round(tris) + ' triangles ' + size.toArray().map((v) => v.toFixed(2)).join('x');
+}, undefined, (e) => { document.title = 'error ' + e; });
+</script>
+
+

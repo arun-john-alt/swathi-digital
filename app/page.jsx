@@ -344,7 +344,7 @@ export default function V2() {
             <p className="lq-intro" data-lq-in>
               {samples.text}
             </p>
-            <SampleCards base={base} reveal />
+            <SampleCards base={base} reveal home />
             <a className="lq-btn lq-btn--ghost lq-samples__all" href={`${base}/samples/`}>
               {samples.all} <span aria-hidden="true">→</span>
             </a>

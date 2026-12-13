@@ -1,0 +1,201 @@
+'use client';
+// "Swathi in 3D" (/samples/swathi-3d/): a cartoon 3D character stays in the middle of the screen while the page
+// scrolls through what Swathi does. Words: data/swathi3d.js. Styles: app/samples/swathi-3d/swathi3d.css (s3-).
+// How it holds up:
+//  - Everything readable is plain HTML. Without JavaScript the stops are simply stacked under a still picture of her.
+//  - With JavaScript the stage is pinned and a tall empty track gives the scroll distance: one screen per stop.
+//  - The 3D model (components/samples/girl3d.js, about 1 MB with three.js on top) loads after first paint; until
+//    then, and if WebGL is missing or the visitor asked for less motion, the still picture stays.
+import { useEffect, useRef, useState } from 'react';
+import { swathi3d as d } from '../../data/swathi3d';
+
+function Prop({ id, base }) {
+  if (id === 'web')
+    return (
+      <div className="s3-prop s3-web" aria-hidden="true">
+        <span className="s3-web__bar"><i /><i /><i /></span>
+        <span className="s3-web__page">
+          <img src={`${base}/work/ecr-resorts/desktop.jpg`} alt="" loading="lazy" decoding="async" />
+        </span>
+        <svg className="s3-web__cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.6L8.6 20z" /></svg>
+      </div>
+    );
+  if (id === 'ads')
+    return (
+      <div className="s3-prop s3-ads" aria-hidden="true">
+        <span className="s3-ads__tag">Ad</span>
+        <svg className="s3-ads__horn" viewBox="0 0 64 48">
+          <path d="M6 18h10l22-12v36L16 30H6z" />
+          <path className="s3-ads__wave" d="M46 14c4 5 4 15 0 20M53 8c7 9 7 23 0 32" />
+        </svg>
+        <span className="s3-ads__bars"><i /><i /><i /><i /></span>
+      </div>
+    );
+  if (id === 'support')
+    return (
+      <div className="s3-prop s3-chat" aria-hidden="true">
+        <span className="s3-chat__a">{d.support.ask}</span>
+        <span className="s3-chat__b">
+          {d.support.reply}
+          <svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" /></svg>
+        </span>
+      </div>
+    );
+  if (id === 'social')
+    return (
+      <div className="s3-prop s3-phone" aria-hidden="true">
+        <span className="s3-phone__grid"><i /><i /><i /><i /><i /><i /></span>
+        {[0, 1, 2].map((i) => (
+          <svg key={i} className={`s3-phone__heart s3-phone__heart--${i}`} viewBox="0 0 24 24">
+            <path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" />
+          </svg>
+        ))}
+      </div>
+    );
+  if (id === 'pnl')
+    return (
+      <div className="s3-prop s3-pnl" aria-hidden="true">
+        <span className="s3-pnl__row"><b>In</b><i className="s3-pnl__in" /></span>
+        <span className="s3-pnl__row"><b>Out</b><i className="s3-pnl__out" /></span>
+        <span className="s3-pnl__row s3-pnl__row--left"><b>Left</b><i className="s3-pnl__left" /></span>
+      </div>
+    );
+  return null;
+}
+
+export default function Swathi3D({ base = '', contact }) {
+  const root = useRef(null);
+  const canvas = useRef(null);
+  const girl = useRef(null);
+  const [idx, setIdx] = useState(0);
+  const n = d.stops.length;
+  const ig = { href: contact.href, target: '_blank', rel: 'noopener' };
+
+  // pin the stage and follow the scroll
+  useEffect(() => {
+    const el = root.current;
+    el.classList.add('s3--on');
+    let lastY = window.scrollY;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const vh = window.innerHeight || 1;
+      const y = window.scrollY;
+      const span = Math.max(1, document.documentElement.scrollHeight - vh) / (n - 1);
+      setIdx(Math.max(0, Math.min(n - 1, Math.round(y / span))));
+      if (girl.current) girl.current.walk((y - lastY) / vh);
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      el.classList.remove('s3--on');
+    };
+  }, [n]);
+
+  // the 3D character, after first paint
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let dead = false;
+    const el = root.current;
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse' || !girl.current) return;
+      girl.current.look((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
+    };
+    const go = async () => {
+      try {
+        const { mountGirl } = await import('./girl3d');
+        const g = await mountGirl(canvas.current, `${base}/samples/swathi-3d/girl.glb`);
+        if (dead) return g.dispose();
+        girl.current = g;
+        const side = d.stops[Number(el.dataset.stop) || 0].side;
+        g.face(side === 'right' ? 1 : side === 'left' ? -1 : 0, false);
+        el.classList.add('s3--3d');
+        window.addEventListener('pointermove', onMove, { passive: true });
+      } catch (err) {
+        // no WebGL, or the model did not arrive: the still picture stays
+      }
+      return undefined;
+    };
+    const t = setTimeout(go, 300);
+    return () => {
+      dead = true;
+      clearTimeout(t);
+      window.removeEventListener('pointermove', onMove);
+      if (girl.current) girl.current.dispose();
+      girl.current = null;
+    };
+  }, [base]);
+
+  // she turns to the scene beside her, with a hop
+  useEffect(() => {
+    const side = d.stops[idx].side;
+    if (girl.current) girl.current.face(side === 'right' ? 1 : side === 'left' ? -1 : 0);
+  }, [idx]);
+
+  const goTo = (i) => {
+    const vh = window.innerHeight;
+    const span = Math.max(1, document.documentElement.scrollHeight - vh) / (n - 1);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: i * span, behavior: calm ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <div className="s3" ref={root} data-stop={idx} data-id={d.stops[idx].id}>
+      <header className="s3-top">
+        <a className="s3-top__name" href="#top" onClick={(e) => { e.preventDefault(); goTo(0); }}>{d.name}</a>
+        <a className="s3-btn s3-btn--small" {...ig}>{d.cta}</a>
+      </header>
+
+      <main className="s3-stage" id="top">
+        <span className="s3-halo" aria-hidden="true" />
+        <div className="s3-her" onClick={() => girl.current && girl.current.hop()}>
+          <span className="s3-her__shadow" aria-hidden="true" />
+          <img className="s3-her__still" src={`${base}/samples/swathi-3d/girl.webp`} alt="A cartoon character of Swathi" width="900" height="900" decoding="async" fetchPriority="high" />
+          <canvas className="s3-her__3d" ref={canvas} aria-hidden="true" />
+        </div>
+
+        <ol className="s3-stops">
+          {d.stops.map((s, i) => {
+            const T = i === 0 ? 'h1' : 'h2';
+            return (
+              <li key={s.id} className={`s3-stop s3-stop--${s.side}${i === idx ? ' is-on' : ''}`}>
+                <div className="s3-words">
+                  <p className="s3-kicker">{s.kicker}</p>
+                  <T className="s3-title">{s.title}</T>
+                  {s.text ? <p className="s3-text">{s.text}</p> : null}
+                  {s.id === 'end' ? (
+                    <p className="s3-end">
+                      <a className="s3-btn" {...ig} tabIndex={i === idx ? 0 : -1}>{d.cta}</a>
+                      <a className="s3-link" href={`${base}/samples/swathi/`} tabIndex={i === idx ? 0 : -1}>{d.other}</a>
+                    </p>
+                  ) : null}
+                </div>
+                <Prop id={s.id} base={base} />
+              </li>
+            );
+          })}
+        </ol>
+
+        <nav className="s3-dots" aria-label="What she does">
+          {d.stops.map((s, i) => (
+            <button key={s.id} type="button" className={i === idx ? 'is-on' : ''} aria-label={s.title} aria-current={i === idx ? 'true' : undefined} onClick={() => goTo(i)}>
+              <i />
+            </button>
+          ))}
+        </nav>
+        <span className="s3-hint" aria-hidden="true">{d.hint} <b>↓</b></span>
+      </main>
+
+      <div className="s3-track" style={{ '--n': n }} aria-hidden="true" />
+      <p className="s3-made">{d.madeBy}</p>
+    </div>
+  );
+}

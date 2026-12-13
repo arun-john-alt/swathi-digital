@@ -1,0 +1,317 @@
+/* "Swathi in 3D" (/samples/swathi-3d/). Component: components/samples/Swathi3D.jsx.
+   Two states. Plain (no JavaScript): a still picture of her, then the stops stacked as ordinary sections.
+   .s3--on (set by the script): the stage is pinned to the screen and only the current stop shows. */
+.s3 {
+  --ink: #1b1714;
+  --teal: #0f8a83;
+  --pink: #d6337f;
+  --bg: #f6f0e6;
+  --halo: #ffe2b8;
+  --her: min(122vw, 58svh); /* her square may run past the screen edges: she only fills its middle half */
+  --her-b: 58px;
+  position: relative;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.7s ease;
+}
+.s3[data-id='web'] { --bg: #e3f3f0; --halo: #b9e6df; }
+.s3[data-id='ads'] { --bg: #fde8f0; --halo: #f9c3d9; }
+.s3[data-id='support'] { --bg: #ebeefb; --halo: #cdd5f7; }
+.s3[data-id='social'] { --bg: #fff0d9; --halo: #ffd698; }
+.s3[data-id='pnl'] { --bg: #e8f5e4; --halo: #c4e8ba; }
+.s3 *, .s3 *::before, .s3 *::after { box-sizing: border-box; }
+.s3 p, .s3 h1, .s3 h2, .s3 ol { margin: 0; padding: 0; }
+.s3 ol { list-style: none; }
+
+/* top bar */
+.s3-top {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+}
+.s3-top__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 800 22px/1 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.s3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 16px/1 'Inter', sans-serif;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.s3-btn--small { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.s3-btn:active { transform: scale(0.96); }
+.s3-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.s3 a:focus-visible, .s3 button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+/* ---------- plain state ---------- */
+.s3-stage { position: relative; padding: 84px 20px 40px; }
+.s3-halo, .s3-dots, .s3-hint, .s3-track, .s3-her__3d { display: none; }
+.s3-her { position: relative; width: min(80vw, 340px); aspect-ratio: 1; margin: 0 auto 8px; }
+.s3-her__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.s3-her__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 9.5%;
+  width: 46%;
+  height: 6%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 26, 12, 0.28), rgba(40, 26, 12, 0));
+}
+.s3-stop { max-width: 560px; margin: 0 auto; padding: 28px 0; }
+.s3-kicker { font: 600 13px/1 'Inter', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(27, 23, 20, 0.62); }
+.s3-title {
+  margin-top: 10px !important;
+  font: 800 clamp(36px, 10.4vw, 46px) / 0.98 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.s3-text { margin-top: 12px !important; max-width: 30ch; font-size: 16px; line-height: 1.45; color: rgba(27, 23, 20, 0.8); }
+.s3-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px !important; }
+.s3-prop { margin-top: 18px; }
+.s3-made { padding: 0 20px 28px; text-align: center; font-size: 13px; color: rgba(27, 23, 20, 0.6); }
+
+/* ---------- the small scenes beside her ---------- */
+.s3-prop {
+  position: relative;
+  width: 172px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 40px -18px rgba(40, 26, 12, 0.45), 0 0 0 1px rgba(27, 23, 20, 0.06);
+}
+/* a browser window with a real site she built */
+.s3-web { padding: 0 0 8px; overflow: visible; }
+.s3-web__bar { display: flex; gap: 5px; padding: 9px 10px 8px; }
+.s3-web__bar i { width: 7px; height: 7px; border-radius: 50%; background: #e3ddd2; }
+.s3-web__bar i:first-child { background: var(--pink); }
+.s3-web__page { display: block; margin: 0 8px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: #eee9df; }
+.s3-web__page img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.s3-web__cursor { position: absolute; right: 16%; bottom: 14%; width: 22px; height: 22px; fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
+/* an ad with its results climbing */
+.s3-ads { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 6px 12px; padding: 14px; }
+.s3-ads__tag { grid-column: 1 / -1; justify-self: start; padding: 4px 8px; border-radius: 6px; background: var(--pink); color: #fff; font: 700 11px/1 'Inter', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.s3-ads__horn { width: 58px; fill: var(--ink); }
+.s3-ads__wave { fill: none; stroke: var(--pink); stroke-width: 3.5; stroke-linecap: round; }
+.s3-ads__bars { display: flex; align-items: flex-end; gap: 6px; height: 62px; }
+.s3-ads__bars i { flex: 1; border-radius: 4px 4px 0 0; background: var(--teal); transform-origin: bottom; }
+.s3-ads__bars i:nth-child(1) { height: 32%; }
+.s3-ads__bars i:nth-child(2) { height: 50%; }
+.s3-ads__bars i:nth-child(3) { height: 72%; }
+.s3-ads__bars i:nth-child(4) { height: 100%; background: var(--pink); }
+/* a request and its answer */
+.s3-chat { display: grid; gap: 8px; padding: 0; background: none; box-shadow: none; width: 190px; }
+.s3-chat span { padding: 11px 14px; border-radius: 18px; font-size: 14px; line-height: 1.3; box-shadow: 0 14px 30px -16px rgba(40, 26, 12, 0.5); }
+.s3-chat__a { justify-self: start; background: #fff; border-bottom-left-radius: 6px !important; }
+.s3-chat__b { justify-self: end; display: inline-flex; align-items: center; gap: 6px; background: var(--teal); color: #fff; font-weight: 600; border-bottom-right-radius: 6px !important; }
+.s3-chat__b svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* a phone with posts going out */
+.s3-phone { width: 132px; padding: 16px 9px 12px; border-radius: 22px; background: var(--ink); }
+.s3-phone__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.s3-phone__grid i { aspect-ratio: 1; border-radius: 8px; background: #ffd698; }
+.s3-phone__grid i:nth-child(2) { background: #f9a8c8; }
+.s3-phone__grid i:nth-child(3) { background: #8fd6cf; }
+.s3-phone__grid i:nth-child(4) { background: #fff; }
+.s3-phone__grid i:nth-child(5) { background: #c9b8f5; }
+.s3-phone__grid i:nth-child(6) { background: #ffb38a; }
+.s3-phone__heart { position: absolute; width: 26px; height: 26px; fill: var(--pink); stroke: #fff; stroke-width: 1.5; opacity: 0; }
+.s3-phone__heart--0 { right: -10px; top: 34%; }
+.s3-phone__heart--1 { left: -12px; top: 52%; width: 20px; height: 20px; }
+.s3-phone__heart--2 { right: 8px; top: 8%; width: 18px; height: 18px; }
+/* money in, money out, what is left */
+.s3-pnl { display: grid; gap: 10px; padding: 16px 14px; }
+.s3-pnl__row { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; }
+.s3-pnl__row b { font: 600 12px/1 'Inter', sans-serif; color: rgba(27, 23, 20, 0.7); }
+.s3-pnl__row i { height: 14px; border-radius: 7px; transform-origin: left; }
+.s3-pnl__in { width: 100%; background: var(--teal); }
+.s3-pnl__out { width: 64%; background: var(--pink); }
+.s3-pnl__left { width: 36%; background: var(--ink); }
+.s3-pnl__row--left { padding-top: 10px; border-top: 1px dashed rgba(27, 23, 20, 0.25); }
+
+/* ---------- pinned state ---------- */
+.s3--on .s3-stage { position: fixed; inset: 0; padding: 0; overflow: hidden; }
+.s3--on .s3-track { display: block; height: calc(var(--n) * 100svh); }
+.s3--on .s3-made { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 6px; font-size: 11px; pointer-events: none; opacity: 0; }
+.s3--on .s3-halo {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--her-b) + var(--her) * 0.16);
+  width: calc(var(--her) * 0.86);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--halo);
+  transition: background-color 0.7s ease;
+}
+.s3--on .s3-her {
+  position: absolute;
+  left: 50%;
+  bottom: var(--her-b);
+  width: var(--her);
+  margin: 0 0 0 calc(var(--her) / -2);
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.s3--on .s3-her__3d { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.s3--3d .s3-her__3d { opacity: 1; }
+.s3--3d .s3-her__still { opacity: 0; }
+
+.s3--on .s3-stop { position: absolute; inset: 0; max-width: none; margin: 0; padding: 0; pointer-events: none; }
+.s3--on .s3-words {
+  position: absolute;
+  z-index: 3;
+  left: 20px;
+  right: 44px;
+  top: 72px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.s3--on .s3-stop.is-on .s3-words { opacity: 1; transform: none; transition-delay: 0.12s; pointer-events: auto; }
+.s3--on .s3-prop {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  bottom: calc(var(--her-b) + var(--her) * 0.66);
+  opacity: 0;
+  transform: translateY(24px) scale(0.6) rotate(var(--tilt, 6deg));
+  transform-origin: 50% 100%;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.s3--on .s3-stop--right .s3-prop { right: 34px; --tilt: 5deg; }
+.s3--on .s3-stop--left .s3-prop { left: 6px; --tilt: -5deg; }
+.s3--on .s3-stop.is-on .s3-prop {
+  opacity: 1;
+  transform: rotate(var(--tilt, 6deg));
+  transition: opacity 0.3s ease 0.25s, transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 0.25s;
+}
+/* phones: the scene is a little smaller so she stays the main thing */
+.s3--on .s3-prop { width: 120px; }
+.s3--on .s3-chat { width: 136px; }
+.s3--on .s3-chat span { font-size: 12.5px; padding: 9px 12px; }
+.s3--on .s3-phone { width: 92px; }
+.s3--on .s3-ads__horn { width: 44px; }
+.s3--on .s3-ads__bars { height: 46px; }
+
+/* what happens inside each scene once its stop is on */
+.s3--on .s3-web__page img { transform: translateY(0); }
+.s3--on .is-on .s3-web__page { animation: s3-wipe 0.9s 0.5s both cubic-bezier(0.6, 0, 0.2, 1); }
+.s3--on .is-on .s3-web__cursor { animation: s3-cursor 2.6s 0.9s both ease-in-out infinite; }
+.s3--on .is-on .s3-ads__bars i { animation: s3-grow 0.7s both cubic-bezier(0.2, 1.4, 0.4, 1); }
+.s3--on .is-on .s3-ads__bars i:nth-child(1) { animation-delay: 0.55s; }
+.s3--on .is-on .s3-ads__bars i:nth-child(2) { animation-delay: 0.68s; }
+.s3--on .is-on .s3-ads__bars i:nth-child(3) { animation-delay: 0.81s; }
+.s3--on .is-on .s3-ads__bars i:nth-child(4) { animation-delay: 0.94s; }
+.s3--on .is-on .s3-ads__wave { animation: s3-pulse 1.2s 0.6s ease-in-out infinite; }
+.s3--on .is-on .s3-chat__a { animation: s3-pop 0.45s 0.45s both cubic-bezier(0.2, 1.5, 0.4, 1); }
+.s3--on .is-on .s3-chat__b { animation: s3-pop 0.45s 1.25s both cubic-bezier(0.2, 1.5, 0.4, 1); }
+.s3--on .is-on .s3-phone__grid i { animation: s3-pop 0.4s both cubic-bezier(0.2, 1.5, 0.4, 1); }
+.s3--on .is-on .s3-phone__grid i:nth-child(1) { animation-delay: 0.5s; }
+.s3--on .is-on .s3-phone__grid i:nth-child(2) { animation-delay: 0.6s; }
+.s3--on .is-on .s3-phone__grid i:nth-child(3) { animation-delay: 0.7s; }
+.s3--on .is-on .s3-phone__grid i:nth-child(4) { animation-delay: 0.8s; }
+.s3--on .is-on .s3-phone__grid i:nth-child(5) { animation-delay: 0.9s; }
+.s3--on .is-on .s3-phone__grid i:nth-child(6) { animation-delay: 1s; }
+.s3--on .is-on .s3-phone__heart { animation: s3-heart 2.2s 1.2s ease-out infinite; }
+.s3--on .is-on .s3-phone__heart--1 { animation-delay: 1.7s; }
+.s3--on .is-on .s3-phone__heart--2 { animation-delay: 2.3s; }
+.s3--on .is-on .s3-pnl__row i { animation: s3-draw 0.7s both cubic-bezier(0.2, 0.9, 0.2, 1); }
+.s3--on .is-on .s3-pnl__in { animation-delay: 0.5s; }
+.s3--on .is-on .s3-pnl__out { animation-delay: 0.8s; }
+.s3--on .is-on .s3-pnl__left { animation-delay: 1.2s; }
+@keyframes s3-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes s3-cursor { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(-46px, -30px); } 55% { transform: translate(-46px, -30px) scale(0.82); } }
+@keyframes s3-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes s3-draw { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes s3-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes s3-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes s3-heart { 0% { opacity: 0; transform: translateY(8px) scale(0.5); } 25% { opacity: 1; transform: translateY(-6px) scale(1.1); } 100% { opacity: 0; transform: translateY(-46px) scale(0.9); } }
+
+/* the dots and the first-screen hint */
+.s3--on .s3-dots {
+  display: flex;
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+}
+.s3-dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.s3-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(27, 23, 20, 0.25); transition: transform 0.3s ease, background-color 0.3s ease; }
+.s3-dots .is-on i { background: var(--ink); transform: scale(1.6); }
+.s3--on .s3-hint {
+  display: block;
+  position: absolute;
+  z-index: 5;
+  right: 44px;
+  top: 84px;
+  font: 600 12px/1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+}
+.s3-hint b { display: inline-block; animation: s3-nudge 1.4s ease-in-out infinite; }
+.s3:not([data-stop='0']) .s3-hint { opacity: 0; }
+@keyframes s3-nudge { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
+
+/* short phones: smaller words so they clear her head */
+@media (max-height: 700px) {
+  .s3--on .s3-title { font-size: clamp(30px, 8.6vw, 38px); }
+  .s3--on .s3-text { font-size: 14.5px; margin-top: 8px !important; }
+  .s3--on .s3-words { top: 64px; }
+  .s3 { --her: min(116vw, 54svh); }
+}
+
+/* ---------- laptops and up: words on one side of her, the scene on the other ---------- */
+@media (min-width: 900px) {
+  .s3 { --her: min(46vw, 78svh); --her-b: 5svh; }
+  .s3-top { padding: 18px 32px; }
+  .s3-top__name { font-size: 26px; }
+  .s3--on .s3-words { top: 50%; left: 6vw; right: auto; width: min(31vw, 470px); transform: translateY(calc(-50% + 18px)); }
+  .s3--on .s3-stop.is-on .s3-words { transform: translateY(-50%); }
+  .s3--on .s3-stop--left .s3-words { left: auto; right: 6vw; }
+  .s3-title { font-size: clamp(48px, 5.4vw, 86px); }
+  .s3-text { font-size: 18px; }
+  .s3--on .s3-prop, .s3--on .s3-chat { width: clamp(200px, 19vw, 280px); }
+  .s3--on .s3-phone { width: clamp(150px, 13vw, 190px); }
+  .s3--on .s3-chat span { font-size: 16px; padding: 13px 17px; }
+  .s3--on .s3-prop { bottom: 46svh; }
+  .s3--on .s3-stop--right .s3-prop { right: 9vw; }
+  .s3--on .s3-stop--left .s3-prop { left: 9vw; }
+  .s3--on .s3-hint { right: auto; left: 50%; top: auto; bottom: 1.6svh; transform: translateX(-50%); }
+  .s3--on .s3-dots { left: auto; right: 18px; bottom: 50%; flex-direction: column; transform: translateY(50%); }
+  .s3--on .s3-ads__horn { width: 84px; }
+  .s3--on .s3-ads__bars { height: 92px; }
+}
+
+/* less motion: stops still change, nothing slides, pops or loops */
+@media (prefers-reduced-motion: reduce) {
+  .s3, .s3 * { transition: none !important; animation: none !important; }
+}

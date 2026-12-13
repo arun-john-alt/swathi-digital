@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>loading</title>
+<body style="margin:0;background:#888">
+<script type="importmap">{ "imports": { "three": "./three.module.js", "three/addons/": "./jsm/" } }</script>
+<script type="module">
+// Bakes the drawing into the model's own texture, once, offline: every texel that faces the front AND is the
+// front-most surface there (so nothing hidden behind an earring or a hand gets painted) takes the drawing's colour;
+// everything else keeps the generator's colour. The result is read back as a PNG by bake.py.
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const SIZE = 2048;
+const r = new T.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(SIZE, SIZE); r.outputColorSpace = T.LinearSRGBColorSpace; r.setClearColor(0x000000, 0);
+document.body.appendChild(r.domElement);
+try {
+  const g = await new GLTFLoader().loadAsync('./' + (q.get('m') || 'girl-1-3d') + '.glb');
+  const m = g.scene;
+  m.updateMatrixWorld(true);
+  const proj = await new T.TextureLoader().loadAsync('./girl-1-proj.png'); proj.colorSpace = T.NoColorSpace;
+  const rt = new T.WebGLRenderTarget(1024, 1024, { type: T.FloatType, minFilter: T.NearestFilter, magFilter: T.NearestFilter });
+  const scDepth = new T.Scene(), scBake = new T.Scene(), cam = new T.Camera();
+  m.traverse((o) => {
+    if (!o.isMesh) return;
+    const geo = o.geometry.clone(); geo.applyMatrix4(o.matrixWorld); geo.computeVertexNormals(); geo.computeBoundingBox();
+    const gb = geo.boundingBox, map = o.material.map; map.colorSpace = T.NoColorSpace; map.needsUpdate = true;
+    const common = 'uniform vec3 gMin; uniform vec3 gMax; varying vec3 vT; varying vec3 vN; varying vec2 vUv;';
+    const uni = { gMin: { value: gb.min }, gMax: { value: gb.max } };
+    scDepth.add(new T.Mesh(geo, new T.ShaderMaterial({ uniforms: uni, side: T.DoubleSide,
+      vertexShader: common + 'void main(){ vT = (position - gMin) / (gMax - gMin); gl_Position = vec4(vT.x * 2.0 - 1.0, vT.y * 2.0 - 1.0, -(vT.z * 2.0 - 1.0) * 0.98, 1.0); }',
+      fragmentShader: common + 'void main(){ gl_FragColor = vec4(vT.z, 0.0, 0.0, 1.0); }' })));
+    scBake.add(new T.Mesh(geo, new T.ShaderMaterial({ side: T.DoubleSide, depthTest: false,
+      uniforms: { ...uni, baseMap: { value: map }, projMap: { value: proj }, depthMap: { value: rt.texture }, plain: { value: q.get('plain') ? 1 : 0 } },
+      vertexShader: common + 'void main(){ vT = (position - gMin) / (gMax - gMin); vN = normal; vUv = uv; gl_Position = vec4(uv.x * 2.0 - 1.0, 1.0 - 2.0 * uv.y, 0.0, 1.0); }',
+      fragmentShader: common + `uniform sampler2D baseMap; uniform sampler2D projMap; uniform sampler2D depthMap; uniform float plain;
+        void main(){
+          vec3 base = texture2D(baseMap, vUv).rgb;
+          vec4 pc = texture2D(projMap, vT.xy);
+          float front = texture2D(depthMap, vT.xy).r;
+          float seen = 1.0 - smoothstep(0.012, 0.03, front - vT.z);
+          float facing = smoothstep(0.3, 0.7, normalize(vN).z);
+          gl_FragColor = vec4(mix(base, pc.rgb, plain > 0.5 ? 0.0 : pc.a * seen * facing), 1.0);
+        }` })));
+  });
+  r.setRenderTarget(rt); r.setClearColor(0x000000, 1); r.clear(); r.render(scDepth, cam);
+  r.setRenderTarget(null); r.setClearColor(0x000000, 0); r.clear(); r.render(scBake, cam);
+  window.__png = r.domElement.toDataURL('image/png');
+  document.title = 'ready';
+} catch (e) { document.title = 'error ' + e; }
+</script>
