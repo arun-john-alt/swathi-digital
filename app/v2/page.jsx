@@ -85,7 +85,7 @@ function Film({ wide = false }) {
         </span>
         <span className="lq-film__chip" aria-hidden="true">
           <i />
-          Watch with sound
+          Watch the video
         </span>
       </button>
     </div>
