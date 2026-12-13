@@ -245,17 +245,17 @@ export default function V2Motion() {
     const update = () => {
       sraf = 0;
       const vh = window.innerHeight;
-      if (!reduce) {
-        // Cards: as card i+1 slides up over card i, card i sinks back a little.
-        for (let i = 0; i < cards.length - 1; i++) {
-          const next = cards[i + 1].getBoundingClientRect().top;
-          const me = cards[i].getBoundingClientRect();
-          const p = Math.max(0, Math.min(1, 1 - (next - me.top) / Math.max(1, me.height)));
-          cards[i].style.setProperty('--cover', p.toFixed(3));
-        }
+      // Measure everything first, then write: a write between two measurements makes the browser lay the whole
+      // page out again for the next one (13 Dec 2026: that cost a slow phone 4.5 s in one go at load).
+      const rects = reduce ? [] : cards.map((c) => c.getBoundingClientRect());
+      const r = work && span ? work.getBoundingClientRect() : null;
+      // Cards: as card i+1 slides up over card i, card i sinks back a little.
+      for (let i = 0; i < rects.length - 1; i++) {
+        const me = rects[i];
+        const p = Math.max(0, Math.min(1, 1 - (rects[i + 1].top - me.top) / Math.max(1, me.height)));
+        cards[i].style.setProperty('--cover', p.toFixed(3));
       }
-      if (work && span) {
-        const r = work.getBoundingClientRect();
+      if (r) {
         const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
         track.style.transform = `translate3d(${(-p * span).toFixed(1)}px,0,0)`;
         if (gbar) gbar.style.transform = `scaleX(${p})`;
@@ -277,8 +277,9 @@ export default function V2Motion() {
       update();
     };
     on(window, 'resize', onResize);
-    sizeGallery();
-    update();
+    // Under the loader the page is not laid out at all (content-visibility), and measuring would force it:
+    // lift() fires a resize, which does this then.
+    if (lifted) onResize();
     // Pictures in the gallery change its width once they load.
     track?.querySelectorAll('img').forEach((im) => !im.complete && im.addEventListener('load', onResize, { once: true }));
 
