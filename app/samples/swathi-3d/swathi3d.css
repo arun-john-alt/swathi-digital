@@ -334,6 +334,29 @@
   .s3--on .s3-ads__bars { height: 92px; }
 }
 
+/* ---------- phones held sideways (low, wide screens) ----------
+   The upright arrangement needs height that is not there, so she stands in the middle with the words on one side
+   and the scene on the other, as on a laptop, with everything smaller. */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 540px) {
+  .s3 { --her: min(44vw, 96svh); --her-b: 0px; }
+  .s3-top { padding: 6px 16px; }
+  .s3--on .s3-words { top: 54%; left: 20px; right: auto; width: 31vw; transform: translateY(calc(-50% + 18px)); }
+  .s3--on .s3-stop.is-on .s3-words { transform: translateY(-50%); }
+  .s3--on .s3-stop--left .s3-words { left: auto; right: 58px; }
+  .s3--on .s3-title { font-size: clamp(24px, 4.3vw, 34px); }
+  .s3--on .s3-text { font-size: 13.5px; margin-top: 6px !important; }
+  .s3--on .s3-kicker { font-size: 11px; }
+  .s3--on .s3-end { margin-top: 10px !important; gap: 4px 14px; }
+  .s3--on .s3-prop { bottom: auto; top: 50%; scale: 0.9; }
+  .s3--on .s3-stop--right .s3-prop { right: 64px; transform-origin: 100% 50%; }
+  .s3--on .s3-stop--left .s3-prop { left: 24px; transform-origin: 0 50%; }
+  .s3--on .s3-stop.is-on .s3-prop { transform: translateY(-50%) rotate(var(--tilt, 6deg)); }
+  .s3--on .s3-dots { bottom: 0; }
+  .s3--on .s3-dots button { width: 44px; height: 44px; }
+  .s3--on .s3-hint { left: 20px; bottom: 16px; transform: none; }
+  body:has(.s3--on) .sample-tag { top: 50%; bottom: auto; translate: 0 -50%; }
+}
+
 /* less motion: stops still change, nothing slides, pops or loops */
 @media (prefers-reduced-motion: reduce) {
   .s3, .s3 * { transition: none !important; animation: none !important; }

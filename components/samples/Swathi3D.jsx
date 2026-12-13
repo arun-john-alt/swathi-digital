@@ -9,13 +9,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { swathi3d as d } from '../../data/swathi3d';
 
+const MODEL = 'girl3.glb'; // the same name as in girl3d.js, kept here so that file is not loaded just to learn it
+
 function Prop({ id, base }) {
   if (id === 'web')
     return (
       <div className="s3-prop s3-web" aria-hidden="true">
         <span className="s3-web__bar"><i /><i /><i /></span>
         <span className="s3-web__page">
-          <img src={`${base}/work/ecr-resorts/desktop.jpg`} alt="" loading="lazy" decoding="async" />
+          {/* the small copy: this window is drawn at most 280 px wide */}
+          <img src={`${base}/work/ecr-resorts/thumb.jpg`} alt="" width="440" height="275" loading="lazy" decoding="async" />
         </span>
         <svg className="s3-web__cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.6L8.6 20z" /></svg>
       </div>
@@ -114,8 +117,12 @@ export default function Swathi3D({ base = '', contact }) {
     };
     const go = async () => {
       try {
+        // the model starts downloading now, alongside the 3D script, not after it
+        const dir = `${base}/samples/swathi-3d`;
+        const glb = fetch(`${dir}/${MODEL}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('no model'))));
+        glb.catch(() => {});
         const { mountGirl } = await import('./girl3d');
-        const g = await mountGirl(canvas.current, `${base}/samples/swathi-3d`);
+        const g = await mountGirl(canvas.current, dir, { glb });
         if (dead) return g.dispose();
         girl.current = g;
         const side = d.stops[Number(el.dataset.stop) || 0].side;

@@ -14,6 +14,7 @@
 import { DoubleSide, Group, LinearFilter, NoColorSpace, PerspectiveCamera, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
+export const MODEL = 'girl3.glb'; // a new name whenever the model changes, so no phone keeps an old one
 const MAX_TURN = 0.6;
 const HOME_Y = -0.75;
 const SCALE = 1.5; // the model is 1 unit tall
@@ -249,7 +250,13 @@ export async function mountGirl(canvas, base, opts = {}) {
   camera.position.set(...(opts.eye || [0, 0.1, 4.6]));
   camera.lookAt(...(opts.at || [0, 0.02, 0]));
 
-  const [gltf, atlas] = await Promise.all([new GLTFLoader().loadAsync(`${base}/girl2.glb`), new TextureLoader().loadAsync(`${base}/eyes.webp`)]);
+  // opts.glb: the model file, if the page has already started downloading it (Swathi3D.jsx does, while this
+  // script is still on its way, so a slow phone is not kept waiting for one after the other)
+  const loader = new GLTFLoader();
+  const [gltf, atlas] = await Promise.all([
+    opts.glb ? opts.glb.then((buf) => loader.parseAsync(buf, `${base}/`)) : loader.loadAsync(`${base}/${MODEL}`),
+    new TextureLoader().loadAsync(`${base}/eyes.webp`),
+  ]);
   // both pictures are used as they are (their colours are already the finished ones), so neither is converted
   atlas.colorSpace = NoColorSpace;
   atlas.flipY = false;

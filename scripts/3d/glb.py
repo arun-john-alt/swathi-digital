@@ -83,10 +83,17 @@ def write(path, pos, uv, idx, image, mime, extra=None):
         accs.append(a)
         return len(accs) - 1
 
-    attrs = {"POSITION": accessor(pos.astype(np.float32), 5126, "VEC3", 34962, True), "TEXCOORD_0": accessor(uv.astype(np.float32), 5126, "VEC2", 34962)}
+    # positions stay full floats; texture coordinates fit 16 bits and the 0..1 extras fit 8 (padded to 4 per
+    # vertex, as the format wants every vertex entry to start on a 4-byte boundary). About 200 KB less.
+    attrs = {"POSITION": accessor(pos.astype(np.float32), 5126, "VEC3", 34962, True)}
+    attrs["TEXCOORD_0"] = accessor(np.round(np.clip(uv, 0, 1) * 65535).astype(np.uint16), 5123, "VEC2", 34962)
+    accs[-1]["normalized"] = True
     for k, v in (extra or {}).items():
         v = np.asarray(v, np.float32).reshape(len(pos), -1)
-        attrs[k] = accessor(v, 5126, {1: "SCALAR", 2: "VEC2", 3: "VEC3", 4: "VEC4"}[v.shape[1]], 34962)
+        v4 = np.zeros((len(pos), 4), np.uint8)
+        v4[:, : v.shape[1]] = np.round(np.clip(v, 0, 1) * 255)
+        attrs[k] = accessor(v4, 5121, "VEC4", 34962)
+        accs[-1]["normalized"] = True
     big = len(pos) > 65535
     ind = accessor(idx.reshape(-1, 1).astype(np.uint32 if big else np.uint16), 5125 if big else 5123, "SCALAR", 34963)
     iv = add(image)
@@ -97,7 +104,9 @@ def write(path, pos, uv, idx, image, mime, extra=None):
         "nodes": [{"mesh": 0, "name": "girl"}],
         "meshes": [{"primitives": [{"attributes": attrs, "indices": ind, "material": 0}]}],
         "materials": [{"pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1}}],
-        "textures": [{"source": 0, "sampler": 0}],
+        "textures": [{"source": 0, "sampler": 0, "extensions": {"EXT_texture_webp": {"source": 0}}} if mime == "image/webp" else {"source": 0, "sampler": 0}],
+        "extensionsUsed": ["KHR_mesh_quantization"] + (["EXT_texture_webp"] if mime == "image/webp" else []),
+        "extensionsRequired": ["KHR_mesh_quantization"] + (["EXT_texture_webp"] if mime == "image/webp" else []),
         "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
         "images": [{"bufferView": iv, "mimeType": mime}],
         "accessors": accs,

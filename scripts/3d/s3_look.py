@@ -6,7 +6,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 base, out = sys.argv[1].rstrip("/"), sys.argv[2]
-SIZES = {"phone": (390, 844), "short": (360, 640), "tiny": (320, 568), "bar": (390, 664), "mid": (412, 780), "narrow": (360, 740), "laptop": (1366, 768)}
+SIZES = {"phone": (390, 844), "short": (360, 640), "tiny": (320, 568), "bar": (390, 664), "mid": (412, 780), "narrow": (360, 740), "land": (740, 360), "land2": (844, 390), "tab": (768, 1024),"laptop": (1366, 768)}
 ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else list(SIZES)
 problems = []
 with sync_playwright() as pw:

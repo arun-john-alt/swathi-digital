@@ -198,7 +198,13 @@ allT = np.concatenate([TRI2, newT])
 used = np.zeros(len(allP), bool)
 used[allT] = True
 remap = np.cumsum(used) - 1
-total = glb.write(out, allP[used], allUV[used], remap[allT], m["image"], m["image_mime"], {"_FX": fx[used]})
+# the texture again from the lossless bake (baked.png), as WebP: about half the JPEG's size at the same look
+from PIL import Image
+import io as _io
+buf = _io.BytesIO()
+Image.open(f"{d}/baked.png").convert("RGB").save(buf, "WEBP", quality=int(sys.argv[3]) if len(sys.argv) > 3 else 84, method=6)
+print("texture", len(buf.getvalue()) // 1024, "KB webp (was", len(m["image"]) // 1024, "KB jpeg)")
+total = glb.write(out, allP[used], allUV[used], remap[allT], buf.getvalue(), "image/webp", {"_FX": fx[used]})
 skin_face = (hsv_b[:, 0] >= 5) & (hsv_b[:, 0] <= 22) & (hsv_b[:, 1] > 60) & (hsv_b[:, 2] > 170) & face
 print("face skin colour (BGR median)", np.median(col_b[skin_face], 0), "| wrote", out, total // 1024, "KB", int(used.sum()), "verts", len(allT), "tris")
 print("box", lo.round(5).tolist(), hi.round(5).tolist())

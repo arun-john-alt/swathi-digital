@@ -303,10 +303,10 @@ export default function V2() {
                 {v2.work.cta}
               </a>
             </div>
-            <div className="lq-gallery">
+            <div className="lq-gallery" data-lq-play>
               <ul className="lq-gallery__track">
                 {site.work.map((w, i) => (
-                  <li className="lq-shot" key={w.slug}>
+                  <li className="lq-shot" key={w.slug} style={{ '--i': Math.min(i, 5) }}>
                     <a href={w.url} target="_blank" rel="noopener">
                       <span className="lq-shot__img">
                         <img
@@ -361,7 +361,7 @@ export default function V2() {
                 {v2.proof.text}
               </p>
             )}
-            <dl className="lq-facts">
+            <dl className="lq-facts" data-lq-play>
               {v2.proof.facts.map((f) => (
                 <div className="lq-fact" key={f.label} data-lq-in>
                   <dt className="lq-fact__label">{f.label}</dt>
@@ -408,9 +408,9 @@ export default function V2() {
             <div>
               <Kicker>{v2.process.kicker}</Kicker>
               <Title lines={v2.process.title} id="lq-process-title" />
-              <ol className="lq-psteps">
+              <ol className="lq-psteps" data-lq-play>
                 {v2.process.steps.map((s, i) => (
-                  <li className="lq-pstep" data-lq-pstep={i} key={s.title}>
+                  <li className="lq-pstep" data-lq-pstep={i} key={s.title} style={{ '--i': i }}>
                     <span className="lq-pstep__n">{String(i + 1).padStart(2, '0')}</span>
                     <div>
                       <h3>{s.title}</h3>
@@ -444,9 +444,10 @@ export default function V2() {
               <Title lines={v2.faq.title} id="lq-faq-title" />
               {v2.faq.text && <p className="lq-intro">{v2.faq.text}</p>}
             </div>
-            <div className="lq-qa">
-              {v2.faq.items.map((f) => (
-                <details key={f.q}>
+            {/* one answer open at a time (the shared name does that without any script), the first one to begin with */}
+            <div className="lq-qa" data-lq-play>
+              {v2.faq.items.map((f, i) => (
+                <details key={f.q} name="lq-faq" open={i === 0} style={{ '--i': i }}>
                   <summary>
                     {f.q}
                     <span aria-hidden="true" />
@@ -465,9 +466,9 @@ export default function V2() {
               <Kicker>{v2.contact.kicker}</Kicker>
               <Title lines={v2.contact.title} id="lq-contact-title" />
               {v2.contact.text && <p className="lq-intro">{v2.contact.text}</p>}
-              <ul className="lq-dots">
-                {v2.contact.points.map((p) => (
-                  <li key={p}>{p}</li>
+              <ul className="lq-dots" data-lq-play>
+                {v2.contact.points.map((p, i) => (
+                  <li key={p} style={{ '--i': i }}>{p}</li>
                 ))}
               </ul>
             </div>
@@ -482,7 +483,7 @@ export default function V2() {
       </main>
 
       <footer className="lq-foot">
-        <div className="lq-wrap lq-foot__grid">
+        <div className="lq-wrap lq-foot__grid" data-lq-play>
           <div>
             <LqLogo stacked className="lq-foot__logo" />
             <p>{v2.footer.line}</p>
