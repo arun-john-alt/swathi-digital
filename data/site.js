@@ -1,50 +1,44 @@
-// Every word on the site lives here. Facts only: no invented clients, numbers or results.
+// Two things live here:
+//  1. `contact` and `work`: The Extra Hands' own Instagram and the client sites it built. Facts only. Shared by
+//     the home page and the samples.
+//  2. Everything else: the words of the pendulum design sample at /samples/pendulum/. Since 13 Dec 2026 (owner:
+//     "make each sample a made-up brand") that page is for Tinker Home Repairs, a brand we invented to show the
+//     design. It is not a real business, the page says so, and its buttons lead to The Extra Hands.
 
 export const site = {
-  // The pendulum page is now a design sample under /samples/pendulum/ and carries the agency's new name
-  // (owner, 13 Dec 2026). `work` and `contact` below are shared with the home page.
-  name: 'The Extra Hands',
-  mark: 'XH', // the letters on the pendulum's weight (fallback text; the weight shows the logo's figure)
-  title: 'The pendulum — a design sample by The Extra Hands',
-  description:
-    'Websites, Google Ads, Meta ads and Shopify set-up for businesses in Tamil Nadu. Need it? We got you.',
+  name: 'Tinker Home Repairs',
+  mark: 'T', // fallback letter on the pendulum's weight (the weight shows the logo's i)
+  title: 'Tinker Home Repairs — a design sample by The Extra Hands',
+  description: 'A made-up home repairs brand, designed and built by The Extra Hands to show what a site can do.',
   answer: 'We got you.',
   questions: [
-    { text: 'Need a website?', href: '#services' },
-    { text: 'Need to manage your Google Ads?', href: '#services' },
-    { text: 'Need to manage your Meta ads?', href: '#services' },
-    { text: 'Need to set up your Shopify?', href: '#services' },
+    { text: 'Tap leaking?', href: '#services' },
+    { text: 'Fan stopped working?', href: '#services' },
+    { text: "Door won't close?", href: '#services' },
+    { text: 'Walls need paint?', href: '#services' },
   ],
-  tagline: 'Websites · Ads · Shopify',
-  // The agency's contact, confirmed by the owner (30 Nov 2026).
+  tagline: 'Plumbing · Electrical · Carpentry · Painting',
+  // The Extra Hands' contact, confirmed by the owner (30 Nov 2026). The sample's buttons lead here.
   contact: {
-    label: "Let's talk",
+    label: 'Get a site like this',
     href: 'https://www.instagram.com/swathi_krithvi/',
     display: '@swathi_krithvi',
     channel: 'Instagram',
   },
+  servicesTitle: 'One team for every small job at home.',
   services: [
-    {
-      q: 'Need a website?',
-      title: 'Websites',
-      text: 'Built from your design: a static site, a WordPress page or a full site, made to work on the phone first.',
-    },
-    {
-      q: 'Need to manage your Google Ads?',
-      title: 'Google Ads',
-      text: 'Campaigns set up and looked after, so people searching for what you sell can find you.',
-    },
-    {
-      q: 'Need to manage your Meta ads?',
-      title: 'Meta ads',
-      text: 'Instagram and Facebook ads set up and looked after, aimed at the people who buy from you.',
-    },
-    {
-      q: 'Need to set up your Shopify?',
-      title: 'Shopify',
-      text: 'Your store set up from your design: home, collections, product pages and a cart that works on phones.',
-    },
+    { q: 'Tap leaking?', title: 'Plumbing', text: 'Taps, pipes, tanks and drains, fixed the same day.' },
+    { q: 'Fan stopped working?', title: 'Electrical', text: 'Fans, lights, switches and wiring, done safely.' },
+    { q: "Door won't close?", title: 'Carpentry', text: 'Doors, hinges, shelves and furniture repairs.' },
+    { q: 'Walls need paint?', title: 'Painting', text: 'One room or the whole house, with the mess cleaned up.' },
   ],
+  // The sample says plainly that the brand is invented, then shows real work.
+  workTitle: 'Tinker is made up. These sites are real.',
+  workNote: 'Built by The Extra Hands for real businesses. Tap one to open it.',
+  howTitle: 'How it works.',
+  closing: 'Something else broken?',
+  closingCta: 'Get a site like this',
+  madeBy: 'Tinker Home Repairs is a made-up brand. Design sample by The Extra Hands.',
   work: [
     { slug: 'kattam', name: 'Kattam', type: 'Shopify store', what: 'Temple, American diamond and kundan jewellery', url: 'https://www.kattam.in/' },
     { slug: 'tunic-closet', name: 'Tunic Closet', type: 'Shopify store', what: "Women's ethnic wear", url: 'https://tuniccloset.com/' },
@@ -62,9 +56,9 @@ export const site = {
     { slug: 'madhu-hydro-products', name: 'Madhu Hydro Products', type: 'WordPress website', what: 'Hydraulic and pneumatic fittings', url: 'https://madhuhydroproducts.com/' },
   ],
   steps: [
-    { title: 'Tell us what you need', text: 'A message is enough: what you sell and what you want done.' },
-    { title: 'We agree the plan', text: 'What gets built or run, how long it takes, and the price, before any work starts.' },
-    { title: 'We do the work', text: 'The site gets built, or the ads go live, and you see it as it happens.' },
-    { title: 'You take it from there', text: 'A short walkthrough so you can update it yourself, or we keep looking after it.' },
+    { title: "Tell us what's broken", text: 'A message or a call is enough.' },
+    { title: 'We quote a price', text: 'Before anyone picks up a tool.' },
+    { title: 'We fix it', text: 'On the day we agreed.' },
+    { title: "It stays fixed", text: 'Or we come back.' },
   ],
 };

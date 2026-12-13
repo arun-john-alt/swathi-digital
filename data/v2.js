@@ -6,6 +6,9 @@
 // No AI or automation: messages and calls are answered by the support team, never by a bot.
 import { site } from './site';
 
+// Fewer words (owner, 13 Dec 2026: the small descriptions under every headline were clutter). A headline keeps a
+// line under it only when that line says something the headline and its picture don't. An empty `text` is
+// simply not shown, so a line can come back by filling it in.
 export const v2 = {
   // The agency's new name (owner, 12 Dec 2026). The Instagram contact stays @swathi_krithvi until the owner says
   // otherwise.
@@ -13,7 +16,7 @@ export const v2 = {
   hero: {
     lines: ['Websites, ads', 'and the extra', 'hands to run', 'it all.'],
     accentFrom: 2, // lines from this index are in the accent colour
-    text: 'Your website, your ads, your support team and your numbers, handled by one team. You run the business; we take care of the rest.',
+    text: 'Your website, ads, support team and numbers, handled by one team.',
     primary: 'Message us on Instagram',
     secondary: 'See the work',
   },
@@ -24,25 +27,25 @@ export const v2 = {
       {
         kicker: 'The problem',
         title: "Customers can't buy from you if they can't find you.",
-        text: 'Most people look you up before they buy. If you are not there, they buy from someone who is.',
+        text: '',
         screen: 'search',
       },
       {
         kicker: 'Step 1 · Get found',
         title: 'We build a site that shows up.',
-        text: 'A fast site on Shopify, WordPress or whatever suits you, made for phones and built so Google can find you.',
+        text: '',
         screen: 'site',
       },
       {
         kicker: 'Step 2 · Get seen',
         title: 'We put you in front of buyers.',
-        text: 'Ads on Instagram, Facebook, Google and Myntra, shown to the people most likely to buy from you.',
+        text: '',
         screen: 'ad',
       },
       {
         kicker: 'Step 3 · Get orders',
         title: 'Then our team answers every message.',
-        text: 'Our chat and call support team replies to DMs, WhatsApp messages and calls, so the owner never has to.',
+        text: '',
         screen: 'chat',
       },
     ],
@@ -53,14 +56,14 @@ export const v2 = {
     // Wording pass (QA, 12 Dec 2026): each card's paragraph says what you get and its bullets say what it covers
     // (they used to say the same thing twice), and the services are no longer re-listed in every section.
     title: ['What we can take', 'off your hands.'],
-    text: 'Pick one, or hand us all of it.',
+    text: '',
     items: [
       {
         n: '01',
         tag: 'Websites and stores',
         title: 'Websites that sell',
-        text: 'Made for phones first and built to turn visitors into orders, on whichever platform suits your business.',
-        points: ['Shopify, WordPress or custom', 'Product pages, carts and enquiry forms', 'Built so Google can find you'],
+        text: '',
+        points: ['Shopify, WordPress or custom', 'Made for phones first', 'Built so Google can find you'],
         cta: 'See the sites we built',
         href: '#work',
         visual: 'sites',
@@ -69,7 +72,7 @@ export const v2 = {
         n: '02',
         tag: 'Ads',
         title: 'Ads that bring buyers',
-        text: 'Set up, watched and adjusted, and shown to the people who buy from you.',
+        text: '',
         points: ['Google Ads', 'Instagram and Facebook ads', 'Myntra and marketplace ads'],
         cta: 'Ask about ads',
         href: site.contact.href,
@@ -79,8 +82,8 @@ export const v2 = {
         n: '03',
         tag: 'Support teams',
         title: 'People who pick up',
-        text: 'We provide the people. Your customers get answers and your orders keep moving while you run the business.',
-        points: ['Call support team', 'Chat support for DMs and WhatsApp', 'Backend support team'],
+        text: '',
+        points: ['Call support team', 'Chat support for DMs and WhatsApp', 'Backend support team', 'Our people, working for you'],
         cta: 'Ask about a team',
         href: site.contact.href,
         visual: 'team',
@@ -89,16 +92,19 @@ export const v2 = {
         n: '04',
         tag: 'P&L management',
         title: 'Know what you make',
-        text: "We keep your profit and loss in order, so you can see what came in, what went out and what's left.",
+        text: '',
         points: ['Profit and loss kept up to date', 'Costs tracked against sales'],
         cta: 'Ask about P&L',
         href: site.contact.href,
         visual: 'pnl',
       },
     ],
-    // The full list, shown under the cards.
+    // The full list under the cards: off (it repeated the cards' points). Put the items back to show it again:
+    // Shopify stores, WordPress websites, Custom websites (Websites); Google Ads, Instagram and Facebook ads,
+    // Myntra and marketplace ads (Ads); Call, Chat and Backend support team (Teams); Profit and loss management (Numbers).
     allTitle: 'Everything we do',
-    all: [
+    all: [],
+    allWas: [
       { name: 'Shopify stores', group: 'Websites' },
       { name: 'WordPress websites', group: 'Websites' },
       { name: 'Custom websites', group: 'Websites' },
@@ -118,7 +124,7 @@ export const v2 = {
     // The old headline ("We count orders, not likes") promised orders and then showed other numbers.
     kicker: 'Track record',
     title: ["What we've done", 'so far.'],
-    text: 'The sites above are a few of them.',
+    text: '',
     facts: [
       { value: 8, suffix: '+', label: 'Years in the business' },
       { value: 100, suffix: '+', label: 'Websites made' },
@@ -147,17 +153,17 @@ export const v2 = {
     kicker: 'How it works',
     title: ['From first message', 'to more customers.'],
     steps: [
-      { title: 'Free chat', text: "Send us a message. We look at what you have and tell you what would help, and what wouldn't.", shot: 'kattam' },
-      { title: 'Fixed plan', text: 'What we build, run or staff, how long it takes and the price, agreed before any work starts.', shot: 'mira-by-shilpa' },
-      { title: 'We set it up', text: 'The site, the ads or the team, set up while you watch and tell us what to change.', shot: 'the-purple-passion' },
-      { title: 'You grow', text: 'We keep it running for you, or hand it over with a short walkthrough. Your choice.', shot: 'ramya-shiva' },
+      { title: 'Free chat', text: 'Message us. We tell you what would help.', shot: 'kattam' },
+      { title: 'Fixed plan', text: 'Scope, timeline and price, agreed before work starts.', shot: 'mira-by-shilpa' },
+      { title: 'We set it up', text: 'The site, the ads or the team. You see it as it happens.', shot: 'the-purple-passion' },
+      { title: 'You grow', text: 'We keep running it, or hand it over.', shot: 'ramya-shiva' },
     ],
   },
 
   faq: {
     kicker: 'FAQ',
     title: ['Questions owners', 'ask us.'],
-    text: 'Still wondering about something? Ask us in a message. No sales pitch.',
+    text: '',
     items: [
       {
         q: 'Can I start with just one service?',
@@ -179,7 +185,7 @@ export const v2 = {
   contact: {
     kicker: 'Free first chat',
     title: ["Let's get your", 'phone buzzing.'],
-    text: "Send us a message on Instagram. Tell us what you sell and what you need a hand with, and we'll tell you how we'd help.",
+    text: '',
     points: ['A fixed price before work starts', 'Start with one thing, add more later', 'Real people, not bots'],
     cta: `Message ${site.contact.display}`,
   },

@@ -53,7 +53,7 @@ export default function Home() {
         {/* What we do: each card's cord drops, the card swings in and settles, then "We got you." sweeps across it.
             Scrolling sets the cards swaying on their cords. */}
         <section className="services" id="services" aria-labelledby="services-title">
-          <Title id="services-title">One team for the site, the store and the ads.</Title>
+          <Title id="services-title">{site.servicesTitle}</Title>
           <ol className="svc-list" data-sway>
             {site.services.map((s, i) => (
               <li className="svc" key={s.title} data-enter style={{ '--i': i }}>
@@ -72,17 +72,9 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* Work: the sites hang from one rail and drift past, endlessly; a touch or a hover holds them still. */}
-        <section className="work" id="work" aria-labelledby="work-title">
-          <Title id="work-title" light>
-            Sites that are live right now.
-          </Title>
-          <WorkRail work={site.work} base={base} />
-        </section>
-
         {/* How it works: a line fills under each step as it scrolls by, and its weight ticks like a clock. */}
         <section className="how" aria-labelledby="how-title">
-          <Title id="how-title">How it works.</Title>
+          <Title id="how-title">{site.howTitle}</Title>
           <ol className="steps" data-enter>
             {site.steps.map((s, i) => (
               <li className="step" key={s.title} style={{ '--i': i }}>
@@ -99,17 +91,27 @@ export default function Home() {
           </ol>
         </section>
 
+        {/* The brand above is invented; this is where the sample says so and shows real work. The sites hang from
+            one rail and drift past, endlessly; a touch or a hover holds them still. */}
+        <section className="work" id="work" aria-labelledby="work-title">
+          <Title id="work-title" light>
+            {site.workTitle}
+          </Title>
+          <p className="work__note">{site.workNote}</p>
+          <WorkRail work={site.work} base={base} />
+        </section>
+
         {/* The close: a second, smaller pendulum. */}
         <Pendulum
           as="h2"
           compact
-          questions={[{ text: 'Need something else?', href: '#top' }]}
+          questions={[{ text: site.closing, href: '#top' }]}
           answer={site.answer}
           mark={site.mark}
         >
           <div className="pd-foot">
             <a className="pill pill--dark pill--big" {...contactLink}>
-              Message us on {site.contact.channel}
+              {site.closingCta}
             </a>
             <p className="pd-tag">{site.contact.display}</p>
           </div>
@@ -121,7 +123,7 @@ export default function Home() {
           <Logo full label="" />
         </a>
         <p>
-          © {new Date().getFullYear()} {site.name}
+          {site.madeBy}
         </p>
       </footer>
     </>

@@ -1,4 +1,5 @@
-"""Pictures of the design samples for their cards (home page and /samples/).
+"""Pictures of the design samples for their cards (home page and /samples/). Only needed for a sample that has no
+live `scene` in data/samples.js (the first two have scenes, so their pictures here are spare).
 
 Opens each sample in a headless browser and saves public/samples/<slug>.jpg (1200 x 750). Run it against a local
 build or the live site after a sample changes or a new one is added (add its slug and a wait below):

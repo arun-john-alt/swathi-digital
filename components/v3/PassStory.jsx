@@ -273,9 +273,9 @@ export default function PassStory() {
       raf = requestAnimationFrame(tick);
     }
     if (step === 2) {
-      // the screen runs through the live sites
+      // the screen runs through the spaces
       setSlide(0);
-      timers.push(setInterval(() => setSlide((i) => (i + 1) % site.work.length), 2600));
+      timers.push(setInterval(() => setSlide((i) => (i + 1) % v3.slides.length), 2600));
     }
     return () => {
       timers.forEach(clearInterval);
@@ -295,7 +295,7 @@ export default function PassStory() {
   }, [go]);
 
   const s = v3.steps[step];
-  const work = site.work[slide];
+  const work = v3.slides[slide];
   const msg = v3.message(shop.trim());
   const onMessage = () => {
     try {
@@ -306,7 +306,7 @@ export default function PassStory() {
   return (
     <div className="p3" data-step={step} ref={root}>
       <header className="p3-top">
-        <a className="p3-brand" href={`${base}/`} aria-label={`${v3.brand}, home`}>
+        <a className="p3-brand" href={`${base}/samples/`} aria-label={`${v3.brand}, a made-up brand: back to all samples`}>
           {v3.brand}<i aria-hidden="true" />
         </a>
         <div className="p3-nav">
@@ -345,12 +345,13 @@ export default function PassStory() {
           </span>
         </div>
         <div className="p3-screen">
-          <a className="p3-screen__glass" href={work.url} target="_blank" rel="noopener" tabIndex={step === 2 ? 0 : -1}>
-            {site.work.map((w, i) => (
+          {/* drawings of a made-up place: nothing to open, so this is not a link */}
+          <div className="p3-screen__glass">
+            {v3.slides.map((w, i) => (
               <img
                 key={w.slug}
                 className={i === slide ? 'is-on' : ''}
-                src={step >= 1 ? `${base}/work/${w.slug}/desktop.jpg` : undefined}
+                src={step >= 1 ? `${base}/samples/pass/${w.slug}.svg` : undefined}
                 alt=""
                 width="960"
                 height="600"
@@ -360,7 +361,7 @@ export default function PassStory() {
             <span className="p3-shutter">
               <span />
             </span>
-          </a>
+          </div>
           <span className="p3-screen__stand" />
           <span className="p3-screen__cap">
             <b>{work.name}</b> · {work.type}
@@ -383,7 +384,7 @@ export default function PassStory() {
           </div>
         </div>
 
-        {/* Swathi's pass: front and back */}
+        {/* The member's pass: front and back */}
         <div className="p3-pass" ref={passEls.main}>
           <div className="p3-turn">
             <div className="p3-face p3-face--front">

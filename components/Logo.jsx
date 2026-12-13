@@ -1,24 +1,28 @@
-// The logo on the pendulum sample: The Extra Hands (the same outlined shapes as the home page's logo, from
-// data/logo-xh.js; built by brand/build_extra_hands_logo.py). `full` stacks "hands" on a second line (loading
-// screen, header, footer). The type takes the text colour; the figure's arms and head are orange.
-// .logo--play runs the opening once: the words rise, then the figure's arms go up (CSS: "Logo" in globals.css).
-// Until 13 Dec 2026 this page carried the earlier Swathi Digital wordmark (data/logo.js, brand/build_logo.py).
-import { logoXh } from '../data/logo-xh';
+// The logo of the pendulum sample's made-up brand (outlined by brand/build_sample_logo.py): "tinker" with the dot
+// of the i as a small tile on a thread, a few degrees into its swing. `full` adds HOME REPAIRS underneath (loading
+// screen, footer); without it, the word alone (header). Colours come from CSS variables (see "Logo" in
+// globals.css), so one component serves every ground. The tile always swings gently (CSS); .logo--play adds the
+// full opening first (the loading screen).
+import { logo } from '../data/logo-sample';
 
-export default function Logo({ full = false, className = '', label = 'The Extra Hands' }) {
-  const v = full ? logoXh.stack : logoXh.line;
-  const [cx, cy] = logoXh.cut;
-  const [hx, hy] = logoXh.head;
+export default function Logo({ full = false, className = '', label = logo.name }) {
+  const [px, py] = logo.pivot;
+  const [tx, ty, ts, trx] = logo.tile;
   return (
     <svg
       className={`logo${full ? ' logo--full' : ''}${className ? ` ${className}` : ''}`}
-      viewBox={v.vb}
+      viewBox={full ? logo.vbFull : logo.vbWord}
       role={label ? 'img' : undefined}
       aria-label={label || undefined}
       aria-hidden={label ? undefined : 'true'}
       focusable="false"
-      style={{ '--xh-cut': `${cx}px ${cy}px`, '--xh-head': `${hx}px ${hy}px` }}
-      dangerouslySetInnerHTML={{ __html: v.svg }}
-    />
+    >
+      <path className="logo__word" d={logo.word} />
+      {full && <path className="logo__dig" d={logo.digital} />}
+      <g className="logo__sw" style={{ transformOrigin: `${px}px ${py}px` }}>
+        <line className="logo__th" x1={px} y1={py} x2={px} y2={ty} />
+        <rect className="logo__tl" x={tx} y={ty} width={ts} height={ts} rx={trx} />
+      </g>
+    </svg>
   );
 }

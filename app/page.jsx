@@ -84,10 +84,12 @@ function Film({ wide = false }) {
           />
           {/* lazy: the frame that isn't showing on this screen (phone vs wide) never downloads its still */}
           <video muted loop playsInline preload="none" data-src={`${base}/v2/film/hero${f}.mp4`} aria-hidden="true" tabIndex={-1} />
+          {/* the loop behind is B-roll; the play button says there is a film to watch */}
+          <span className="lq-film__play" aria-hidden="true" />
         </span>
         <span className="lq-film__chip" aria-hidden="true">
-          <i />
           Watch the video
+          <small>0:{String(film.seconds).padStart(2, '0')}</small>
         </span>
       </button>
     </div>
@@ -216,7 +218,7 @@ export default function V2() {
               <li className="lq-step" data-lq-step={i} data-lq-in key={s.screen}>
                 <Kicker light>{s.kicker}</Kicker>
                 <h2 className="lq-step__title">{s.title}</h2>
-                <p className="lq-step__text">{s.text}</p>
+                {s.text && <p className="lq-step__text">{s.text}</p>}
                 <Phone screen={s.screen} className="lq-phone--inline" />
               </li>
             ))}
@@ -228,9 +230,11 @@ export default function V2() {
           <div className="lq-wrap">
             <Kicker>{v2.services.kicker}</Kicker>
             <Title lines={v2.services.title} id="lq-services-title" />
-            <p className="lq-intro" data-lq-in>
-              {v2.services.text}
-            </p>
+            {v2.services.text && (
+              <p className="lq-intro" data-lq-in>
+                {v2.services.text}
+              </p>
+            )}
           </div>
           <ol className="lq-cards">
             {v2.services.items.map((s, i) => (
@@ -240,7 +244,7 @@ export default function V2() {
                     {s.n} / {s.tag}
                   </p>
                   <h3 className="lq-card__title">{s.title}</h3>
-                  <p className="lq-card__text">{s.text}</p>
+                  {s.text && <p className="lq-card__text">{s.text}</p>}
                   <ul className="lq-ticks">
                     {s.points.map((p) => (
                       <li key={p}>{p}</li>
@@ -260,7 +264,8 @@ export default function V2() {
               </li>
             ))}
           </ol>
-          {/* The full list, grouped. */}
+          {/* The full list, grouped (off: the cards' own points already list every service). */}
+          {v2.services.all.length > 0 && (
           <div className="lq-wrap lq-all" data-lq-in>
             <h3 className="lq-all__title">{v2.services.allTitle}</h3>
             <div className="lq-all__groups">
@@ -278,6 +283,7 @@ export default function V2() {
               ))}
             </div>
           </div>
+          )}
         </section>
 
         {/* Work: a sideways gallery of the live sites (pinned and scroll-driven on wide screens, a swipe row on
@@ -350,9 +356,11 @@ export default function V2() {
           <div className="lq-wrap">
             <Kicker>{v2.proof.kicker}</Kicker>
             <Title lines={v2.proof.title} id="lq-proof-title" />
-            <p className="lq-intro" data-lq-in>
-              {v2.proof.text}
-            </p>
+            {v2.proof.text && (
+              <p className="lq-intro" data-lq-in>
+                {v2.proof.text}
+              </p>
+            )}
             <dl className="lq-facts">
               {v2.proof.facts.map((f) => (
                 <div className="lq-fact" key={f.label} data-lq-in>
@@ -434,7 +442,7 @@ export default function V2() {
             <div>
               <Kicker>{v2.faq.kicker}</Kicker>
               <Title lines={v2.faq.title} id="lq-faq-title" />
-              <p className="lq-intro">{v2.faq.text}</p>
+              {v2.faq.text && <p className="lq-intro">{v2.faq.text}</p>}
             </div>
             <div className="lq-qa">
               {v2.faq.items.map((f) => (
@@ -456,7 +464,7 @@ export default function V2() {
             <div>
               <Kicker>{v2.contact.kicker}</Kicker>
               <Title lines={v2.contact.title} id="lq-contact-title" />
-              <p className="lq-intro">{v2.contact.text}</p>
+              {v2.contact.text && <p className="lq-intro">{v2.contact.text}</p>}
               <ul className="lq-dots">
                 {v2.contact.points.map((p) => (
                   <li key={p}>{p}</li>
