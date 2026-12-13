@@ -1925,37 +1925,35 @@ body:has(.lq) {
 .lq-bq__words span {
   grid-area: 1 / 1;
 }
-/* the portfolio (SampleScene.jsx): her portrait, with the lens circling her face. Sizes follow the card's width.
-   Her face is at 65.8cqw, 12.7cqw; the lens goes round it once in 12 s, and the word keeps step (3 s a job). */
+/* the portfolio (SampleScene.jsx): her portrait, trying on her hats one after another (3 s each, the same loop
+   as the boutique's outfits), with the word keeping step. Sizes follow the card's width. */
 .lq-scene--swathi {
   background: #f1efe6;
 }
-/* (the longer selector outranks the cards own picture rule, which would stretch her to fill the card) */
-.lq-sample .lq-scene--swathi .lq-sw__fig {
+.lq-sw__box {
   position: absolute;
   left: 52cqw;
-  top: 3cqw;
+  top: 7cqw;
   width: 34cqw;
-  height: auto;
+  aspect-ratio: 660 / 725;
+}
+/* (the longer selector outranks the cards' own picture rule, which would stretch her to fill the card) */
+.lq-sample .lq-scene--swathi .lq-sw__box img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: fill;
   transform: none;
 }
-.lq-sw__lens {
+.lq-sw__box svg {
   position: absolute;
   inset: 0;
-  background: #12312c;
-  clip-path: circle(4.6cqw at 62.6cqw 9.5cqw);
-}
-.lq-sw__ring {
-  position: absolute;
-  left: 62.6cqw;
-  top: 9.5cqw;
-  width: 9.2cqw;
-  height: 9.2cqw;
-  margin: -4.6cqw 0 0 -4.6cqw;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px #ff6a2b;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
 }
 .lq-sw__words {
   position: absolute;
@@ -1975,49 +1973,6 @@ body:has(.lq) {
 }
 .lq-sw__words .lq-bq__look {
   grid-area: 2 / 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lq-sw__lens {
-    animation: lq-sw-lens 12s linear infinite;
-  }
-  .lq-sw__ring {
-    animation: lq-sw-ring 12s linear infinite;
-  }
-}
-/* up-left, up-right, down-right, down-left of her face: the same order as the words */
-@keyframes lq-sw-lens {
-  0%,
-  100% {
-    clip-path: circle(4.6cqw at 62.6cqw 9.5cqw);
-  }
-  25% {
-    clip-path: circle(4.6cqw at 69cqw 9.5cqw);
-  }
-  50% {
-    clip-path: circle(4.6cqw at 69cqw 15.9cqw);
-  }
-  75% {
-    clip-path: circle(4.6cqw at 62.6cqw 15.9cqw);
-  }
-}
-@keyframes lq-sw-ring {
-  0%,
-  100% {
-    left: 62.6cqw;
-    top: 9.5cqw;
-  }
-  25% {
-    left: 69cqw;
-    top: 9.5cqw;
-  }
-  50% {
-    left: 69cqw;
-    top: 15.9cqw;
-  }
-  75% {
-    left: 62.6cqw;
-    top: 15.9cqw;
-  }
 }
 /* an odd number of samples: the first one takes the whole row, on a wider picture */
 @media (min-width: 768px) {

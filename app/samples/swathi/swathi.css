@@ -1,6 +1,6 @@
-/* /samples/swathi/: "Swathi does it all". A pale paper ground with faint contour lines, her cut-out portrait, a
-   dark-green lens that shows her as a line drawing, orange doodles; then dark-green sections. DM Serif Display
-   for the big words, Bricolage Grotesque for the block capitals, Inter for the rest. Classes are prefixed sw-. */
+/* /samples/swathi/: "Swathi does it all". A pale paper ground with faint contour lines, her cut-out portrait and
+   her hats (bright stickers), then dark-green sections. DM Serif Display for the big words, Bricolage Grotesque for
+   the block capitals, Inter for the rest. Classes are prefixed sw-. */
 body:has(.sw) {
   background: #f1efe6;
   color: #16130f;
@@ -10,7 +10,6 @@ body:has(.sw) {
   --ink: #16130f;
   --muted: #8d897c;
   --green: #1f2a22;
-  --lens: #12312c;
   --acc: #ff6a2b;
   --serif: 'DM Serif Display', Georgia, serif;
   --block: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -90,18 +89,17 @@ body:has(.sw) {
 .sw-hero {
   position: relative;
   height: 100svh;
-  min-height: 600px;
+  min-height: 620px;
   overflow: hidden;
-  touch-action: pan-y; /* a sideways finger moves the lens; up and down scrolls the page */
-  --lx: 50%;
-  --ly: 30%;
-  --lr: 0px;
+  --px: 0;
+  --py: 0;
 }
 .sw-contours {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  transform: translate(calc(var(--px) * -14px), calc(var(--py) * -10px));
 }
 .sw-contours path {
   fill: none;
@@ -109,14 +107,16 @@ body:has(.sw) {
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
-/* her portrait: the same box for the photo and for the drawing inside the lens, so the two line up exactly */
+/* her portrait: it leans a little towards the pointer */
 .sw-figure {
   position: absolute;
   left: 50%;
   bottom: 0;
-  height: min(72svh, 168vw);
+  height: min(60svh, 150vw);
   aspect-ratio: 660 / 725;
   translate: -50% 0;
+  transform-origin: 50% 100%;
+  transform: translate(calc(var(--px) * 10px), calc(var(--py) * 5px)) rotate(calc(var(--px) * 1.1deg));
   pointer-events: none;
 }
 .sw-figure img {
@@ -125,70 +125,44 @@ body:has(.sw) {
   height: 100%;
   -webkit-user-drag: none;
 }
-.sw-lens {
-  position: absolute;
-  inset: 0;
-  background: var(--lens);
-  clip-path: circle(var(--lr) at var(--lx) var(--ly));
-  pointer-events: none;
-}
-.sw-ring {
-  position: absolute;
-  left: var(--lx);
-  top: var(--ly);
-  width: calc(var(--lr) * 2);
-  height: calc(var(--lr) * 2);
-  translate: -50% -50%;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 3px var(--acc),
-    0 26px 60px rgba(0, 0, 0, 0.28);
-  pointer-events: none;
-}
-/* the doodles: each role's marks draw themselves when its turn comes */
-.sw-doodles {
+/* her hats. At rest they are all on at once: the headset on her ears, the beret on her head, the cap on the
+   beret and the crown on top. Pick a role and the others lift off. */
+.sw-hats {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
+  /* a sticker's white edge, then its shadow */
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 10px rgba(22, 19, 15, 0.22));
 }
-/* phones: the marks are pulled in around her head, so they stay on the screen */
-@media (max-width: 899px) {
-  .sw-doodles {
-    transform: scale(0.6);
-    transform-origin: 40.5% 25.5%;
-    stroke-width: 8;
-  }
+.sw-hat {
+  transition:
+    transform 560ms cubic-bezier(0.2, 1.5, 0.4, 1),
+    opacity 220ms ease;
 }
-.sw-doodle path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 260ms ease;
+.sw-hat--ads {
+  transform: translate(6px, -56px) rotate(-7deg);
 }
-.sw-doodle text {
-  font: 800 46px var(--block);
-  fill: var(--acc);
-  stroke: none;
+.sw-hat--mom {
+  transform: translate(-2px, -132px) rotate(6deg);
+}
+.sw-hero:not([data-role='all']) .sw-hat {
   opacity: 0;
-  transition: opacity 260ms ease;
+  transform: translate(0, -90px) rotate(-14deg) scale(0.8);
+  transition:
+    transform 300ms ease-in,
+    opacity 200ms ease;
 }
-.sw-doodle.is-on path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 700ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-.sw-doodle.is-on path:nth-child(2) {
-  transition-delay: 160ms;
-}
-.sw-doodle.is-on path:nth-child(3) {
-  transition-delay: 320ms;
-}
-.sw-doodle.is-on path:nth-child(4) {
-  transition-delay: 460ms;
-}
-.sw-doodle.is-on text {
+.sw-hero[data-role='design'] .sw-hat--design,
+.sw-hero[data-role='ads'] .sw-hat--ads,
+.sw-hero[data-role='backend'] .sw-hat--backend,
+.sw-hero[data-role='mom'] .sw-hat--mom {
   opacity: 1;
-  transition-delay: 300ms;
+  transform: none;
+  transition:
+    transform 560ms cubic-bezier(0.2, 1.6, 0.4, 1) 80ms,
+    opacity 160ms ease 80ms;
 }
 .sw-hint {
   position: absolute;
@@ -210,7 +184,7 @@ body:has(.sw) {
   z-index: 2;
   left: var(--gut);
   right: var(--gut);
-  top: 112px;
+  top: 110px;
   text-align: center;
   font-weight: 400;
   pointer-events: none;
@@ -225,7 +199,7 @@ body:has(.sw) {
 .sw-title__word {
   display: block;
   margin-top: 8px;
-  font: 400 clamp(2.5rem, 12.5vw, 7.4rem) / 0.94 var(--serif);
+  font: 400 clamp(2.4rem, 12vw, 7.4rem) / 0.94 var(--serif);
   animation: sw-word 420ms cubic-bezier(0.2, 1, 0.3, 1);
 }
 @keyframes sw-word {
@@ -234,7 +208,7 @@ body:has(.sw) {
     transform: translateY(16px);
   }
 }
-/* the four roles: a row of buttons on a phone, placed around her on a laptop */
+/* the roles: a row of buttons on a phone, placed around her on a laptop */
 .sw-roles {
   position: absolute;
   z-index: 3;
@@ -251,7 +225,7 @@ body:has(.sw) {
   min-height: 44px;
   padding: 0 12px;
   border-radius: 999px;
-  background: rgba(241, 239, 230, 0.9);
+  background: rgba(241, 239, 230, 0.92);
   font: 600 0.6875rem/1 var(--sans);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -317,145 +291,172 @@ body:has(.sw) {
   object-position: 50% 22%;
   filter: grayscale(1) contrast(1.08);
 }
-.sw-note__card figcaption {
-  margin-top: 14px;
-  text-align: center;
-  font: 600 0.6875rem/1 var(--sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--acc);
-}
+/* her name, written across the photo. Each stroke is a letter; they are drawn one after another. */
 .sw-sign {
   position: absolute;
-  left: -46%;
-  top: 22%;
-  width: 192%;
+  left: -38%;
+  top: 34%;
+  width: 176%;
   overflow: visible;
   pointer-events: none;
+  rotate: -6deg;
 }
 .sw-sign path {
   fill: none;
   stroke: var(--acc);
   stroke-width: 9;
   stroke-linecap: round;
+  stroke-linejoin: round;
   stroke-dasharray: 1;
-  stroke-dashoffset: 0; /* drawn, until the script is there to draw it in */
+  stroke-dashoffset: 0; /* written, until the script is there to write it */
 }
 .sw-live .sw-sign path {
   stroke-dashoffset: 1;
 }
 .sw-live .sw-note.is-in .sw-sign path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 2.2s cubic-bezier(0.5, 0, 0.3, 1) 0.25s;
+  transition: stroke-dashoffset 420ms ease-in-out;
+}
+.sw-live .sw-note.is-in .sw-sign path:nth-child(1) {
+  transition-delay: 300ms;
+}
+.sw-live .sw-note.is-in .sw-sign path:nth-child(2) {
+  transition-delay: 720ms;
+}
+.sw-live .sw-note.is-in .sw-sign path:nth-child(3) {
+  transition-delay: 1140ms;
+}
+.sw-live .sw-note.is-in .sw-sign path:nth-child(4) {
+  transition-delay: 1560ms;
+}
+.sw-live .sw-note.is-in .sw-sign path:nth-child(5) {
+  transition-delay: 1980ms;
+}
+.sw-live .sw-note.is-in .sw-sign path:nth-child(6) {
+  transition-delay: 2400ms;
+}
+.sw-live .sw-note.is-in .sw-sign path:nth-child(7) {
+  transition-delay: 2900ms;
+  transition-duration: 600ms;
 }
 
-/* ---------- the statement ---------- */
+/* ---------- the statement: one job rolls up, the next takes its place ---------- */
 .sw-say {
   display: grid;
-  place-items: center;
-  min-height: 92svh;
+  place-content: center;
+  gap: 18px;
+  min-height: 86svh;
   padding: 80px var(--gut);
   background: var(--green);
   color: #ece9dc;
-}
-.sw-say p {
-  max-width: 1100px;
   text-align: center;
-  font: 800 clamp(1.9rem, 6.6vw, 4.8rem) / 1.05 var(--block);
+  overflow: hidden;
+}
+.sw-say__roll {
+  display: grid;
+  font: 800 clamp(2.2rem, 9.4vw, 6.4rem) / 1.02 var(--block);
   text-transform: uppercase;
 }
+.sw-say__roll span {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  transform: translateY(70%) rotate(2deg);
+  transition:
+    transform 620ms cubic-bezier(0.2, 1, 0.3, 1),
+    opacity 300ms ease;
+}
+.sw-say__roll span.is-on {
+  opacity: 1;
+  transform: none;
+}
+.sw-say__roll span.is-gone {
+  opacity: 0;
+  transform: translateY(-70%) rotate(-2deg);
+}
 .sw-say em {
-  font: 400 1.08em/1 var(--serif);
+  font: 400 1.1em/1 var(--serif);
   font-style: normal;
   text-transform: none;
   color: var(--acc);
 }
-.sw-live .sw-say em {
-  color: inherit;
-  transition: color 500ms ease calc(var(--i) * 380ms + 200ms);
-}
-.sw-live .sw-say.is-in em {
-  color: var(--acc);
+.sw-say__after {
+  font: 600 0.75rem/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-/* ---------- the wall ---------- */
-.sw-wall {
-  position: relative;
+/* ---------- the work: two rows of her sites, sliding past each other ---------- */
+.sw-work {
+  padding: 84px 0 92px;
   background: #e8e5d9;
+  overflow: hidden;
 }
-.sw-wall__head {
-  position: absolute;
-  z-index: 2;
-  left: var(--gut);
-  bottom: 22px;
-  max-width: min(22rem, 70%);
-  padding: 14px 16px;
-  background: rgba(232, 229, 217, 0.92);
-  pointer-events: none;
+.sw-work__head {
+  padding: 0 var(--gut) 34px;
+  text-align: center;
 }
-.sw-wall__head h2 {
-  font: 400 clamp(1.7rem, 6vw, 2.4rem) / 1.08 var(--serif);
+.sw-work__head h2 {
+  font: 400 clamp(2.4rem, 10vw, 5rem) / 1 var(--serif);
 }
-.sw-wall__head p {
-  margin-top: 6px;
+.sw-work__head p {
+  margin-top: 12px;
   font: 600 0.6875rem/1 var(--sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--acc);
 }
-.sw-wall__view {
-  height: 88svh;
-  min-height: 520px;
-  overflow: auto; /* scrolls by itself until the script takes over */
-  touch-action: pan-y;
+.sw-strip {
+  display: grid;
+  gap: 18px;
 }
-.sw-live .sw-wall__view {
-  overflow: hidden;
-  cursor: grab;
+.sw-strip__row {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: sw-slide 70s linear infinite;
 }
-.sw-live .sw-wall__view.is-held {
-  cursor: grabbing;
+.sw-strip__row:nth-child(2) {
+  animation-direction: reverse;
+  animation-duration: 84s;
 }
-.sw-wall__board {
-  position: relative;
-  width: 2440px;
-  height: 1400px;
-  will-change: transform;
+.sw-strip:hover .sw-strip__row,
+.sw-strip:focus-within .sw-strip__row {
+  animation-play-state: paused;
 }
-.sw-tile {
-  position: absolute;
-  -webkit-user-select: none;
-  user-select: none;
+.sw-strip__row li {
+  flex: 0 0 auto;
+  width: clamp(230px, 62vw, 400px);
 }
-.sw-tile a {
+.sw-strip__row a {
   display: block;
   color: inherit;
   text-decoration: none;
 }
-.sw-tile span {
-  display: block;
-  margin-bottom: 8px;
-  font: 600 0.6875rem/1.3 var(--sans);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #6d6a5f;
-}
-.sw-tile img {
+.sw-strip__row img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
+  border-radius: 10px;
   background: #d8d4c6;
-  transition: transform 500ms cubic-bezier(0.2, 1, 0.3, 1);
+  transition: transform 400ms cubic-bezier(0.2, 1, 0.3, 1);
 }
-.sw-tile--photo img {
-  aspect-ratio: 3 / 4;
-  object-position: 50% 20%;
+.sw-strip__row span {
+  display: block;
+  margin-top: 10px;
+  font: 400 0.8125rem/1.3 var(--sans);
+  color: #6d6a5f;
+}
+.sw-strip__row b {
+  font-weight: 600;
+  color: var(--ink);
 }
 @media (hover: hover) {
-  .sw-tile a:hover img {
-    transform: scale(1.03);
+  .sw-strip__row a:hover img {
+    transform: translateY(-6px);
   }
 }
 
@@ -478,7 +479,7 @@ body:has(.sw) {
 }
 .sw-end h2 {
   margin-top: 22px;
-  font: 400 clamp(3rem, 13vw, 7rem) / 0.98 var(--serif);
+  font: 400 clamp(2.8rem, 12vw, 6.4rem) / 0.98 var(--serif);
 }
 .sw-btn {
   display: inline-flex;
@@ -506,7 +507,11 @@ body:has(.sw) {
 /* ---------- laptops ---------- */
 @media (min-width: 900px) {
   .sw-hint {
-    top: 30px;
+    top: auto;
+    bottom: 26px;
+    left: auto;
+    right: var(--gut);
+    text-align: right;
   }
   .sw-hint__mouse {
     display: inline;
@@ -515,8 +520,8 @@ body:has(.sw) {
     display: none;
   }
   .sw-figure {
-    left: 62%;
-    height: min(96svh, 62vw);
+    left: 60%;
+    height: min(82svh, 56vw);
   }
   .sw-title {
     top: auto;
@@ -538,20 +543,20 @@ body:has(.sw) {
     z-index: 3;
   }
   .sw-role--design {
-    left: 13%;
-    top: 22%;
+    left: 16%;
+    top: 24%;
   }
   .sw-role--ads {
-    right: 5%;
-    top: 26%;
+    right: 6%;
+    top: 28%;
   }
   .sw-role--backend {
-    left: 10%;
-    top: 40%;
+    left: 12%;
+    top: 42%;
   }
   .sw-role--mom {
-    right: 4%;
-    top: 58%;
+    right: 5%;
+    top: 56%;
   }
   .sw-role button {
     background: none;
@@ -577,17 +582,19 @@ body:has(.sw) {
 }
 @media (prefers-reduced-motion: reduce) {
   .sw-row span,
-  .sw-title__word {
+  .sw-title__word,
+  .sw-strip__row {
     animation: none !important;
+  }
+  .sw-strip {
+    overflow-x: auto;
   }
   .sw-live .sw-sign path {
     stroke-dashoffset: 0;
+    transition: none !important;
   }
-  .sw-live .sw-say em {
-    color: var(--acc);
-  }
-  .sw-doodle path,
-  .sw-doodle.is-on path {
-    transition: none;
+  .sw-hat,
+  .sw-say__roll span {
+    transition: none !important;
   }
 }

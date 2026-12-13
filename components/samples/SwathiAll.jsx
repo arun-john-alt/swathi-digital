@@ -1,98 +1,96 @@
 'use client';
 // "Swathi does it all" (/samples/swathi/): a portfolio page for Swathi, after landonorris.com.
-// The hero is her cut-out portrait. A round lens follows the pointer (a finger, on a phone); inside it she is a
-// white line drawing on dark green. Which side of her face the lens is on picks one of her four roles: the big
-// word changes, that role's label lights up and its doodles draw themselves around her. Left alone, the lens
-// circles her face by itself, so the page moves from the first second and a phone shows the idea untouched.
-// Below: her signature draws itself, a statement lights up word by word, and her client sites hang on a wall
-// that can be dragged around.
-// Without JavaScript the page is a still portrait and reads top to bottom. Styles: app/samples/swathi/swathi.css.
+// She wears a lot of hats, so the hero gives her hats. At rest all of them are stacked on her head. Move the
+// pointer around her face (on a phone, tap a role) and she wears just one: a designer's beret with a pencil, an
+// ads cap, a support headset, a crown. The big word says which. Left alone, she tries them on one after another,
+// so the page moves from the first second. Her portrait leans a little towards the pointer.
+// Below: her signature writes itself, a statement rolls from one job to the next, and her client sites slide past.
+// Without JavaScript the page is a still portrait under her stack of hats and reads top to bottom.
+// Styles: app/samples/swathi/swathi.css.
 import { useEffect, useRef, useState } from 'react';
 import { swathi } from '../../data/swathi';
 
-const FACE = [0.405, 0.255]; // the middle of her face, as a share of the portrait's width and height
-const LENS = 0.135; // lens radius, as a share of the portrait's width: about the size of her face, so that off to
-// one side it shows half her face as she is and half as a drawing
-const ORBIT_MS = 11000;
-const ACC = '#ff6a2b';
+const FACE = [0.435, 0.266]; // the middle of her face, as a share of the portrait's width and height
+export const HEAD = 'translate(300 98) rotate(8)'; // where a hat sits: the top of her head, at her tilt (portrait units, 660 x 725)
+const INK = '#16130f';
+const TURN_MS = 2300; // left alone: how long she wears each one
 
-// Doodles for each role, drawn in the portrait's own units (660 x 725). pathLength lets CSS draw every stroke on.
-const D = (d, extra = {}) => <path d={d} pathLength="1" {...extra} />;
-const DOODLES = {
+// The hats, drawn around (0, 0) = the middle of the hat's rim. Sticker style: flat colour, a dark line.
+export const HATS = {
   design: (
     <>
-      {D('M-30 70 h200 v130 h-200Z M-30 102 h200')}
-      {D('M-10 130 h80 M-10 152 h130 M-10 174 h54')}
-      {D('M168 226 l13 40 l9 -15 l17 17 l8 -8 l-17 -17 l15 -9Z')}
-      <text x="-28" y="52">Aa</text>
+      <g transform="translate(86 -14) rotate(-28)">
+        <path d="M0 -7 h58 l16 7 l-16 7 h-58Z" fill="#ffcf3f" />
+        <path d="M58 -7 l16 7 l-16 7Z" fill={INK} />
+        <path d="M0 -7 h-10 v14 h10" fill="#ff8fb1" />
+      </g>
+      <path d="M-88 2 C-106 -46 -40 -86 24 -80 C86 -74 110 -30 86 0 C40 14 -44 14 -88 2Z" fill="#ff6a2b" />
+      <path d="M-86 2 C-42 16 42 16 86 0" fill="none" />
+      <path d="M6 -82 l8 -18" fill="none" />
     </>
   ),
   ads: (
     <>
-      {D('M474 190 v-52 h30 v52Z M516 190 v-86 h30 v86Z M558 190 v-124 h30 v124Z')}
-      {D('M468 120 L530 70 L560 92 L640 26 M640 26 h-34 M640 26 v34')}
-      {D('M604 250 l52 -24 v82 l-52 -24Z M604 250 h-26 v34 h26 M588 284 l8 30')}
+      <path d="M-76 6 C-118 2 -150 14 -160 32 C-122 22 -92 22 -68 18Z" fill="#1f5257" />
+      <path d="M-80 6 C-82 -70 -30 -94 10 -92 C62 -90 86 -50 84 6Z" fill="#2f8a8f" />
+      <path d="M-26 -22 L-6 -44 L10 -32 L36 -62 M36 -62 h-18 M36 -62 v18" fill="none" stroke="#fff" />
     </>
   ),
   backend: (
     <>
-      {D('M-36 86 h196 v150 h-196Z M-36 124 h196 M-36 162 h196 M-36 200 h196 M30 86 v150')}
-      {D('M-20 104 l8 8 l14 -16 M-20 142 l8 8 l14 -16 M-20 180 l8 8 l14 -16')}
-      {D('M46 105 h92 M46 143 h70 M46 181 h84 M46 219 h50')}
+      <path d="M-98 78 C-108 -64 108 -64 98 78" fill="none" strokeWidth="13" />
+      <rect x="-116" y="56" width="30" height="62" rx="11" fill="#ffcf3f" />
+      <rect x="86" y="56" width="30" height="62" rx="11" fill="#ffcf3f" />
+      <path d="M-102 116 C-110 164 -64 184 -26 174" fill="none" />
+      <circle cx="-22" cy="174" r="10" fill="#ff6a2b" />
     </>
   ),
   mom: (
     <>
-      {D('M262 62 l12 -46 l28 32 l26 -44 l26 44 l28 -32 l12 46Z')}
-      {D('M506 150 q14 -34 30 -4 q16 -30 30 4 q-8 28 -30 40 q-22 -12 -30 -40Z')}
-      {D('M604 76 l9 24 l26 2 l-20 16 l7 26 l-22 -15 l-22 15 l7 -26 l-20 -16 l26 -2Z')}
-      {D('M60 110 q12 -28 26 -3 q14 -25 26 3 q-7 23 -26 33 q-19 -10 -26 -33Z')}
+      <path d="M-68 0 L-80 -66 L-40 -32 L0 -88 L40 -32 L80 -66 L68 0Z" fill="#ffcf3f" />
+      <path d="M-68 0 h136 v-14 h-136Z" fill="#ffb627" />
+      <circle cx="-80" cy="-66" r="8" fill="#ff5a8a" />
+      <circle cx="0" cy="-88" r="9" fill="#ff5a8a" />
+      <circle cx="80" cy="-66" r="8" fill="#ff5a8a" />
     </>
   ),
 };
 
-// where each tile hangs on the wall: [x, y, width] in px on a 2400 x 1400 board
-const SPOTS = [[80, 90, 420], [620, 40, 360], [1090, 130, 440], [1650, 60, 380], [2080, 180, 300], [200, 520, 380], [700, 470, 300], [1100, 560, 420], [1640, 470, 360], [2060, 560, 320], [60, 950, 360], [520, 900, 440], [1060, 980, 360], [1500, 900, 420], [2010, 960, 340]];
-
 export default function SwathiAll({ base = '', contact, work }) {
-  const [role, setRole] = useState(null);
+  const [role, setRole] = useState(null); // null = all the hats at once
+  const [line, setLine] = useState(0);
   const root = useRef(null);
   const pin = useRef(null); // a role chosen from its label: [id, until]
 
-  // ---- the lens
   useEffect(() => {
     const el = root.current;
     const hero = el.querySelector('.sw-hero');
     const fig = el.querySelector('.sw-figure');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0, on = false, cur = null, ptr = null, ptrAt = -1e9, shown = null, r = 0;
+    let raf = 0, on = false, ptr = null, ptrAt = -1e9, shown = null, lean = [0, 0];
     const t0 = performance.now();
+    const order = [null, ...swathi.roles.map((x) => x.id)];
     const frame = (now) => {
       const h = hero.getBoundingClientRect(), f = fig.getBoundingClientRect();
       const fx = f.left - h.left + FACE[0] * f.width, fy = f.top - h.top + FACE[1] * f.height;
-      const R = f.width * LENS;
-      let tx, ty, tr = R;
-      const pinned = pin.current && now < pin.current[1] ? swathi.roles.find((x) => x.id === pin.current[0]) : null;
-      if (pinned) [tx, ty] = [fx + pinned.side[0] * R * 0.62, fy + pinned.side[1] * R * 0.62];
-      else if (ptr && now - ptrAt < 2600) [tx, ty] = ptr;
-      else if (!reduce) {
-        // left alone: circle her face, so each role has its turn
-        const a = ((now - t0) / ORBIT_MS) * Math.PI * 2 - Math.PI * 0.75;
-        [tx, ty] = [fx + Math.cos(a) * R * 0.85, fy + Math.sin(a) * R * 0.85];
-      } else [tx, ty, tr] = [fx, fy, 0];
-      cur = cur ? [cur[0] + (tx - cur[0]) * 0.16, cur[1] + (ty - cur[1]) * 0.16] : [tx, ty];
-      r += (tr - r) * 0.14;
-      hero.style.setProperty('--lx', `${cur[0].toFixed(1)}px`);
-      hero.style.setProperty('--ly', `${cur[1].toFixed(1)}px`);
-      hero.style.setProperty('--lr', `${r.toFixed(1)}px`);
-      // which role: the side of her face the lens is on; none when it is well away from her face
-      const dx = cur[0] - fx, dy = cur[1] - fy;
-      const near = Math.hypot(dx, dy) < f.width * 0.36 && r > R * 0.4;
-      const next = near ? swathi.roles.find((x) => x.side[0] === (dx < 0 ? -1 : 1) && x.side[1] === (dy < 0 ? -1 : 1)).id : null;
+      let next, aim = [0, 0];
+      const pinned = pin.current && now < pin.current[1] ? pin.current[0] : null;
+      if (pinned) next = pinned;
+      else if (ptr && now - ptrAt < 2600) {
+        // the pointer is here: the side of her face it is on picks the hat; well away from her, she wears them all
+        const dx = ptr[0] - fx, dy = ptr[1] - fy;
+        next = Math.hypot(dx, dy) < f.width * 0.42 ? swathi.roles.find((x) => x.side[0] === (dx < 0 ? -1 : 1) && x.side[1] === (dy < 0 ? -1 : 1)).id : null;
+        aim = [Math.max(-1, Math.min(1, dx / (h.width * 0.5))), Math.max(-1, Math.min(1, dy / (h.height * 0.5)))];
+      } else if (!reduce) next = order[Math.floor((now - t0) / TURN_MS) % order.length]; // left alone: one after another
+      else next = null;
       if (next !== shown) {
         shown = next;
         setRole(next);
       }
+      // she leans a little towards the pointer
+      lean = [lean[0] + (aim[0] - lean[0]) * 0.08, lean[1] + (aim[1] - lean[1]) * 0.08];
+      hero.style.setProperty('--px', lean[0].toFixed(3));
+      hero.style.setProperty('--py', lean[1].toFixed(3));
       if (on) raf = requestAnimationFrame(frame);
     };
     const io = new IntersectionObserver(([e]) => {
@@ -106,114 +104,52 @@ export default function SwathiAll({ base = '', contact, work }) {
     });
     io.observe(hero);
     const at = (e) => {
+      if (e.pointerType !== 'mouse') return; // a finger scrolls; the role buttons are for touch
       const h = hero.getBoundingClientRect();
       ptr = [e.clientX - h.left, e.clientY - h.top];
       ptrAt = performance.now();
       pin.current = null;
     };
-    const move = (e) => (e.pointerType === 'mouse' || e.buttons || e.pressure > 0) && at(e);
-    hero.addEventListener('pointermove', move);
-    hero.addEventListener('pointerdown', at);
-    hero.addEventListener('pointerleave', () => (ptrAt = -1e9));
+    hero.addEventListener('pointermove', at);
+    const leave = () => (ptrAt = -1e9);
+    hero.addEventListener('pointerleave', leave);
     el.classList.add('sw-live');
 
-    // ---- sections come alive as they scroll in (the signature draws, the statement lights up)
-    const seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('is-in')), { threshold: 0.35 });
+    // sections come alive as they scroll in (the signature writes itself; the statement starts rolling)
+    const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { threshold: 0.3 });
     el.querySelectorAll('[data-sw-in]').forEach((n) => seen.observe(n));
-
-    // ---- the wall: drag to move it around
-    const wall = el.querySelector('.sw-wall__view'), board = el.querySelector('.sw-wall__board');
-    let pos = [0, 0], vel = [0, 0], drag = null, moved = 0, wraf = 0;
-    const clampPos = () => {
-      const maxX = Math.max(0, board.offsetWidth - wall.clientWidth), maxY = Math.max(0, board.offsetHeight - wall.clientHeight);
-      pos = [Math.max(-maxX, Math.min(0, pos[0])), Math.max(-maxY, Math.min(0, pos[1]))];
-      board.style.transform = `translate3d(${pos[0].toFixed(1)}px, ${pos[1].toFixed(1)}px, 0)`;
-    };
-    const glide = () => {
-      vel = [vel[0] * 0.94, vel[1] * 0.94];
-      pos = [pos[0] + vel[0], pos[1] + vel[1]];
-      clampPos();
-      wraf = Math.abs(vel[0]) + Math.abs(vel[1]) > 0.3 ? requestAnimationFrame(glide) : 0;
-    };
-    pos = [-(board.offsetWidth - wall.clientWidth) * 0.3, -(board.offsetHeight - wall.clientHeight) * 0.2];
-    clampPos();
-    const wdown = (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (e.pointerType === 'mouse') e.preventDefault();
-      cancelAnimationFrame(wraf);
-      drag = [e.clientX, e.clientY, pos[0], pos[1], e.clientX, e.clientY];
-      moved = 0;
-      vel = [0, 0];
-      wall.classList.add('is-held');
-    };
-    const wmove = (e) => {
-      if (!drag) return;
-      // a phone scrolls the page up and down; sideways is the wall's
-      const dy = e.pointerType === 'touch' ? 0 : e.clientY - drag[1];
-      pos = [drag[2] + e.clientX - drag[0], drag[3] + dy];
-      vel = [e.clientX - drag[4], e.pointerType === 'touch' ? 0 : e.clientY - drag[5]];
-      drag[4] = e.clientX;
-      drag[5] = e.clientY;
-      moved = Math.max(moved, Math.abs(e.clientX - drag[0]) + Math.abs(e.clientY - drag[1]));
-      clampPos();
-    };
-    const wup = () => {
-      if (!drag) return;
-      drag = null;
-      wall.classList.remove('is-held');
-      wraf = requestAnimationFrame(glide);
-    };
-    const wclick = (e) => {
-      if (moved > 8) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      moved = 0;
-    };
-    wall.addEventListener('pointerdown', wdown);
-    window.addEventListener('pointermove', wmove);
-    window.addEventListener('pointerup', wup);
-    window.addEventListener('pointercancel', wup);
-    wall.addEventListener('click', wclick, true);
-    window.addEventListener('resize', clampPos);
+    const say = el.querySelector('.sw-say');
+    const roll = reduce ? 0 : setInterval(() => say.classList.contains('is-in') && !document.hidden && setLine((n) => (n + 1) % swathi.lines.length), 1900);
 
     return () => {
       on = false;
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(wraf);
+      clearInterval(roll);
       io.disconnect();
       seen.disconnect();
-      hero.removeEventListener('pointermove', move);
-      hero.removeEventListener('pointerdown', at);
-      wall.removeEventListener('pointerdown', wdown);
-      window.removeEventListener('pointermove', wmove);
-      window.removeEventListener('pointerup', wup);
-      window.removeEventListener('pointercancel', wup);
-      wall.removeEventListener('click', wclick, true);
-      window.removeEventListener('resize', clampPos);
+      hero.removeEventListener('pointermove', at);
+      hero.removeEventListener('pointerleave', leave);
     };
   }, []);
 
   const choose = (id) => (pin.current = [id, performance.now() + 4500]);
   const ig = { href: contact.href, target: '_blank', rel: 'noopener' };
   const now = swathi.roles.find((x) => x.id === role);
-  // (a plain function, not a component: a component declared here would be rebuilt, and its images reloaded, on
-  // every change of role)
-  const figure = (sketch) => (
-    <div className={`sw-figure${sketch ? ' sw-figure--sketch' : ''}`}>
-      <img src={`${base}/samples/swathi/${sketch ? 'sketch' : 'hero'}.webp`} alt={sketch ? '' : 'Swathi'} width="660" height="725" decoding="async" fetchPriority={sketch ? 'low' : 'high'} draggable={false} />
-      {!sketch && (
-        <svg className="sw-doodles" viewBox="0 0 660 725" aria-hidden="true" fill="none" stroke={ACC} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-          {swathi.roles.map((x) => (
-            <g key={x.id} className={`sw-doodle${x.id === role ? ' is-on' : ''}`}>
-              {DOODLES[x.id]}
-            </g>
-          ))}
-        </svg>
-      )}
-    </div>
+  const half = Math.ceil(work.length / 2);
+  const strip = (items, key) => (
+    <ul className="sw-strip__row" key={key}>
+      {[...items, ...items].map((w, i) => (
+        <li key={`${w.slug}-${i}`} aria-hidden={i >= items.length ? 'true' : undefined}>
+          <a href={w.url} target="_blank" rel="noopener" tabIndex={i >= items.length ? -1 : undefined}>
+            <img src={`${base}/work/${w.slug}/desktop.jpg`} alt={`${w.name}, ${w.what.toLowerCase()}`} width="960" height="600" loading="lazy" decoding="async" />
+            <span>
+              <b>{w.name}</b> {w.type}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
-  const tiles = [...work.slice(0, 7), { off: true }, ...work.slice(7)];
 
   return (
     <div className="sw" ref={root}>
@@ -228,18 +164,26 @@ export default function SwathiAll({ base = '', contact, work }) {
       </header>
 
       <main>
-        <section className="sw-hero" aria-labelledby="sw-title">
+        <section className="sw-hero" data-role={role || 'all'} aria-labelledby="sw-title">
           <svg className="sw-contours" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
             {Array.from({ length: 9 }, (_, i) => (
               <path key={i} d={`M${-100 + i * 40} ${120 + i * 70} C ${300 + i * 30} ${-40 + i * 60}, ${700 - i * 20} ${300 + i * 50}, 1400 ${80 + i * 90}`} />
             ))}
           </svg>
-          {figure(false)}
-          {/* the lens: everything inside the circle is the line drawing on dark green */}
-          <div className="sw-lens" aria-hidden="true">
-            {figure(true)}
+          <div className="sw-figure">
+            <img src={`${base}/samples/swathi/hero.webp`} alt="Swathi" width="1320" height="1450" decoding="async" fetchPriority="high" draggable={false} />
+            {/* her hats: all stacked up at rest, one at a time when a role is picked */}
+            <svg className="sw-hats" viewBox="0 0 660 725" aria-hidden="true" stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+              <g transform={HEAD}>
+                {/* drawn back to front: headset, beret, cap, crown */}
+                {['backend', 'design', 'ads', 'mom'].map((id) => (
+                  <g key={id} className={`sw-hat sw-hat--${id}`}>
+                    {HATS[id]}
+                  </g>
+                ))}
+              </g>
+            </svg>
           </div>
-          <span className="sw-ring" aria-hidden="true" />
 
           <p className="sw-hint" aria-hidden="true">
             <span className="sw-hint__mouse">{swathi.hint.mouse}</span>
@@ -273,56 +217,40 @@ export default function SwathiAll({ base = '', contact, work }) {
           </div>
           <figure className="sw-note__card">
             <img src={`${base}/samples/swathi/note.jpg`} alt="Swathi, smiling, looking down" width="760" height="1013" loading="lazy" decoding="async" />
-            <svg className="sw-sign" viewBox="0 0 700 300" aria-hidden="true">
-              <path pathLength="1" d="M60 210 C 30 120, 150 40, 170 110 S 60 250, 150 220 S 230 120, 250 170 S 220 250, 290 200 S 330 110, 340 190 S 380 240, 410 170 S 430 60, 450 190 S 520 230, 540 160 S 560 110, 590 200 S 640 180, 660 120" />
+            {/* her name, written in one go: each stroke follows the one before */}
+            <svg className="sw-sign" viewBox="0 0 640 300" role="img" aria-label="Swathi">
+              <path pathLength="1" d="M150 76 C 118 50, 74 72, 90 110 C 104 142, 162 150, 152 192 C 144 224, 88 224, 78 194" />
+              <path pathLength="1" d="M186 150 C 184 178, 190 206, 206 200 C 222 194, 224 166, 224 150 C 224 178, 230 206, 246 200 C 262 194, 266 166, 260 148 C 266 160, 280 158, 292 150" />
+              <path pathLength="1" d="M330 156 C 316 138, 288 148, 288 176 C 288 204, 318 206, 330 180 L 332 150 C 330 186, 334 206, 352 198" />
+              <path pathLength="1" d="M352 198 C 364 190, 372 150, 376 96 C 374 140, 370 190, 386 200 C 396 204, 406 196, 412 188 M 354 132 L 402 128" />
+              <path pathLength="1" d="M412 188 C 424 160, 432 110, 428 74 C 426 60, 418 62, 418 80 L 418 200 C 418 166, 444 140, 452 166 C 456 182, 452 200, 466 200 C 476 200, 482 190, 488 180" />
+              <path pathLength="1" d="M488 180 C 492 168, 496 156, 498 150 C 496 176, 496 200, 512 200 C 526 200, 534 188, 544 174 M 500 122 l 1 1" />
+              <path pathLength="1" d="M70 256 C 220 232, 420 238, 580 250" />
             </svg>
-            <figcaption>{swathi.note.label}</figcaption>
           </figure>
         </section>
 
-        <section className="sw-say" data-sw-in>
-          <p>
-            {swathi.statement.map(([plain, hot], i) => (
-              <span key={i}>
-                {plain}
-                {hot && (
-                  <>
-                    {' '}
-                    <em style={{ '--i': i }}>{hot}</em>
-                  </>
-                )}
+        <section className="sw-say" data-sw-in aria-label={`${swathi.lines.map(([a, b]) => `${a} ${b}`).join('. ')}. ${swathi.linesAfter}`}>
+          <p className="sw-say__roll" aria-hidden="true">
+            {swathi.lines.map(([plain, hot], i) => (
+              <span key={hot} className={i === line ? 'is-on' : i === (line + swathi.lines.length - 1) % swathi.lines.length ? 'is-gone' : ''}>
+                {plain} <em>{hot}</em>.
               </span>
             ))}
           </p>
+          <p className="sw-say__after" aria-hidden="true">
+            {swathi.linesAfter}
+          </p>
         </section>
 
-        <section className="sw-wall" aria-labelledby="sw-wall-title">
-          <div className="sw-wall__head">
-            <h2 id="sw-wall-title">{swathi.wall.title}</h2>
-            <p>{swathi.wall.hint}</p>
+        <section className="sw-work" aria-labelledby="sw-work-title">
+          <div className="sw-work__head">
+            <h2 id="sw-work-title">{swathi.work.title}</h2>
+            <p>{swathi.work.hint}</p>
           </div>
-          <div className="sw-wall__view">
-            <ul className="sw-wall__board">
-              {tiles.map((w, i) => {
-                const [x, y, width] = SPOTS[i % SPOTS.length];
-                const style = { left: x, top: y, width };
-                return w.off ? (
-                  <li key="off" style={style} className="sw-tile sw-tile--photo">
-                    <span>{swathi.wall.offDuty}</span>
-                    <img src={`${base}/samples/swathi/off-duty.jpg`} alt="Swathi on a terrace" width="640" height="853" loading="lazy" decoding="async" draggable={false} />
-                  </li>
-                ) : (
-                  <li key={w.slug} style={style} className="sw-tile">
-                    <a href={w.url} target="_blank" rel="noopener" draggable={false}>
-                      <span>
-                        {w.name} · {w.type}
-                      </span>
-                      <img src={`${base}/work/${w.slug}/desktop.jpg`} alt={`${w.name}, ${w.what.toLowerCase()}`} width="960" height="600" loading="lazy" decoding="async" draggable={false} />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+          <div className="sw-strip">
+            {strip(work.slice(0, half), 'a')}
+            {strip(work.slice(half), 'b')}
           </div>
         </section>
 

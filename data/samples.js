@@ -15,8 +15,8 @@ export const samples = {
       slug: 'swathi',
       scene: 'swathi',
       name: 'Swathi does it all',
-      style: 'A portfolio with a secret',
-      text: 'Move over her face and a lens shows the four jobs she does, one at a time.',
+      style: 'A portfolio in many hats',
+      text: 'She wears a lot of hats. Move around her and she tries each one on.',
       real: true, // a real person's page, not a made-up brand
     },
     {

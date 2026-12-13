@@ -10,6 +10,7 @@
 import { useEffect, useRef } from 'react';
 import { Sticker } from '../samples/HamperPlay';
 import { Head, INK, OUTFITS } from '../samples/Wardrobe';
+import { HATS, HEAD } from '../samples/SwathiAll';
 
 const QUESTIONS = ['Tap leaking?', 'Fan stopped?', 'Door stuck?', 'Walls need paint?'];
 const ANSWER = 'We got you.';
@@ -210,21 +211,28 @@ function HamperScene() {
   );
 }
 
-// The portfolio's card: her portrait, with the lens circling her face and the word changing with it. CSS only.
-const JOBS = ['Web designer', 'Runs the ads', 'Awesome mom', 'Keeps the backend moving'];
+// The portfolio's card: her portrait, trying on her hats one after another, with the word keeping step. CSS only.
+const JOBS = [['design', 'Web designer'], ['ads', 'Runs the ads'], ['backend', 'Keeps the backend moving'], ['mom', 'Awesome mom']];
 function SwathiScene({ base }) {
   return (
     <span className="lq-scene lq-scene--swathi" aria-hidden="true">
-      <img className="lq-sw__fig" src={`${base}/samples/swathi/hero.webp`} alt="" width="660" height="725" loading="lazy" decoding="async" />
-      <span className="lq-sw__lens">
-        <img className="lq-sw__fig" src={`${base}/samples/swathi/sketch.webp`} alt="" width="660" height="725" loading="lazy" decoding="async" />
+      <span className="lq-sw__box">
+        <img src={`${base}/samples/swathi/hero.webp`} alt="" width="1320" height="1450" loading="lazy" decoding="async" />
+        <svg viewBox="0 0 660 725" stroke="#16130f" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+          <g transform={HEAD}>
+            {JOBS.map(([id], i) => (
+              <g className="lq-bq__look" key={id} style={{ '--i': i }}>
+                {HATS[id]}
+              </g>
+            ))}
+          </g>
+        </svg>
       </span>
-      <span className="lq-sw__ring" />
       <span className="lq-sw__words">
         <small>Swathi</small>
-        {JOBS.map((j, i) => (
-          <span className="lq-bq__look" key={j} style={{ '--i': i }}>
-            {j}
+        {JOBS.map(([id, job], i) => (
+          <span className="lq-bq__look" key={id} style={{ '--i': i }}>
+            {job}
           </span>
         ))}
       </span>

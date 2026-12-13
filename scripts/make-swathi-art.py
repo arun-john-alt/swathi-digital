@@ -31,18 +31,24 @@ src = ap.parse_args().src
 OUT.mkdir(parents=True, exist_ok=True)
 
 cut = remove(Image.open(src / HERO).convert("RGB")).crop(BOX)
-cut.save(OUT / "hero.webp", quality=90, method=6)
 
-# the line drawing: edges inside her, plus her outline, as white on clear
-gray = cv2.cvtColor(np.array(cut.convert("RGB")), cv2.COLOR_RGB2GRAY)
+# Twice the size, for sharp screens (a phone or a laptop with a dense display shows two picture dots per page
+# dot, and the photo is only 960 wide). No new detail can be invented here, so: smooth the compression noise a
+# little, enlarge with a detail-keeping filter, then sharpen the edges the enlargement softened. The cut-out's
+# edge is enlarged separately and tightened, so her outline stays clean.
+rgb = cv2.cvtColor(np.array(cut.convert("RGB")), cv2.COLOR_RGB2BGR)
 alpha = np.array(cut.split()[3])
-inner = cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 28, 80)
-inner[alpha < 40] = 0
-lines = cv2.dilate(cv2.bitwise_or(inner, cv2.Canny(alpha, 50, 150)), np.ones((2, 2), np.uint8))
-sk = np.zeros((*lines.shape, 4), np.uint8)
-sk[..., :3] = 255
-sk[..., 3] = lines
-Image.fromarray(sk, "RGBA").save(OUT / "sketch.webp", lossless=True, method=6)
+rgb = cv2.bilateralFilter(rgb, 5, 18, 5)
+big = cv2.resize(rgb, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
+soft = cv2.GaussianBlur(big, (0, 0), 2.2)
+big = cv2.addWeighted(big, 1.75, soft, -0.75, 0)  # unsharp mask
+fine = cv2.GaussianBlur(big, (0, 0), 0.8)
+big = cv2.addWeighted(big, 1.35, fine, -0.35, 0)  # and a finer pass for hair and eyes
+a2 = cv2.resize(alpha, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+a2 = np.clip((a2.astype(np.float32) - 40) * (255 / 175), 0, 255).astype(np.uint8)
+hero = np.dstack([cv2.cvtColor(big, cv2.COLOR_BGR2RGB), a2])
+Image.fromarray(hero, "RGBA").save(OUT / "hero.webp", quality=88, method=6)
+(OUT / "sketch.webp").unlink(missing_ok=True)  # the line drawing for the first version's lens: no longer used
 
 for name, out, width in ((NOTE, "note.jpg", 760), (OFF, "off-duty.jpg", 640)):
     im = Image.open(src / name).convert("RGB")
