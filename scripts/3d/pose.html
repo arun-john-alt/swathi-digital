@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>loading</title>
+<style>html, body { margin: 0; height: 100%; background: #f1efe6; overflow: hidden; } canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }</style>
+<canvas id="c"></canvas>
+<script type="importmap">{ "imports": { "three": "./three.module.js", "three/examples/jsm/": "./jsm/" } }</script>
+<script type="module">
+// One still pose drawn by the site's own code (girl3d.js is copied here by the check script).
+// ?turn=&gx=&gy=&blink=&hx=&hy=&hz=&ex=&t=   camera: &face=1 or &cx=&cy=&d=   &clear=1 for a see-through background
+import { mountGirl } from './girl3d.js';
+const q = new URLSearchParams(location.search);
+const f = (k, v) => parseFloat(q.get(k) ?? v);
+if (q.get('clear')) document.body.style.background = 'transparent', document.documentElement.style.background = 'transparent';
+try {
+  const cam = q.get('face') ? { fov: 18, eye: [0, 0.36, 2.6], at: [0, 0.36, 0] } : q.get('d') ? { fov: 18, eye: [f('cx', 0), f('cy', 0), f('d', 2)], at: [f('cx', 0), f('cy', 0), 0] } : {};
+  const g = await mountGirl(document.getElementById('c'), '.', { still: true, ratio: f('ratio', 1), ...cam });
+  window.girl = g;
+  window.show = (p) => g.pose(p);
+  g.pose({ ry: f('turn', 0), gx: f('gx', 0), gy: f('gy', 0), blink: f('blink', 0), hx: f('hx', 0), hy: f('hy', 0), hz: f('hz', 0), ex: f('ex', 0), t: f('t', 0) });
+  document.title = 'ready';
+} catch (e) { document.title = 'error ' + e; console.error(e); }
+</script>

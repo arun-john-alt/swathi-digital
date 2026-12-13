@@ -105,20 +105,24 @@ export default function Swathi3D({ base = '', contact }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let dead = false;
     const el = root.current;
+    // her eyes (only her eyes) follow the pointer, or a finger while it is on the screen
     const onMove = (e) => {
-      if (e.pointerType !== 'mouse' || !girl.current) return;
-      girl.current.look((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
+      if (!girl.current) return;
+      const r = canvas.current.getBoundingClientRect();
+      const reach = 0.35 * Math.min(window.innerWidth, window.innerHeight);
+      girl.current.look((e.clientX - (r.left + r.width / 2)) / reach, (e.clientY - (r.top + r.height * 0.34)) / reach);
     };
     const go = async () => {
       try {
         const { mountGirl } = await import('./girl3d');
-        const g = await mountGirl(canvas.current, `${base}/samples/swathi-3d/girl.glb`);
+        const g = await mountGirl(canvas.current, `${base}/samples/swathi-3d`);
         if (dead) return g.dispose();
         girl.current = g;
         const side = d.stops[Number(el.dataset.stop) || 0].side;
         g.face(side === 'right' ? 1 : side === 'left' ? -1 : 0, false);
         el.classList.add('s3--3d');
         window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('pointerdown', onMove, { passive: true });
       } catch (err) {
         // no WebGL, or the model did not arrive: the still picture stays
       }
@@ -129,6 +133,7 @@ export default function Swathi3D({ base = '', contact }) {
       dead = true;
       clearTimeout(t);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onMove);
       if (girl.current) girl.current.dispose();
       girl.current = null;
     };

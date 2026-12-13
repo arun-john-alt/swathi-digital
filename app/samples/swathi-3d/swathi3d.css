@@ -7,8 +7,8 @@
   --pink: #d6337f;
   --bg: #f6f0e6;
   --halo: #ffe2b8;
-  --her: min(122vw, 58svh); /* her square may run past the screen edges: she only fills its middle half */
-  --her-b: 58px;
+  --her: min(118vw, 56svh); /* her square may run past the screen edges: she only fills its middle half */
+  --her-b: 34px;
   position: relative;
   min-height: 100svh;
   background: var(--bg);
@@ -188,7 +188,7 @@
   position: absolute;
   z-index: 3;
   left: 20px;
-  right: 44px;
+  right: 20px;
   top: 72px;
   opacity: 0;
   transform: translateY(18px);
@@ -199,14 +199,14 @@
   position: absolute;
   z-index: 4;
   margin: 0;
-  bottom: calc(var(--her-b) + var(--her) * 0.66);
+  bottom: calc(var(--her-b) + var(--her) * 0.83); /* phones: in the gap between the words and the top of her head */
   opacity: 0;
   transform: translateY(24px) scale(0.6) rotate(var(--tilt, 6deg));
   transform-origin: 50% 100%;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
-.s3--on .s3-stop--right .s3-prop { right: 34px; --tilt: 5deg; }
-.s3--on .s3-stop--left .s3-prop { left: 6px; --tilt: -5deg; }
+.s3--on .s3-stop--right .s3-prop { right: 16px; --tilt: 4deg; transform-origin: 100% 100%; }
+.s3--on .s3-stop--left .s3-prop { left: 16px; --tilt: -4deg; transform-origin: 0 100%; }
 .s3--on .s3-stop.is-on .s3-prop {
   opacity: 1;
   transform: rotate(var(--tilt, 6deg));
@@ -216,7 +216,11 @@
 .s3--on .s3-prop { width: 120px; }
 .s3--on .s3-chat { width: 136px; }
 .s3--on .s3-chat span { font-size: 12.5px; padding: 9px 12px; }
-.s3--on .s3-phone { width: 92px; }
+.s3--on .s3-phone { width: 124px; padding: 12px 9px 10px; border-radius: 18px; }
+.s3--on .s3-phone__grid { grid-template-columns: repeat(3, 1fr); }
+.s3--on .s3-phone__heart--1 { left: auto; right: 30px; top: -12px; }
+.s3--on .s3-pnl { gap: 8px; padding: 12px; }
+.s3--on .s3-pnl__row--left { padding-top: 8px; }
 .s3--on .s3-ads__horn { width: 44px; }
 .s3--on .s3-ads__bars { height: 46px; }
 
@@ -270,8 +274,9 @@
   display: block;
   position: absolute;
   z-index: 5;
-  right: 44px;
-  top: 84px;
+  left: 50%;
+  bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
   font: 600 12px/1 'Inter', sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -285,13 +290,31 @@
 @media (max-height: 700px) {
   .s3--on .s3-title { font-size: clamp(30px, 8.6vw, 38px); }
   .s3--on .s3-text { font-size: 14.5px; margin-top: 8px !important; }
-  .s3--on .s3-words { top: 64px; }
+  .s3--on .s3-words { top: 68px; }
   .s3 { --her: min(116vw, 54svh); }
+  .s3--on .s3-prop { scale: 0.86; }
+}
+/* very short phones */
+@media (max-height: 600px) {
+  .s3 { --her: min(112vw, 50svh); }
+  .s3--on .s3-title { font-size: 28px; }
+  .s3--on .s3-prop { scale: 0.74; }
+}
+
+/* phones: the "Design sample" tab (globals.css .sample-tag) sits half way up the right edge, which is where the
+   scenes are. On this page it moves down beside her legs, where nothing else is. */
+@media (max-width: 899px) {
+  body:has(.s3--on) .sample-tag { top: auto; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ---------- laptops and up: words on one side of her, the scene on the other ---------- */
 @media (min-width: 900px) {
   .s3 { --her: min(46vw, 78svh); --her-b: 5svh; }
+  .s3--on .s3-words { right: auto; }
+  .s3--on .s3-prop { scale: 1; }
+  .s3--on .s3-phone { padding: 16px 9px 12px; border-radius: 22px; }
+  .s3--on .s3-phone__grid { grid-template-columns: 1fr 1fr; }
+  .s3--on .s3-phone__heart--1 { left: -12px; right: auto; top: 52%; }
   .s3-top { padding: 18px 32px; }
   .s3-top__name { font-size: 26px; }
   .s3--on .s3-words { top: 50%; left: 6vw; right: auto; width: min(31vw, 470px); transform: translateY(calc(-50% + 18px)); }
@@ -303,9 +326,9 @@
   .s3--on .s3-phone { width: clamp(150px, 13vw, 190px); }
   .s3--on .s3-chat span { font-size: 16px; padding: 13px 17px; }
   .s3--on .s3-prop { bottom: 46svh; }
-  .s3--on .s3-stop--right .s3-prop { right: 9vw; }
-  .s3--on .s3-stop--left .s3-prop { left: 9vw; }
-  .s3--on .s3-hint { right: auto; left: 50%; top: auto; bottom: 1.6svh; transform: translateX(-50%); }
+  .s3--on .s3-stop--right .s3-prop { right: 9vw; transform-origin: 50% 100%; }
+  .s3--on .s3-stop--left .s3-prop { left: 9vw; transform-origin: 50% 100%; }
+  .s3--on .s3-hint { bottom: 1.6svh; }
   .s3--on .s3-dots { left: auto; right: 18px; bottom: 50%; flex-direction: column; transform: translateY(50%); }
   .s3--on .s3-ads__horn { width: 84px; }
   .s3--on .s3-ads__bars { height: 92px; }
