@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<title>Harika &amp; Tarun | Wedding invitation, Vijayawada</title>
+<meta name="description" content="Sample wedding invitation: part the jasmine strings and step under the pelli pandiri for the wedding of Harika and Tarun, Vijayawada, 20 August 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harika &amp; Tarun | Wedding invitation, Vijayawada">
+<meta property="og:description" content="Sample wedding invitation: part the jasmine strings and step under the pelli pandiri for the wedding of Harika and Tarun, Vijayawada, 20 August 2027.">
+<meta property="og:image" content="https://theextrahands.github.io/invites/thumbs/pandiri.jpg">
+<meta property="og:url" content="https://theextrahands.github.io/invites/pandiri/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7d141b">
+<link rel="preload" as="image" href="canopy.webp">
+<link rel="preload" as="image" href="strings.webp">
+<link rel="preload" as="image" href="rod.webp">
+<link rel="preload" as="image" href="couple.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&family=Noto+Serif+Telugu:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--kumkum:#9c1c22;--deep:#5e0f16;--turmeric:#e9a81c;--gold:#c8962e;--gold2:#f3d886;--ivory:#fbf3df;--ivory2:#f3e6c6;--leaf:#2f5d34;--green:#17331f;--floor:#a55437;--ink:#3a1c12;--soft:#6a4a34;--u:1vh}
+@supports (height:1svh){:root{--u:1svh}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#10241a;scrollbar-gutter:stable}
+body{font:400 17px/1.6 'Mukta','Segoe UI',Arial,sans-serif;color:var(--ink);min-height:100vh;background:#10241a;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(70% 50% at 50% 0,rgba(233,168,28,.16),rgba(233,168,28,0)),linear-gradient(#17331f,#0c1c14)}
+html.js:not(.opened),html.js:not(.opened) body{overflow:hidden;height:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px}
+.dsp{font-family:'Marcellus',Georgia,'Times New Roman',serif;font-weight:400}
+.te{font-family:'Noto Serif Telugu','Nirmala UI','Gautami',serif;font-weight:500;line-height:1.7}
+
+#sample-tag{position:fixed;z-index:80;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:600 13px/1 'Mukta',Arial,sans-serif;letter-spacing:.03em;color:#fbf3df;background:rgba(40,14,10,.78);border:1px solid rgba(243,216,134,.55);padding:6px 12px;border-radius:99px;pointer-events:none;white-space:nowrap}
+
+/* ---------- COVER: the canopy behind a curtain of flower strings ---------- */
+#cover{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;touch-action:none;overscroll-behavior:none;cursor:pointer;background:#6e2a1a;transition:opacity .75s ease,visibility 0s linear .75s}
+.js #cover{display:block}
+html.opened #cover{opacity:0;visibility:hidden;pointer-events:none}
+.cst{position:absolute;top:0;bottom:0;left:50%;width:100%;max-width:480px;transform:translateX(-50%);overflow:hidden;background:#d9c9a0}
+.cbg{position:absolute;inset:0;will-change:transform}
+.cbg img,.hall img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.cbg img{transform:scale(1.07);transform-origin:50% 62%;transition:transform 2.4s cubic-bezier(.3,.6,.2,1)}
+html.opening .cbg img{transform:none}
+.cshade{position:absolute;inset:0;background:linear-gradient(rgba(40,20,8,.12),rgba(40,20,8,0) 30%,rgba(40,20,8,0) 78%,rgba(40,16,6,.4));pointer-events:none;transition:opacity 1s}
+html.opening .cshade{opacity:0}
+/* the curtain: one painted picture drawn as fourteen strings, each swinging from its own knot on the rod */
+.curw{position:absolute;z-index:3;left:50%;top:calc(var(--u)*4.4);width:max(calc(var(--u)*53.4),106%);aspect-ratio:700/1090;transform:translateX(-50%);pointer-events:none}
+.curp{position:absolute;inset:0;will-change:transform}
+.rod{position:absolute;z-index:2;left:-21.4%;top:-6.72%;width:142.7%;max-width:none;height:auto;display:block}
+.strs{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.strs.on,.hcur .strs{opacity:1}
+.strs i{position:absolute;top:0;height:100%;background-image:url(strings.webp);background-repeat:no-repeat;transform-origin:50% 0;will-change:transform;animation:hang var(--hd,5s) ease-in-out var(--hl,0s) infinite alternate}
+@keyframes hang{from{transform:rotate(-.55deg)}to{transform:rotate(.55deg)}}
+html.opening #cover .strs i{animation:part 1.75s cubic-bezier(.33,.05,.3,1) var(--dl,0s) both}
+@keyframes part{
+ 0%{transform:translateX(0) rotate(0)}
+ 38%{transform:translateX(calc(var(--tx)*.72)) rotate(var(--a))}
+ 66%{transform:translateX(var(--tx)) rotate(calc(var(--a)*-.5))}
+ 84%{transform:translateX(var(--tx)) rotate(calc(var(--a)*.16))}
+ 100%{transform:translateX(var(--tx)) rotate(var(--r))}
+}
+.hcur .strs i{transform:translateX(var(--tx)) rotate(var(--r));animation-name:hang2}
+@keyframes hang2{from{transform:translateX(var(--tx)) rotate(calc(var(--r) - .5deg))}to{transform:translateX(var(--tx)) rotate(calc(var(--r) + .5deg))}}
+/* the couple under the canopy, seen once the strings part */
+.ccouple,.hcouple{position:absolute;z-index:2;left:50%;bottom:calc(var(--u)*10.5);height:calc(var(--u)*43);width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
+.ccouple{opacity:0}
+html.opening .ccouple,html.opening .cfoot{opacity:1;transition:opacity .4s ease .12s}
+.cfoot,.hfoot{position:absolute;z-index:1;left:50%;bottom:calc(var(--u)*9.6);width:calc(var(--u)*27);height:calc(var(--u)*3.4);margin-left:calc(var(--u)*-13.5);border-radius:50%;background:radial-gradient(closest-side,rgba(70,36,14,.5),rgba(70,36,14,0));pointer-events:none}
+.cfoot{opacity:0}
+/* the panel with the names */
+.cpanel{position:absolute;z-index:4;left:50%;top:calc(var(--u)*20);width:min(80%,330px);transform:translateX(-50%);padding:18px 14px 20px;text-align:center;background:linear-gradient(#fdf7e6,#f6e9c8);border:2px solid var(--gold);border-radius:10px;outline:6px solid rgba(60,22,10,.2);transition:opacity .4s ease}
+.cpanel::before{content:"";position:absolute;inset:5px;border:1px solid rgba(200,150,46,.7);border-radius:6px;pointer-events:none}
+.cpanel .te{font-size:25px;color:var(--kumkum)}
+.cpanel .cn{margin-top:4px;font-size:clamp(31px,9.4vw,40px);line-height:1.15;color:var(--deep)}
+.cpanel .cn span{color:var(--gold);font-size:.8em;margin:0 .12em}
+.cpanel .cr{display:block;width:74px;height:9px;margin:11px auto 9px;background:radial-gradient(circle,var(--turmeric) 3.2px,transparent 3.8px) 0 0/18.5px 9px}
+.cpanel .cd{font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--ink);line-height:1.4}
+.cpanel .cc{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);line-height:1.5}
+html.opening .cpanel{opacity:0}
+.cbot{position:absolute;z-index:5;left:0;right:0;bottom:max(46px,calc(env(safe-area-inset-bottom) + 40px));display:flex;justify-content:center;transition:opacity .4s ease}
+html.opening .cbot{opacity:0;pointer-events:none}
+#open-invite,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 30px;border-radius:99px;border:2px solid var(--gold2);cursor:pointer;text-decoration:none;font:600 18px/1.2 'Mukta',Arial,sans-serif;letter-spacing:.03em;color:#fff6dc;background:linear-gradient(#b3232a,#84141b);position:relative;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+#open-invite:active,.btn:active{transform:scale(.96)}
+#open-invite::after{content:"";position:absolute;inset:-7px;border-radius:99px;border:2px solid #fff3c4;opacity:0;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.94);opacity:.9}100%{transform:scale(1.16);opacity:0}}
+.btn.gold{color:var(--deep);background:linear-gradient(#f6dc8e,#dba935);border-color:#a8771c}
+/* marigold petals drifting down; jasmine buds that fall when the strings are parted */
+.pet,.buds{position:absolute;z-index:3;inset:0;pointer-events:none;overflow:hidden}
+.pet b{position:absolute;top:-4%;width:9px;height:13px;border-radius:60% 40% 60% 40%/70% 60% 40% 30%;background:linear-gradient(140deg,#ffbf3a,#ef7d12);opacity:0;animation:pet 11s linear infinite}
+@keyframes pet{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:.95}85%{opacity:.9}100%{transform:translate3d(34px,108vh,0) rotate(300deg);opacity:0}}
+html.opening .pet{opacity:0;transition:opacity .5s}
+.buds b{position:absolute;top:6%;width:8px;height:15px;border-radius:50% 50% 50% 50%/34% 34% 66% 66%;background:linear-gradient(120deg,#fffdf2,#efe6c4 70%,#cfd3a0);opacity:0}
+html.opening .buds b{animation:bud 2.1s cubic-bezier(.4,0,.8,.7) var(--d,0s) both}
+@keyframes bud{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translate3d(var(--x,20px),82vh,0) rotate(var(--t,240deg));opacity:0}}
+@media (min-width:700px){
+ #cover{background:#8a3c24;background-image:linear-gradient(rgba(60,18,10,.72),rgba(40,12,8,.86)),url(muggu.webp);background-size:auto,520px 520px;background-position:0 0,center}
+ .cst{box-shadow:0 0 0 3px #c8962e,0 0 60px rgba(0,0,0,.55)}
+}
+
+/* ambient loops only run where they can be seen */
+html.away *{animation-play-state:paused!important}
+html.js:not(.opened) main *,html.opened #cover *,html.opened #open-invite::after,.sec.off *{animation-play-state:paused!important}
+
+/* ---------- PAGE ---------- */
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;background:var(--ivory);box-shadow:0 0 0 3px #c8962e,0 0 70px rgba(0,0,0,.6);outline:none}
+.sec{position:relative;padding:62px 22px 58px;text-align:center;overflow:hidden}
+h2{font:400 31px/1.2 'Marcellus',Georgia,serif;color:var(--kumkum);position:relative;z-index:2}
+.kick{font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#96691a;margin-bottom:6px;position:relative;z-index:2}
+.dots{display:block;width:92px;height:10px;margin:12px auto 24px;background:radial-gradient(circle,var(--turmeric) 3.4px,transparent 4px) 0 0/23px 10px;position:relative;z-index:2}
+.dots::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:1px;margin-left:-75px;background:linear-gradient(90deg,transparent,rgba(200,150,46,.8) 18%,transparent 19%,transparent 81%,rgba(200,150,46,.8) 82%,transparent)}
+.toran{display:block;width:calc(100% + 44px);max-width:none;margin:-62px -22px 10px;height:auto;position:relative;z-index:1}
+
+/* first screen inside */
+.hero{padding:0;background:var(--deep)}
+.hstage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#d9c9a0}
+.hall{position:absolute;inset:0;pointer-events:none}
+.hcur{z-index:3}
+.htop{position:relative;z-index:2;padding:calc(var(--u)*10.2) 52px 74px;text-align:center;background:linear-gradient(rgba(253,246,228,.97) 0,rgba(253,246,228,.93) calc(100% - 92px),rgba(253,246,228,.6) calc(100% - 44px),rgba(253,246,228,0))}
+.htop .te{font-size:23px;color:var(--kumkum)}
+.htop .inv{max-width:29ch;margin:1px auto 0;font-size:16px;line-height:1.38;color:var(--ink)}
+@media (max-width:350px){.htop{padding-left:46px;padding-right:46px}.htop .inv{font-size:15px}.htop .te{font-size:21px}}
+h1{margin-top:6px;font:400 clamp(31px,9.2vw,41px)/1.15 'Marcellus',Georgia,serif;color:var(--deep);white-space:nowrap}
+h1 span{color:var(--gold);font-size:.8em;margin:0 .12em}
+.js .rise{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*.14s + .2s)}
+html.opened .rise{opacity:1;transform:none}
+.hinfo{position:relative;z-index:2;padding:26px 22px 34px;text-align:center;color:#fbf0d2;border-top:3px solid var(--gold);background:linear-gradient(#8f1920,#5e0f16)}
+.hinfo::before{content:"";position:absolute;left:0;right:0;top:5px;height:10px;background:radial-gradient(circle,var(--gold2) 2.2px,transparent 2.8px) 0 0/15px 10px;opacity:.75}
+.hinfo .dt{font:400 25px/1.25 'Marcellus',Georgia,serif;color:#fff3cf;margin-top:6px}
+.hinfo .tm{font-size:18px;font-weight:600;letter-spacing:.06em;color:var(--gold2);margin-top:4px}
+.hinfo .ct{font-size:16px;letter-spacing:.24em;text-transform:uppercase;margin-top:2px}
+.fam{display:grid;gap:14px;margin:22px auto 0;max-width:360px;padding-top:20px;border-top:1px solid rgba(243,216,134,.4)}
+.fam p{font-size:16px;line-height:1.45;color:#f6e3bb}
+.fam b{display:block;font:400 21px/1.3 'Marcellus',Georgia,serif;color:#fff3cf}
+
+/* reveal scenes */
+.js .rv{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.up{transform:translateY(28px)}
+.js .rv.sl{transform:translateX(-40px)}
+.js .rv.sr{transform:translateX(40px)}
+.js .rv.zoom{transform:scale(.88)}
+.js .rv.in{opacity:1;transform:none}
+
+/* countdown on the muggu floor */
+#when{background:var(--floor);color:#fff3dc;padding-top:54px}
+#when h2{color:#fff3dc}
+#when .kick{color:#ffdf9a}
+.mug{display:block;width:calc(100% + 44px);max-width:none;margin:0 -22px;height:auto;aspect-ratio:1;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 84%,transparent)}
+#countdown{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:-34px auto 26px}
+.tile{padding:14px 2px 11px;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(#fdf6e3,#f3e3bd);display:flex;flex-direction:column;align-items:center}
+.tile b{font:600 33px/1.15 'Mukta',Arial,sans-serif;color:var(--kumkum);font-variant-numeric:tabular-nums}
+.tile span{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.married{display:none;position:relative;z-index:2;max-width:26ch;margin:-20px auto 26px;padding:18px 16px;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(#fdf6e3,#f3e3bd);font:400 21px/1.4 'Marcellus',Georgia,serif;color:var(--kumkum)}
+#countdown.done{display:none}
+#countdown.done+.married{display:block}
+
+/* story on ivory silk */
+#story{background:#f6ecd2;background-image:linear-gradient(90deg,rgba(251,244,226,.9),rgba(251,244,226,.84) 58%,rgba(251,244,226,.3)),url(silk.webp);background-size:auto,cover;background-position:0 0,right top}
+.story{position:relative;display:grid;gap:16px;max-width:390px;margin:0 auto;text-align:left}
+.story::before{content:"";position:absolute;left:34px;top:30px;bottom:30px;width:10px;margin-left:-5px;background:radial-gradient(circle,#fffdf2 2.6px,rgba(207,180,110,.9) 3.2px,transparent 3.8px) 0 0/10px 13px}
+.mom{position:relative;display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:start}
+.yr{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;font:400 19px/1 'Marcellus',Georgia,serif;color:#fff6dc;background:radial-gradient(circle at 50% 50%,#f2b632 0 38%,#e58a14 39% 62%,#c9650d 63%);border:2px solid #fff3c4}
+.mom>div{padding:13px 15px 14px;border-radius:10px;background:rgba(255,251,240,.95);border:1px solid rgba(200,150,46,.65)}
+.mom .pl{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#96691a}
+.mom h3{font:400 22px/1.25 'Marcellus',Georgia,serif;color:var(--kumkum);margin:1px 0 4px}
+.mom p{font-size:16.5px;line-height:1.5}
+
+/* events on banana-leaf green */
+#events{background:linear-gradient(#1d4028,#14301d);color:#fbf0d2;padding-top:44px}
+#events h2{color:#fff3cf}
+#events .kick{color:var(--gold2)}
+.plate{display:block;width:210px;height:auto;margin:0 auto 12px}
+.evlist{display:grid;gap:18px;max-width:392px;margin:0 auto;text-align:left}
+.ev{position:relative;display:grid;grid-template-columns:78px 1fr;border:2px solid var(--gold);border-radius:10px;overflow:hidden;color:var(--ink);background:#f8eed6;background-image:linear-gradient(rgba(253,247,232,.86),rgba(250,240,214,.9)),url(silk.webp);background-size:auto,230% auto;background-position:0 0,0 30%}
+.evdate{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 4px;text-align:center;color:#fff3cf;background:linear-gradient(#a81f26,#7a1219);border-right:2px solid var(--gold)}
+.evdate b{font:400 38px/1 'Marcellus',Georgia,serif}
+.evdate span{font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.3}
+.evdate em{font-style:normal;font-size:15px;color:var(--gold2);line-height:1.3}
+.evbody{padding:15px 15px 16px}
+.evbody h3{font:400 23px/1.2 'Marcellus',Georgia,serif;color:var(--kumkum)}
+.evbody .d{font-size:16.5px;line-height:1.5;margin-top:5px}
+.evmeta{list-style:none;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(150,105,26,.6);font-size:16px;line-height:1.45}
+.evmeta b{font-weight:600;color:var(--deep)}
+.ev.main{grid-template-columns:78px 1fr;border-color:var(--gold2)}
+.ev.main .evpic{grid-column:1/-1;display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 46%;border-bottom:2px solid var(--gold)}
+.ev .star{display:inline-block;margin-bottom:5px;padding:2px 10px;border-radius:99px;font-size:13.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);background:linear-gradient(#f6dc8e,#e2b443)}
+
+/* venue by the river */
+#venue{background:var(--ivory);padding-top:0}
+.vpic{position:relative;margin:0 -22px 0;height:300px;overflow:hidden}
+.vpic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.vpic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(rgba(251,243,223,0),var(--ivory))}
+#venue .kick{margin-top:-6px}
+.addr{max-width:28ch;margin:0 auto 20px;font-size:17px;line-height:1.5}
+.notes{display:grid;gap:12px;max-width:392px;margin:30px auto 0;text-align:left}
+.note{padding:14px 16px 15px 18px;border-radius:10px;background:#fffaf0;border:1px solid rgba(200,150,46,.7);border-left:6px solid var(--leaf)}
+.note:nth-child(2){border-left-color:var(--turmeric)}
+.note:nth-child(3){border-left-color:var(--kumkum)}
+.note:nth-child(4){border-left-color:#c9650d}
+.note h3{font:400 20px/1.25 'Marcellus',Georgia,serif;color:var(--kumkum)}
+.note p{font-size:16.5px;line-height:1.5;margin-top:2px}
+
+/* rsvp */
+#rsvp{background:linear-gradient(#8f1920,#5e0f16);color:#fbf0d2}
+#rsvp h2{color:#fff3cf}
+#rsvp .kick{color:var(--gold2)}
+form,.thanks{max-width:372px;margin:0 auto;padding:22px 18px 20px;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(#fdf7e6,#f6e9c8);color:var(--ink);text-align:left}
+form{display:grid;gap:15px}
+label,.q{display:block;font-size:16px;font-weight:600;color:var(--deep);line-height:1.4}
+input[type=text],select,textarea{display:block;width:100%;margin-top:5px;min-height:50px;padding:10px 14px;font:400 17px/1.4 'Mukta',Arial,sans-serif;color:var(--ink);background:#fffdf6;border:2px solid #c9a35a;border-radius:8px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#8a5a12 50%),linear-gradient(135deg,#8a5a12 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+textarea{min-height:92px;resize:vertical}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:5px}
+.choice label{position:relative;margin:0}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 8px;border:2px solid #c9a35a;border-radius:8px;background:#fffdf6;font-weight:600;font-size:16px;line-height:1.3;transition:background .2s,border-color .2s}
+.choice input:checked+span{background:linear-gradient(#f6dc8e,#e2b443);border-color:#8a5a12;color:var(--deep)}
+.choice input:focus-visible+span{outline:3px solid var(--turmeric);outline-offset:2px}
+.err{min-height:1.4em;font-size:15px;color:#a3201e;font-weight:600}
+.fine{font-size:15px;color:var(--soft);text-align:center}
+form .btn{width:100%}
+.thanks{display:none;text-align:center;padding:28px 18px}
+.thanks p:first-child{font:400 23px/1.35 'Marcellus',Georgia,serif;color:var(--kumkum);margin-bottom:10px}
+#rsvp.sent form{display:none}
+#rsvp.sent .thanks{display:block}
+
+/* closing on the river */
+.close{padding:0;background:#3a2a2a;color:var(--ink)}
+.endart{display:block;width:100%;height:auto;aspect-ratio:860/1529}
+.endtxt{position:absolute;left:0;right:0;top:0;padding:54px 26px 80px;background:linear-gradient(rgba(253,240,232,.9),rgba(253,240,232,.82) 62%,rgba(253,240,232,0))}
+.endtxt p{font:400 27px/1.3 'Marcellus',Georgia,serif;color:var(--deep);max-width:15ch;margin:0 auto 20px}
+#made-by{position:absolute;left:0;right:0;bottom:0;padding:70px 8px max(58px,calc(env(safe-area-inset-bottom) + 50px));font-size:16px;line-height:1.4;color:#f6e7c8;background:linear-gradient(rgba(30,16,12,0),rgba(30,16,12,.82) 46%)}
+#made-by a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--gold2)}
+
+@media (min-width:1000px){body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .js .rv,.js .rise{opacity:1!important;transform:none!important}
+ .cbg img{transform:none}
+ .pet,.buds{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================== COVER ======================== -->
+<div id="cover" role="dialog" aria-label="Wedding invitation cover">
+ <div class="cst">
+  <div class="cbg" aria-hidden="true"><img id="cbgimg" src="canopy.webp" alt="" width="860" height="1529" decoding="async"></div>
+  <div class="cshade" aria-hidden="true"></div>
+  <i class="cfoot" aria-hidden="true"></i>
+  <img class="ccouple" src="couple.webp" alt="" width="478" height="780" decoding="async" aria-hidden="true">
+  <div class="curw" aria-hidden="true"><div class="curp"><div class="strs" data-strings></div><img class="rod" src="rod.webp" alt="" width="960" height="133" decoding="async"></div></div>
+  <div class="pet" aria-hidden="true"></div>
+  <div class="buds" aria-hidden="true"></div>
+  <div class="cpanel">
+   <p class="te" lang="te">శుభ వివాహం</p>
+   <p class="cn dsp">Harika <span>&amp;</span> Tarun</p>
+   <i class="cr" aria-hidden="true"></i>
+   <p class="cd">Friday, 20 August 2027</p>
+   <p class="cc">Vijayawada</p>
+  </div>
+  <div class="cbot"><button id="open-invite" type="button">Part the flowers</button></div>
+ </div>
+</div>
+
+<div id="sample-tag">Sample invite · made-up couple</div>
+
+<main id="invite" tabindex="-1">
+
+<!-- FIRST SCREEN: under the pandiri -->
+<header class="sec hero" id="hero">
+ <div class="hstage">
+  <div class="hall" aria-hidden="true"><img src="canopy.webp" alt="" width="860" height="1529" decoding="async"></div>
+  <i class="hfoot" aria-hidden="true"></i>
+  <img class="hcouple" src="couple.webp" alt="A painted bride in red and gold silk and a groom in white silk, each holding a flower garland, under the wedding canopy" width="478" height="780" decoding="async">
+  <div class="curw hcur" aria-hidden="true"><div class="curp"><div class="strs" data-strings></div><img class="rod" src="rod.webp" alt="" width="960" height="133" decoding="async"></div></div>
+  <div class="htop">
+   <p class="te" lang="te">శుభ వివాహం</p>
+   <p class="inv rise" style="--i:0">With the blessings of our elders, we request the pleasure of your company at the wedding of</p>
+   <h1 class="rise" style="--i:1" aria-label="Harika and Tarun">Harika <span>&amp;</span> Tarun</h1>
+  </div>
+ </div>
+ <div class="hinfo">
+  <p class="dt">Friday, 20 August 2027</p>
+  <p class="tm">Sumuhurtham 9:42 AM</p>
+  <p class="ct">Vijayawada</p>
+  <div class="fam">
+   <p><b>Harika</b>Daughter of Smt. Padmavathi and Sri Venkata Rao Chalasani</p>
+   <p><b>Tarun</b>Son of Smt. Lakshmi and Sri Srinivas Kondapalli</p>
+  </div>
+ </div>
+</header>
+
+<!-- COUNTDOWN -->
+<section class="sec" id="when">
+ <p class="kick rv up">Counting the days</p>
+ <h2 class="rv up">Until the sumuhurtham</h2>
+ <img class="mug" src="muggu.webp" alt="A white rice-flour muggu drawn on a red floor, with a lotus at its centre" width="760" height="760" loading="lazy" decoding="async">
+ <div id="countdown" class="rv up" aria-live="off">
+  <div class="tile"><b data-unit="days">00</b><span>Days</span></div>
+  <div class="tile"><b data-unit="hours">00</b><span>Hours</span></div>
+  <div class="tile"><b data-unit="minutes">00</b><span>Min</span></div>
+  <div class="tile"><b data-unit="seconds">00</b><span>Sec</span></div>
+ </div>
+ <p class="married">The talambralu have been poured and we are married. Thank you for your blessings.</p>
+ <a id="add-to-calendar" class="btn gold rv up" download="harika-tarun-wedding.ics" href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2FThe%20Extra%20Hands%2F%2FInvite%2F%2FEN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Aharika-tarun-pelli%40theextrahands%0D%0ADTSTAMP%3A20261215T000000Z%0D%0ADTSTART%3A20270820T041200Z%0D%0ADTEND%3A20270820T073000Z%0D%0ASUMMARY%3AHarika%20%26%20Tarun%20wedding%20(Pelli)%0D%0ALOCATION%3AKrishnaveni%20Thota%5C%2C%20River%20Bund%20Road%5C%2C%20Vijayawada%5C%2C%20Andhra%20Pradesh%20520010%0D%0ADESCRIPTION%3ASumuhurtham%20at%209%3A42%20AM%20IST.%20Sample%20invite.%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A">Add to calendar</a>
+</section>
+
+<!-- STORY -->
+<section class="sec" id="story">
+ <img class="toran" src="fringe.webp" alt="" width="800" height="299" loading="lazy" decoding="async">
+ <p class="kick rv up">Our story</p>
+ <h2 class="rv up">How we got here</h2>
+ <i class="dots" aria-hidden="true"></i>
+ <div class="story">
+  <article class="mom rv sl"><span class="yr">2018</span><div><p class="pl">Vijayawada</p><h3>The bus pass</h3><p>Same college bus, same stop. It took him a full semester to say hello.</p></div></article>
+  <article class="mom rv sr"><span class="yr">2021</span><div><p class="pl">Hyderabad</p><h3>Two jobs, one city</h3><p>Weekday dosas at the same cart in Madhapur, every Thursday.</p></div></article>
+  <article class="mom rv sl"><span class="yr">2026</span><div><p class="pl">On the Krishna</p><h3>The boat ride</h3><p>He asked on the evening ferry. She said yes before it reached the far bank.</p></div></article>
+  <article class="mom rv sr"><span class="yr">2027</span><div><h3>Under the pandiri</h3><p>Both families are putting up the canopy, and we want you under it with us.</p></div></article>
+ </div>
+</section>
+
+<!-- EVENTS -->
+<section class="sec" id="events">
+ <img class="plate rv zoom" src="plate.webp" alt="A brass plate with a coconut, betel leaves, bananas and jasmine" width="560" height="440" loading="lazy" decoding="async">
+ <p class="kick rv up">18 to 21 August 2027</p>
+ <h2 class="rv up">The celebrations</h2>
+ <i class="dots" aria-hidden="true"></i>
+ <div class="evlist">
+  <article class="ev rv up">
+   <div class="evdate"><b>18</b><span>Aug</span><em>Wed</em></div>
+   <div class="evbody"><h3>Pellikuthuru</h3><p class="d">Turmeric, bangles and blessings for the bride. Family and close friends.</p>
+    <ul class="evmeta"><li><b>Wednesday, 18 August 2027</b></li><li>9:00 AM &middot; At the bride's home, Patamata</li></ul></div>
+  </article>
+  <article class="ev rv up">
+   <div class="evdate"><b>19</b><span>Aug</span><em>Thu</em></div>
+   <div class="evbody"><h3>Sangeet evening</h3><p class="d">Songs, dances and dinner.</p>
+    <ul class="evmeta"><li><b>Thursday, 19 August 2027</b></li><li>6:30 PM &middot; The lawn, Krishnaveni Thota</li></ul></div>
+  </article>
+  <article class="ev rv up">
+   <div class="evdate"><b>20</b><span>Aug</span><em>Fri</em></div>
+   <div class="evbody"><h3>Snathakam and Kashi Yatra</h3><p class="d">The groom sets off for Kashi. The bride's brother brings him back.</p>
+    <ul class="evmeta"><li><b>Friday, 20 August 2027</b></li><li>7:00 AM &middot; The pandiri, Krishnaveni Thota</li></ul></div>
+  </article>
+  <article class="ev main rv up">
+   <img class="evpic" src="talambralu.webp" alt="Painted hands of the bride and groom pouring yellow rice and pearls, the talambralu" width="800" height="800" loading="lazy" decoding="async">
+   <div class="evdate"><b>20</b><span>Aug</span><em>Fri</em></div>
+   <div class="evbody"><span class="star">The wedding</span><h3>Pelli</h3><p class="d">Jeelakarra bellam at the muhurtham, then the mangalasutram and the talambralu. Lunch follows on banana leaves.</p>
+    <ul class="evmeta"><li><b>Friday, 20 August 2027</b></li><li>Sumuhurtham 9:42 AM &middot; The pandiri, Krishnaveni Thota</li></ul></div>
+  </article>
+  <article class="ev rv up">
+   <div class="evdate"><b>21</b><span>Aug</span><em>Sat</em></div>
+   <div class="evbody"><h3>Reception</h3><p class="d">Come and bless the couple. Dinner is served.</p>
+    <ul class="evmeta"><li><b>Saturday, 21 August 2027</b></li><li>7:00 PM &middot; The riverside hall, Krishnaveni Thota</li></ul></div>
+  </article>
+ </div>
+</section>
+
+<!-- VENUE -->
+<section class="sec" id="venue">
+ <div class="vpic"><img src="river.webp" alt="A painted river at dawn with boats, palms and a temple on a hill" width="860" height="1529" loading="lazy" decoding="async"></div>
+ <p class="kick rv up">The venue</p>
+ <h2 class="rv up">Krishnaveni Thota</h2>
+ <i class="dots" aria-hidden="true"></i>
+ <p class="addr rv up">River Bund Road, Vijayawada, Andhra Pradesh 520010</p>
+ <a id="map-link" class="btn rv up" href="https://www.google.com/maps/search/?api=1&amp;query=Krishnaveni+Thota%2C+River+Bund+Road%2C+Vijayawada" target="_blank" rel="noopener">Open in Maps</a>
+ <div class="notes">
+  <div class="note rv up"><h3>What to wear</h3><p>Pattu sarees, pancha or kurta. Bright colours are welcome.</p></div>
+  <div class="note rv up"><h3>Getting there</h3><p>Vijayawada Junction is 20 minutes away, Gannavaram airport about 45. Parking is inside the main gate.</p></div>
+  <div class="note rv up"><h3>Where to stay</h3><p>Rooms are held at two hotels on Bandar Road until 5 August 2027. Mention Harika and Tarun.</p></div>
+  <div class="note rv up"><h3>Gifts</h3><p>Your blessings are the gift. Please, no bouquets.</p></div>
+ </div>
+</section>
+
+<!-- RSVP -->
+<section class="sec" id="rsvp">
+ <img class="toran" src="fringe.webp" alt="" width="800" height="299" loading="lazy" decoding="async">
+ <p class="kick rv up">Reply by 1 August 2027</p>
+ <h2 class="rv up">Will you join us?</h2>
+ <i class="dots" aria-hidden="true"></i>
+ <form class="rv up" novalidate>
+  <label for="r-name">Your name
+   <input id="r-name" name="name" type="text" autocomplete="name" required></label>
+  <label for="r-guests">Number of guests
+   <select id="r-guests" name="guests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+  <div role="radiogroup" aria-labelledby="r-q"><p class="q" id="r-q">Will you attend?</p>
+   <div class="choice">
+    <label><input type="radio" name="att" value="yes"><span>Yes, I will be there</span></label>
+    <label><input type="radio" name="att" value="no"><span>Sorry, I cannot</span></label>
+   </div></div>
+  <label for="r-msg">A message (optional)
+   <textarea id="r-msg" name="msg" rows="3"></textarea></label>
+  <p class="err" id="r-err" role="alert"></p>
+  <button class="btn" type="submit">Send reply</button>
+  <p class="fine">Sample invite: replies are not sent.</p>
+ </form>
+ <div class="thanks" role="status">
+  <p>Thank you. We will see you under the pandiri.</p>
+  <p class="fine">Sample invite: replies are not sent.</p>
+ </div>
+</section>
+
+<!-- CLOSING -->
+<section class="sec close" id="closing">
+ <img class="endart" src="river.webp" alt="" width="860" height="1529" loading="lazy" decoding="async">
+ <div class="endtxt">
+  <p class="rv up">With love, Harika, Tarun and our families.</p>
+  <a id="share-whatsapp" class="btn rv up" href="https://wa.me/?text=You%20are%20invited%20to%20the%20wedding%20of%20Harika%20and%20Tarun%2C%2020%20August%202027%2C%20Vijayawada.%20https%3A%2F%2Ftheextrahands.github.io%2Finvites%2Fpandiri%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
+ </div>
+ <footer id="made-by">Made by <a href="../../">The Extra Hands</a></footer>
+</section>
+
+</main>
+
+<script>
+(function(){
+var H=document.documentElement,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+
+/* ---- the flower strings: where each string sits in the picture (percent of its width) ---- */
+var C=[0,7.1,14.11,21.21,28.48,35.76,42.86,49.96,57.14,64.15,71.25,78.44,85.63,92.81,100],N=14;
+var boxes=$$('[data-strings]');
+boxes.forEach(function(box){
+ var h='';
+ for(var i=0;i<N;i++){var w=C[i+1]-C[i];
+  h+='<i style="left:'+C[i]+'%;width:'+w.toFixed(2)+'%;background-size:'+(10000/w).toFixed(1)+'% 100%;background-position:'+(C[i]/(100-w)*100).toFixed(2)+'% 0;--hd:'+(4.2+rnd()*2.6).toFixed(1)+'s;--hl:-'+(rnd()*5).toFixed(1)+'s"></i>';}
+ box.innerHTML=h;
+});
+/* when parted, the strings of each half gather at their edge of the screen and hang there */
+function layout(){
+ boxes.forEach(function(box){
+  var st=box.closest('.cst,.hstage'),S=st.clientWidth,bw=box.offsetWidth,x0=(S-bw)/2,k=box.children;
+  if(!bw)return;
+  for(var i=0;i<N;i++){
+   var left=i<N/2,n=left?i:N-1-i,cx=x0+(C[i]+C[i+1])/200*bw,to=left?(-9+n*5.5):(S+9-n*5.5),tx=to-cx,sg=left?-1:1;
+   k[i].style.setProperty('--tx',tx.toFixed(1)+'px');
+   k[i].style.setProperty('--a',(sg*(5+n*2.4)).toFixed(1)+'deg');
+   k[i].style.setProperty('--r',(-sg*(.8+n*.32)).toFixed(2)+'deg');
+   k[i].style.setProperty('--dl',((N/2-1-n)*.055).toFixed(3)+'s');
+  }
+ });
+}
+layout();
+var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(layout,150);});
+
+/* ---- cover ---- */
+var cover=$('#cover'),opening=false,aim=function(){};
+(function(){
+ /* the cover shows its strings only when the painted pictures have decoded (or 1.8 s at most) */
+ var left=3,done=false;
+ function go(){if(done)return;done=true;layout();requestAnimationFrame(function(){requestAnimationFrame(function(){cover.classList.add('ready');$('.strs',cover).classList.add('on');});});}
+ function ok(){if(--left<=0)go();}
+ var s=new Image();s.src='strings.webp';
+ [$('#cbgimg'),$('.rod',cover),s].forEach(function(im){
+  if(im.complete&&im.naturalWidth){(im.decode?im.decode():Promise.resolve()).then(ok,ok);}else{im.addEventListener('load',ok);im.addEventListener('error',ok);}});
+ setTimeout(go,1800);
+ var p='',b='',i;
+ for(i=0;i<7;i++){p+='<b style="left:'+(6+rnd()*86).toFixed(1)+'%;animation-duration:'+(9+rnd()*6).toFixed(1)+'s;animation-delay:-'+(rnd()*14).toFixed(1)+'s"></b>';}
+ for(i=0;i<16;i++){b+='<b style="left:'+(4+rnd()*92).toFixed(1)+'%;top:'+(4+rnd()*30).toFixed(1)+'%;--x:'+(rnd()*70-35).toFixed(0)+'px;--t:'+(160+rnd()*260).toFixed(0)+'deg;--d:'+(.15+rnd()*.9).toFixed(2)+'s"></b>';}
+ $('.pet',cover).innerHTML=p;$('.buds',cover).innerHTML=b;
+ if(reduce)return;
+ /* touch signature: the scene and the curtain shift against each other as a finger moves */
+ var L=[[$('.cbg',cover),-8,-5],[$('.curp',cover),9,3]];
+ var tx=0,ty=0,cx=0,cy=0,raf=0;
+ function frame(){raf=0;cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;
+  for(var i=0;i<L.length;i++){L[i][0].style.transform='translate3d('+(cx*L[i][1]).toFixed(2)+'px,'+(cy*L[i][2]).toFixed(2)+'px,0)';}
+  if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004&&!H.classList.contains('opened'))raf=requestAnimationFrame(frame);}
+ aim=function(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(frame);};
+ cover.addEventListener('pointermove',function(e){if(!opening)aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);},{passive:true});
+ cover.addEventListener('pointerleave',function(){aim(0,0);});
+})();
+
+/* ---- opening: the strings swing aside, buds fall, the couple is seen under the canopy ---- */
+function open(){
+ if(opening)return;opening=true;
+ layout();aim(0,0);
+ H.classList.add('opening');
+ setTimeout(function(){
+  H.classList.add('opened');cover.setAttribute('aria-hidden','true');
+  try{$('#invite').focus({preventScroll:true});}catch(e){}
+ },reduce?0:2900);
+}
+$('#open-invite').addEventListener('click',function(e){e.stopPropagation();open();});
+cover.addEventListener('click',function(){open();});
+
+/* ---- scroll scenes ---- */
+function show(el){el.classList.add('in');}
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ $$('.rv').forEach(function(e){io.observe(e);});
+ /* pause the ambient loops of sections that are off screen */
+ var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'60px 0px'});
+ $$('.sec').forEach(function(e){vo.observe(e);});
+}else{$$('.rv').forEach(show);}
+
+/* ---- countdown to the sumuhurtham, 9:42 AM IST on 20 August 2027; after it, a thank-you line ---- */
+var T=Date.UTC(2027,7,20,4,12,0);
+var cd=$('#countdown'),U={};['days','hours','minutes','seconds'].forEach(function(k){U[k]=$('[data-unit="'+k+'"]',cd);});
+function p2(n){return (n<10?'0':'')+n}
+function tick(){
+ var d=T-Date.now();
+ if(d<=0){cd.classList.add('done');return false;}
+ var s=Math.floor(d/1000);
+ U.days.textContent=p2(Math.floor(s/86400));U.hours.textContent=p2(Math.floor(s%86400/3600));U.minutes.textContent=p2(Math.floor(s%3600/60));U.seconds.textContent=p2(s%60);
+ return true;
+}
+tick();
+var timer=setInterval(function(){if(document.hidden)return;if(!tick())clearInterval(timer);},1000);
+document.addEventListener('visibilitychange',function(){H.classList.toggle('away',document.hidden);if(!document.hidden)tick();});
+
+/* ---- calendar: the link already holds the event; a file link works better on phones ---- */
+(function(){
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Extra Hands//Invite//EN','BEGIN:VEVENT','UID:harika-tarun-pelli@theextrahands','DTSTAMP:20261215T000000Z','DTSTART:20270820T041200Z','DTEND:20270820T073000Z','SUMMARY:Harika & Tarun wedding (Pelli)','LOCATION:Krishnaveni Thota\\, River Bund Road\\, Vijayawada\\, Andhra Pradesh 520010','DESCRIPTION:Sumuhurtham at 9:42 AM IST. Sample invite.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{$('#add-to-calendar').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));}catch(e){}
+})();
+
+/* ---- share: the page's own address when it is on the web ---- */
+(function(){
+ if(!/^https?:/.test(location.protocol))return;
+ $('#share-whatsapp').href='https://wa.me/?text='+encodeURIComponent('You are invited to the wedding of Harika and Tarun, 20 August 2027, Vijayawada. '+location.href.split('#')[0]);
+})();
+
+/* ---- rsvp: nothing is sent ---- */
+(function(){
+ var sec=$('#rsvp'),f=$('form',sec),err=$('#r-err');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!f.name.value.trim()){err.textContent='Please add your name.';f.name.focus();return;}
+  if(!f.att.value){err.textContent='Please choose yes or no.';return;}
+  err.textContent='';
+  sec.classList.add('sent');
+  sec.scrollIntoView({block:'start'});
+ });
+})();
+})();
+</script>
+</body>
+</html>
