@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js');</script>
 <title>Meenakshi &amp; Sundar | Wedding invitation, Kumbakonam</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meenakshi &amp; Sundar | Wedding invitation, Kumbakonam">
+<meta property="og:description" content="Sample wedding invitation: temple doors open on the wedding of Meenakshi and Sundar, Kumbakonam, 24 January 2027.">
+<meta property="og:image" content="https://theextrahands.github.io/invites/thumbs/gopuram.jpg">
+<meta property="og:url" content="https://theextrahands.github.io/invites/gopuram/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e1a3a">
@@ -86,6 +91,10 @@ html.opening .cbot,html.opening .ctop{opacity:0}
 .stage .lamp.l{left:1%}
 .stage .lamp.r{right:1%}
 html.away *{animation-play-state:paused!important}
+/* ambient loops only run where they can be seen: not under the cover, not in the hidden cover, not in off-screen sections */
+html.js:not(.opened) main *,html.opened #cover *,html.opened #open-invite::after,.sec.off *{animation-play-state:paused!important}
+/* the sky and window flicker holds still while the gateway zooms, so the zoom is not repainted every frame */
+html.opening .tw,html.opening .win,html.opening #open-invite::after{animation-play-state:paused!important}
 .side{display:none}
 @media (min-width:1000px){
  .side{display:block;position:fixed;z-index:3;bottom:6vh;width:96px;height:224px;margin:0}
@@ -103,8 +112,7 @@ main{position:relative;z-index:2;max-width:480px;margin:0 auto;background:var(--
 .sec::after{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:radial-gradient(60% 55% at 50% 22%,rgba(255,170,70,.3),rgba(255,170,70,0));opacity:0;transition:opacity .9s;pointer-events:none}
 .sec.warm::after{opacity:1}
 .thoranam{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:1}
-.thoranam svg{display:block;width:100%;height:auto}
-.thoranam .sw{transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.thoranam svg{display:block;width:100%;height:auto;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
 h2{margin:6px 0 4px;line-height:1.3;position:relative;z-index:2}
 h2 .ta{display:block;font-size:28px;font-weight:700;color:var(--maroon)}
@@ -137,7 +145,7 @@ h1 .amp{font:600 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--gold);mar
 .scrollhint{position:relative;z-index:2;margin-top:6px;font-size:15px;color:#d9c08a;text-align:center}
 .js .rise{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*.13s + .15s)}
 html.opened .rise{opacity:1;transform:none}
-.hero .arch>svg .glowp{transform-origin:50% 100%;animation:breath 5s ease-in-out infinite alternate}
+.hero .arch>svg.glowsvg{animation:breath 5s ease-in-out infinite alternate}
 @keyframes breath{from{opacity:.7}to{opacity:1}}
 
 /* reveal scenes */
@@ -385,8 +393,8 @@ textarea{min-height:92px;resize:vertical}
  <div class="stars" aria-hidden="true"></div>
  <div class="thoranam" aria-hidden="true"></div>
  <div class="arch">
+  <svg class="glowsvg" viewBox="0 0 320 580" aria-hidden="true"><path class="glowp" d="M12 580 V190 A148 148 0 0 1 308 190 V580Z" fill="url(#archglow)"/></svg>
   <svg viewBox="0 0 320 580" aria-hidden="true">
-   <path class="glowp" d="M12 580 V190 A148 148 0 0 1 308 190 V580Z" fill="url(#archglow)"/>
    <path d="M12 580 V190 A148 148 0 0 1 308 190 V580" fill="none" stroke="#d9a441" stroke-width="3"/>
    <path d="M26 580 V192 A134 134 0 0 1 294 192 V580" fill="none" stroke="#f2d37e" stroke-width="4" stroke-dasharray="0 10" stroke-linecap="round" opacity=".9"/>
    <path d="M40 580 V194 A120 120 0 0 1 280 194 V580" fill="none" stroke="#b8862b" stroke-width="1.3"/>
@@ -819,6 +827,11 @@ if('IntersectionObserver' in window){
   io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
  $$('.rv').forEach(function(e){io.observe(e);});
 }else{$$('.rv').forEach(show);}
+/* pause the ambient loops (lamps, thoranam, glow) of sections that are off screen */
+if('IntersectionObserver' in window){
+ var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'60px 0px'});
+ $$('.sec').forEach(function(e){vo.observe(e);});
+}
 
 /* ---- countdown ---- */
 var T=Date.UTC(2027,0,24,3,45,0);/* 9:15 AM IST */
@@ -868,5 +881,6 @@ document.addEventListener('visibilitychange',function(){H.classList.toggle('away
 })();
 })();
 </script>
+<script>(function(){var end=new Date('2027-01-25T00:00:00+05:30');function f(){if(Date.now()<end)return;var c=document.getElementById('countdown');if(!c||c.querySelector('.after-note'))return;var p=document.createElement('p');p.className='after-note';p.style.cssText='text-align:center;margin:16px auto 0;max-width:22em;font-size:1.05rem;line-height:1.5';p.textContent='எங்களுக்குத் திருமணம் ஆயிற்று. உங்கள் ஆசிக்கு நன்றி. We are married. Thank you for your blessings.';c.appendChild(p)}f();setInterval(f,60000)})();</script>
 </body>
 </html>

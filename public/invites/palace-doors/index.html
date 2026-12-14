@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Meher &amp; Arjun, wedding invitation, Jodhpur</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meher &amp; Arjun, wedding invitation, Jodhpur">
+<meta property="og:description" content="Meher and Arjun are getting married in Jodhpur on 17 January 2027. A sample invitation by The Extra Hands.">
+<meta property="og:image" content="https://theextrahands.github.io/invites/thumbs/palace-doors.jpg">
+<meta property="og:url" content="https://theextrahands.github.io/invites/palace-doors/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e1138">
@@ -86,6 +91,9 @@ html.opening #cover{animation:coverout .9s ease 2.25s forwards}
 @keyframes spill{to{opacity:1}}
 @keyframes push{to{transform:scale(3.7)}}
 @keyframes coverout{to{opacity:0}}
+/* the cover's small loops live inside the big drawings, so each tick repaints a whole drawing:
+   hold them while the doors swing and the camera pushes in */
+html.opening .stars1,html.opening .stars2,html.opening .lan,html.opening .flick,html.opening #open-invite::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
   html.opening .stage,html.opening .dl,html.opening .dr,html.opening #cover{animation:none}
   .lan,.stars1,.stars2,.flick,#open-invite::after{animation:none}
@@ -262,6 +270,14 @@ h2{font:400 clamp(32px,9vw,42px)/1.12 var(--disp);margin-top:8px}
   html.js .flame{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.2);transition:transform 1s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
   html.js .in .flame,html.js .flame.in{transform:scale(1)}
 }
+/* ambient loops rest while hidden under the cover, and run only near the screen (script adds .live) */
+html.js:not(.opened) .strand svg,html.js:not(.opened) .cd,html.js:not(.opened) .motes i{animation-play-state:paused}
+html.js .toran:not(.live) .strand svg,html.js #countdown:not(.live) .cd,html.js .motes:not(.live) i{animation:none}
+/* strands near the screen get their own layer; the script writes their sway about ten times a second
+   and this short transition carries it in between, off the main thread */
+html.js .toran.live .strand{will-change:transform;transition:transform .12s linear}
+/* on phones the page column covers the whole screen, so the backdrop glow and the column's outer shadow are never seen */
+@media (max-width:520px){body::before{display:none}main{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){
   .strand svg,.cd,.motes i,.cue::after{animation:none}
   .dp{display:none!important}
@@ -933,24 +949,52 @@ h2{font:400 clamp(32px,9vw,42px)/1.12 var(--disp);margin-top:8px}
       var s=flowerStrand(Math.round(len),j+seed);s.style.left=x+'px';
       s.style.top='24px';
       t.appendChild(s);
-      strands.push({el:s,a:0,v:0,k:.0046*(60/Math.max(40,len))+.002,c:.013,dir:(j%2?1:-1)*(.6+((j*7+seed)%5)/8)});
+      strands.push({el:s,t:t,a:0,v:0,k:.0046*(60/Math.max(40,len))+.002,c:.013,dir:(j%2?1:-1)*(.6+((j*7+seed)%5)/8)});
     });
   }
-  function kick(){if(!running){running=true;requestAnimationFrame(tick)}}
+  /* A rotation written on every frame makes the browser rebuild its layer list on every frame,
+     which is what made scrolling stutter on slow phones. So the spring is still worked out
+     frame by frame, but written every STEP ms, and a CSS transition moves the strand between writes.
+     A timer, not requestAnimationFrame, so the page is not asked for a new frame when nothing changed. */
+  var STEP=100,lastStep=0,stepTimer=0;
+  function kick(now){
+    if(running&&!now)return;
+    clearTimeout(stepTimer);
+    if(!running){running=true;lastStep=0}
+    tick();
+  }
   function tick(){
-    var energy=0;
+    // the spring only ever advances by the time that really passed, so a touch cannot fast-forward it
+    var t=Date.now(),n=lastStep?clamp(Math.round((t-lastStep)/16.67),0,12):1,energy=0;
+    if(!n){stepTimer=setTimeout(tick,16);return}
+    lastStep=t;
     for(var i=0;i<strands.length;i++){
       var s=strands[i];
-      s.v+=-s.k*s.a-s.c*s.v;s.a+=s.v;
-      if(Math.abs(s.a)<.02&&Math.abs(s.v)<.005){if(s.a!==0){s.a=0;s.v=0;s.el.style.transform=''}continue}
+      if(!s.t._live||(s.a===0&&s.v===0))continue;
+      for(var j=0;j<n;j++){s.v+=-s.k*s.a-s.c*s.v;s.a+=s.v}
+      if(Math.abs(s.a)<.02&&Math.abs(s.v)<.005){s.a=0;s.v=0;s.el.style.transform='rotate(0deg)';continue}
       energy+=Math.abs(s.a)+Math.abs(s.v)*10;
       s.el.style.transform='rotate('+s.a.toFixed(2)+'deg)';
     }
-    if(energy>.05&&!document.hidden)requestAnimationFrame(tick);else running=false;
+    if(energy>.05&&!document.hidden)stepTimer=setTimeout(tick,STEP);else running=false;
   }
   function clamp(v,a,b){return v<a?a:v>b?b:v}
+  /* only the garlands, embers and countdown tiles near the screen keep moving */
+  function ambient(){
+    var els=$$('.toran,.motes,#countdown');
+    if(!('IntersectionObserver' in window)){els.forEach(function(n){n._live=true;n.classList.add('live')});return}
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var n=e.target,on=e.isIntersecting;
+        n._live=on;n.classList.toggle('live',on);
+        if(!on)for(var i=0;i<strands.length;i++){var s=strands[i];if(s.t===n&&(s.a||s.v)){s.a=0;s.v=0;s.el.style.transform=''}}
+      });
+    },{rootMargin:'300px 0px 300px 0px'});
+    els.forEach(function(n){io.observe(n)});
+  }
   function init(){
     $$('.toran').forEach(buildToran);
+    ambient();
     var rt=null,lw=window.innerWidth;
     window.addEventListener('resize',function(){
       if(window.innerWidth===lw)return;lw=window.innerWidth;
@@ -960,7 +1004,7 @@ h2{font:400 clamp(32px,9vw,42px)/1.12 var(--disp);margin-top:8px}
       var y=window.pageYOffset,dy=y-lastY;lastY=y;
       if(!dy||reduce)return;
       var f=clamp(dy*.018,-1.1,1.1);
-      for(var i=0;i<strands.length;i++)strands[i].v+=f*strands[i].dir;
+      for(var i=0;i<strands.length;i++)if(strands[i].t._live)strands[i].v+=f*strands[i].dir;
       kick();
     },{passive:true});
     function poke(x,y,down){
@@ -974,9 +1018,14 @@ h2{font:400 clamp(32px,9vw,42px)/1.12 var(--disp);margin-top:8px}
       var i=strands.indexOf(o);
       if(strands[i-1]&&strands[i-1].el.parentNode===s.parentNode)strands[i-1].v+=o.v*.35;
       if(strands[i+1]&&strands[i+1].el.parentNode===s.parentNode)strands[i+1].v+=o.v*.35;
-      kick();
+      kick(true);
     }
-    document.addEventListener('pointermove',function(e){poke(e.clientX,e.clientY,false);lastPx=e.clientX},{passive:true});
+    // one hit test a frame at most, however many move events arrive
+    var pm=null;
+    document.addEventListener('pointermove',function(e){
+      var first=!pm;pm={x:e.clientX,y:e.clientY};
+      if(first)requestAnimationFrame(function(){var q=pm;pm=null;poke(q.x,q.y,false);lastPx=q.x});
+    },{passive:true});
     document.addEventListener('pointerdown',function(e){lastPx=e.clientX;poke(e.clientX,e.clientY,true)},{passive:true});
   }
 
