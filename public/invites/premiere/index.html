@@ -225,7 +225,7 @@ html.opened .hbg img,html:not(.js) .hbg img{transform:none}
 .frame{background:#0a0306;padding:12px 12px 14px;border-radius:4px;position:relative;outline:1px solid rgba(240,185,74,.28)}
 .frame::before,.frame::after{content:"";position:absolute;left:8px;right:8px;height:6px;background:repeating-linear-gradient(90deg,rgba(244,232,207,.8) 0 10px,transparent 10px 20px)}
 .frame::before{top:3px}.frame::after{bottom:3px}
-.frame svg{width:100%;height:auto;border-radius:2px;margin-top:8px}
+.frame .still{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;margin-top:8px;background:#2b0a15}
 .frame figcaption{padding:12px 4px 4px;margin-bottom:6px}
 .frame .sn{font-size:16px;letter-spacing:.3em;color:var(--gold);font-weight:600;text-transform:uppercase}
 .frame h3{font-family:var(--disp);font-weight:400;font-size:32px;letter-spacing:.05em;line-height:1.05;color:var(--cream)}
@@ -458,70 +458,22 @@ html.paused *,html.paused *::before,html.paused *::after,html.js:not(.opened) ma
     <div class="board">
 
       <figure class="frame sc">
-        <svg viewBox="0 0 300 180" role="img" aria-label="Drawing: two hands reaching for the last empty cinema seat">
-          <rect width="300" height="180" fill="#3a0f1e"/>
-          <path d="M60 0h180l50 70H10z" fill="#f4e8cf" opacity=".16"/>
-          <rect x="20" y="8" width="260" height="46" fill="#f4e8cf" opacity=".12" rx="3"/>
-          <g fill="#0d4a4e" stroke="#f4e8cf" stroke-width="1.5">
-            <rect x="46" y="96" width="40" height="40" rx="9"/><rect x="40" y="124" width="52" height="16" rx="5"/>
-            <rect x="214" y="96" width="40" height="40" rx="9"/><rect x="208" y="124" width="52" height="16" rx="5"/>
-          </g>
-          <g fill="#f0b94a" stroke="#ffd873" stroke-width="1.5"><rect x="130" y="96" width="40" height="40" rx="9"/><rect x="124" y="124" width="52" height="16" rx="5"/></g>
-          <g fill="#f4e8cf" stroke="#2b0a15" stroke-width="1.5" stroke-linejoin="round">
-            <path d="M92 108q16 -8 34 -2l4 10q-14 4-32 2z"/><circle cx="130" cy="111" r="6"/>
-            <path d="M208 120q-16 -8-34 -2l-4 -10q14-6 32-4z"/><circle cx="170" cy="113" r="6"/>
-          </g>
-          <path d="M20 160h260" stroke="#f4e8cf" stroke-opacity=".4"/>
-          <text x="150" y="170" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="14" letter-spacing="3" fill="#f0b94a">ROW H · SEAT 12</text>
-        </svg>
+        <img class="still" src="story-seat.webp" alt="Painting: Zoya and Aditya reaching for the same last empty seat in a full cinema" width="820" height="615" loading="lazy" decoding="async">
         <figcaption><span class="sn">Scene 1 · 2019</span><h3>The last seat</h3><p>A rainy Friday, a sold out re-run of an old classic, one seat left. Zoya, who edits films, and Aditya, who restores old cinemas, reached for it together.</p></figcaption>
       </figure>
 
       <figure class="frame sc">
-        <svg viewBox="0 0 300 180" role="img" aria-label="Drawing: two people sharing one umbrella in the rain">
-          <rect width="300" height="180" fill="#0d4a4e"/>
-          <g stroke="#f4e8cf" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"><path d="M20 20l-6 16M60 6l-6 16M250 14l-6 16M280 40l-6 16M30 80l-6 16M270 100l-6 16M100 10l-6 16M200 6l-6 16"/></g>
-          <path d="M70 92a80 62 0 0 1 160 0q-20-10-40 0q-20-10-40 0q-20-10-40 0q-20-10-40 0z" fill="#f0b94a" stroke="#2b0a15" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M150 30V92M110 40l24 52M190 40l-24 52" stroke="#2b0a15" stroke-width="1.5" fill="none"/>
-          <path d="M150 92v50q0 10 -9 10" stroke="#2b0a15" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <g fill="#14040a"><circle cx="124" cy="112" r="9"/><path d="M110 126q14-6 28 0l3 40h-34z"/><circle cx="174" cy="114" r="8.5"/><path d="M161 127q13-6 26 0l8 39h-42z"/></g>
-          <ellipse cx="150" cy="168" rx="110" ry="8" fill="#08363a"/>
-          <g fill="none" stroke="#f4e8cf" stroke-opacity=".6" stroke-width="1.2"><ellipse cx="60" cy="168" rx="14" ry="3"/><ellipse cx="240" cy="168" rx="18" ry="4"/></g>
-        </svg>
+        <img class="still" src="story-umbrella.webp" alt="Painting: Zoya and Aditya walking under one black umbrella on a rainy Mumbai street" width="820" height="615" loading="lazy" decoding="async">
         <figcaption><span class="sn">Scene 2 · 2020</span><h3>One umbrella</h3><p>Aditya had the only umbrella on Colaba Causeway. He walked Zoya to her bus stop, then to the next one, and the one after that.</p></figcaption>
       </figure>
 
       <figure class="frame sc">
-        <svg viewBox="0 0 300 180" role="img" aria-label="Drawing: two cups of chai on a sea wall at night with the Marine Drive lights">
-          <defs><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12040a"/><stop offset="1" stop-color="#430f21"/></linearGradient></defs>
-          <rect width="300" height="180" fill="url(#nt)"/>
-          <circle cx="232" cy="38" r="20" fill="#f4e8cf"/><circle cx="240" cy="33" r="18" fill="#1a0610"/>
-          <path d="M0 116q150-60 300 0v64H0z" fill="#0d4a4e"/>
-          <path d="M0 116q150-60 300 0" fill="none" stroke="#f0b94a" stroke-width="1.5" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="4"/>
-          <path d="M0 124q150-60 300 0" fill="none" stroke="#f4e8cf" stroke-opacity=".45" stroke-dasharray="1 12" stroke-linecap="round" stroke-width="3"/>
-          <rect x="0" y="140" width="300" height="40" fill="#25071a"/>
-          <rect x="0" y="140" width="300" height="5" fill="#f4e8cf" opacity=".6"/>
-          <g fill="#f4e8cf" stroke="#2b0a15" stroke-width="1.5"><path d="M110 118h30l-3 20h-24z"/><path d="M168 118h30l-3 20h-24z"/></g>
-          <g fill="#7a1d34"><rect x="113" y="121" width="24" height="5"/><rect x="171" y="121" width="24" height="5"/></g>
-          <g fill="none" stroke="#f4e8cf" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"><path d="M122 108q-5-6 0-12t0-10M154 106q-5-6 0-12t0-10M180 108q-5-6 0-12t0-10"/><path d="M140 124q8 0 8 6t-8 6M198 124q8 0 8 6t-8 6"/></g>
-          <text x="150" y="168" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="14" letter-spacing="3" fill="#f0b94a">MARINE DRIVE · 11 PM</text>
-        </svg>
+        <img class="still" src="story-chai.webp" alt="Painting: two glasses of chai on the Marine Drive sea wall at night, the couple seen from behind" width="820" height="615" loading="lazy" decoding="async">
         <figcaption><span class="sn">Scene 3 · 2023</span><h3>Two cutting chais</h3><p>Years of small cafes and long phone calls, and one habit that stayed: a late tea on the sea wall, the Queen's Necklace glowing behind them.</p></figcaption>
       </figure>
 
       <figure class="frame sc">
-        <svg viewBox="0 0 300 180" role="img" aria-label="Drawing: a ring glowing in the beam of an old film projector in an empty cinema">
-          <rect width="300" height="180" fill="#1a0610"/>
-          <rect x="40" y="10" width="220" height="86" fill="#f4e8cf" opacity=".88" stroke="#f0b94a" stroke-width="2"/>
-          <path d="M150 170L40 96h220z" fill="#fff0b8" opacity=".2"/>
-          <path d="M146 166h8v8h-8z" fill="#f4e8cf"/><circle cx="150" cy="168" r="6" fill="#f0b94a"/>
-          <circle cx="150" cy="58" r="18" fill="none" stroke="#b8861f" stroke-width="5"/>
-          <path d="M142 38l8-10 8 10-8 8z" fill="#1f7a7a" stroke="#0d4a4e" stroke-width="2"/>
-          <g stroke="#b8861f" stroke-width="1.2" stroke-linecap="round" opacity=".8"><path d="M118 28l-8-8M182 28l8-8M112 58h-12M188 58h12"/></g>
-          <g fill="#f4e8cf" opacity=".9"><circle cx="124" cy="134" r="8"/><path d="M114 146q10-6 20 0v10h-20z"/><circle cx="176" cy="132" r="7.5"/><path d="M166 143q10-6 20 0v13h-20z"/></g>
-          <g fill="#3a0f1e" stroke="#f4e8cf" stroke-opacity=".35" stroke-width="1.2"><path d="M14 180v-26a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v26z"/><path d="M60 180v-26a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v26z"/><path d="M106 180v-26a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v26z"/><path d="M156 180v-26a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v26z"/><path d="M202 180v-26a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v26z"/><path d="M248 180v-26a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v26z"/></g>
-          <g fill="#f0b94a"><rect x="125" y="160" width="10" height="3" rx="1"/><rect x="165" y="160" width="10" height="3" rx="1"/></g>
-        </svg>
+        <img class="still" src="story-ring.webp" alt="Painting: an empty old cinema, the projector beam lighting a gold ring on the screen, two silhouettes in the seats" width="820" height="615" loading="lazy" decoding="async">
         <figcaption><span class="sn">Scene 4 · 2026</span><h3>The private screening</h3><p>In the cinema Aditya had just restored, the projector ran a short film Zoya had not edited. It ended on a ring. She said yes before the credits.</p></figcaption>
       </figure>
 
@@ -694,7 +646,7 @@ html.paused *,html.paused *::before,html.paused *::after,html.js:not(.opened) ma
   var io=null;
   function startScenes(){
     var els=document.querySelectorAll('.sc');
-    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
     io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     els.forEach(function(e){io.observe(e)});
     setTimeout(function(){$('#hero').classList.add('in')},120);
