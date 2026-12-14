@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6b2417">
 <meta name="description" content="Sample wedding invite template: a kolam at dawn. Tamil first, English second.">
-<link rel="preload" as="image" href="door.webp" fetchpriority="high">
+<link rel="preload" as="image" href="threshold.webp" fetchpriority="high">
 <link rel="preload" as="image" href="lamp.webp">
 <link rel="preload" as="image" href="klines.webp">
 <link rel="preload" as="image" href="court.webp">
@@ -95,17 +95,16 @@ html.opened #cover{opacity:0;visibility:hidden;pointer-events:none}
 @media (min-aspect-ratio:3/4){.stage{--w:56.25vh}@supports (height:1svh){.stage{--w:56.25svh}}}
 .layer{position:absolute;inset:0;pointer-events:none}
 .layer img{display:block;width:100%;height:100%;object-fit:cover}
-.lcourt{z-index:0}
+.lcourt{z-index:0;overflow:hidden}
 .lcourt img{transform:scale(1.14);transform-origin:50% 62%}
 .ldoor{z-index:1}
 .ldoor img{transform:scale(1.1);transform-origin:50% 70%;transition:transform 3.2s cubic-bezier(.2,.7,.2,1)}
 #cover.ready .ldoor img{transform:scale(1.03)}
 .lkolam{z-index:2}
-.kw{position:absolute;left:50%;top:90.4%;width:90%;aspect-ratio:1;
-  transform:translate(-50%,-50%) perspective(900px) rotateX(73deg) scale(1);transform-origin:50% 50%}
-.kw img{display:block;width:100%;height:100%;opacity:0;transform:scale(.82) rotate(-14deg);
-  transition:opacity 1s ease .1s,transform 1.4s cubic-bezier(.2,.7,.2,1) .1s}
-#cover.ready .kw img{opacity:.9;transform:none}
+.kw{position:absolute;left:50%;top:62%;width:94%;aspect-ratio:1;
+  transform:translate(-50%,-50%) perspective(900px) rotateX(62deg) scale(1);transform-origin:50% 50%}
+.kw img{display:block;width:100%;height:100%;opacity:0}
+@keyframes kbloom{0%{opacity:0;transform:rotate(0)}14%{opacity:.95}62%{opacity:.85}100%{opacity:0;transform:rotate(50deg)}}
 .edge{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;
   background:linear-gradient(90deg,#2a0b05 0,rgba(42,11,5,0) 12%,rgba(42,11,5,0) 88%,#2a0b05 100%)}
 @media (min-aspect-ratio:3/4){.edge{display:block}}
@@ -124,23 +123,23 @@ html.opened #cover{opacity:0;visibility:hidden;pointer-events:none}
 .ctext .names-ta .amp{font-family:var(--disp);color:var(--turm);font-weight:600;padding:0 .14em}
 .ctext .names-en{font-family:var(--disp);font-weight:700;font-size:clamp(19px,5.4vw,25px);letter-spacing:.14em;color:#ffd77a}
 /* the lamp is the button: it stays still (Playwright and thumbs need a steady target); its picture and glow move inside it */
-#open-invite{position:absolute;z-index:6;left:0;right:0;bottom:8.6%;width:-moz-fit-content;width:fit-content;margin:0 auto;
+#open-invite{position:absolute;z-index:6;left:0;right:0;bottom:calc(50% - 25.5vh);bottom:calc(50% - 25.5svh);width:-moz-fit-content;width:fit-content;margin:0 auto;
   display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ox-dd);
   font-family:var(--body);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #open-invite:focus-visible{outline:3px solid var(--rice);outline-offset:6px;border-radius:18px}
-.lampw{position:relative;display:block;height:25vh;height:25svh;aspect-ratio:292/640;opacity:0;transform:translateY(18px) scale(.94);
+.lampw{position:relative;display:block;height:22vh;height:22svh;aspect-ratio:292/640;opacity:0;transform:translateY(18px) scale(.94);
   transition:opacity .8s ease .15s,transform 1s cubic-bezier(.2,.7,.2,1) .15s}
 #cover.ready .lampw{opacity:1;transform:none}
 .lampw img{position:relative;display:block;width:100%;height:100%}
 .lglow{position:absolute;left:50%;top:24%;width:300%;aspect-ratio:1;margin-left:-150%;transform:translateY(-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(255,226,150,.78) 0,rgba(255,178,70,.32) 30%,rgba(255,150,50,0) 64%);opacity:.6;animation:breathe 2.6s ease-in-out infinite alternate}
-.cta{position:relative;margin-top:-10px;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px 0 18px;border-radius:99px;
-  font-weight:600;font-size:16px;line-height:1.1;white-space:nowrap;
+.cta{position:absolute;z-index:6;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6.6%);width:-moz-fit-content;width:fit-content;margin:0 auto;pointer-events:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px 0 18px;border-radius:99px;
+  font-weight:600;font-size:16px;line-height:1.1;white-space:nowrap;color:var(--ox-dd);font-family:var(--body);
   background:radial-gradient(circle at 50% 30%,#ffe08a 0%,var(--turm) 58%,#b8780f 100%);border:1px solid #fff0bf;
-  opacity:0;transition:opacity .8s ease .55s}
+  opacity:0;transition:opacity .7s ease .3s}
 #cover.ready .cta{opacity:1}
 .cta svg{width:18px;height:22px;flex:none}
-#open-invite:active .cta{transform:scale(.95)}
+#open-invite:active .lampw{transform:scale(.97)}
 .chint{position:absolute;z-index:6;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 2.4%);text-align:center;pointer-events:none;opacity:0;transition:opacity .8s ease .8s}
 #cover.ready .chint{opacity:1}
 .chint span{display:inline-block;font-size:15px;line-height:1.3;color:var(--rice);background:rgba(42,10,4,.72);border:1px solid rgba(247,240,225,.22);border-radius:99px;padding:5px 14px}
@@ -152,8 +151,8 @@ html.opened #cover{opacity:0;visibility:hidden;pointer-events:none}
 html.opening #cover .lglow{animation:none;opacity:1;transform:translateY(-50%) scale(1.7);transition:transform .9s ease-out,opacity .9s ease-out}
 html.opening #cover .lampw{opacity:0;transform:translateY(-8%) scale(1.05);transition:opacity .9s ease .35s,transform 1.2s ease .2s}
 html.opening #cover .cta,html.opening #cover .chint,html.opening #cover .ctext{opacity:0;transition:opacity .35s}
-html.opening #cover .kw{transform:translate(-50%,-125%) perspective(900px) rotateX(0deg) scale(2.9);transition:transform 2.1s cubic-bezier(.55,0,.25,1) .15s}
-html.opening #cover .kw img{opacity:0;transform:rotate(50deg);transition:transform 2.3s cubic-bezier(.4,0,.3,1) .15s,opacity .9s ease 1.5s}
+html.opening #cover .kw{transform:translate(-50%,-72%) perspective(900px) rotateX(0deg) scale(2.9);transition:transform 2.1s cubic-bezier(.55,0,.25,1) .15s}
+html.opening #cover .kw img{animation:kbloom 2.4s cubic-bezier(.4,0,.3,1) .05s both}
 html.opening #cover .lcourt{opacity:1}
 html.opening #cover .lcourt img{transform:none;transition:transform 2.6s cubic-bezier(.3,0,.2,1) .3s}
 html.opening #cover .ldoor img{opacity:0;transform:scale(1.16);transition:opacity 1.1s ease .75s,transform 2s cubic-bezier(.5,0,.3,1) .2s}
@@ -401,7 +400,7 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="cvbg" aria-hidden="true"></div>
   <div class="stage" id="stage">
     <div class="layer lcourt" aria-hidden="true"><img src="court.webp" alt="" width="900" height="1600" decoding="async"></div>
-    <div class="layer ldoor" aria-hidden="true"><img id="doorimg" src="door.webp" alt="" width="860" height="1529" decoding="async" fetchpriority="high"></div>
+    <div class="layer ldoor" aria-hidden="true"><img id="doorimg" src="threshold.webp" alt="" width="860" height="1529" decoding="async" fetchpriority="high"></div>
     <div class="layer lkolam" aria-hidden="true"><div class="kw"><img id="klimg" src="klines.webp" alt="" width="900" height="900" decoding="async"></div></div>
     <div class="edge" aria-hidden="true"></div>
   </div>
@@ -414,8 +413,8 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
   <button id="open-invite" type="button" aria-label="Tap to open the invitation">
     <span class="lampw" aria-hidden="true"><span class="lglow"></span><img id="lampimg" src="lamp.webp" alt="" width="292" height="640" decoding="async"></span>
-    <span class="cta"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M13 2C16 8 21 11 21 18C21 23 17.5 26 13 26C8.5 26 5 23 5 18C5 13 9 12 10 6C11 8 12 8 13 2Z" fill="#c0392b"/><path d="M13 12C15 15 17 16 17 19.5C17 22 15.2 23.5 13 23.5C10.8 23.5 9 22 9 19.5C9 17 12 16 13 12Z" fill="#ffe08a"/></svg>Tap to open</span>
   </button>
+  <span class="cta" aria-hidden="true"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M13 2C16 8 21 11 21 18C21 23 17.5 26 13 26C8.5 26 5 23 5 18C5 13 9 12 10 6C11 8 12 8 13 2Z" fill="#c0392b"/><path d="M13 12C15 15 17 16 17 19.5C17 22 15.2 23.5 13 23.5C10.8 23.5 9 22 9 19.5C9 17 12 16 13 12Z" fill="#ffe08a"/></svg>Tap to open</span>
   <p class="chint"><span>விளக்கைத் தொடுங்கள் · Touch the lamp</span></p>
 </div>
 

@@ -13,6 +13,9 @@
 <meta name="theme-color" content="#060b20">
 <meta name="description" content="Naina and Vihaan invite you to their wedding at Starlight Estate, Coorg, on 23 October 2027.">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="nightsky.webp" fetchpriority="high">
+<link rel="preload" as="image" href="hills.webp" fetchpriority="high">
+<link rel="preload" as="image" href="moon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -27,11 +30,25 @@ a{color:inherit}
 use{fill:#f6f1e4}
 .au use,use.au{fill:var(--gold)}
 
-/* page sky: two slow layers, transform only */
-#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity 1.6s ease}
-html.dawn #sky{opacity:.35}
-.lay{position:absolute;left:0;top:0;will-change:transform}
-#near{opacity:.6}
+/* painted grounds: the Milky Way from the night painting under a navy wash */
+@media(min-width:900px){body{background:#060b20;background-image:linear-gradient(rgba(6,11,32,.8),rgba(6,11,32,.9)),url(sky.webp);background-size:auto,100% auto;background-repeat:no-repeat,repeat-y}}
+.sec{background:#070d28;background-image:linear-gradient(#070d28,rgba(7,13,40,.5) 110px,rgba(7,13,40,.62) calc(100% - 110px),#070d28),url(sky.webp);background-size:auto,100% auto;background-position:0 0,center top;background-repeat:no-repeat,repeat-y}
+.sec p,.sec h2,.sec h3,.sec address{text-shadow:0 1px 3px rgba(6,11,32,.9)}
+.sec p.eyebrow,.sec p.town{color:var(--gold)}
+/* countdown: the sky of the couple painting, shooting star included */
+#countdown{background-image:linear-gradient(#070d28,rgba(14,16,58,.6) 110px,rgba(10,14,48,.5) 40%,rgba(8,12,40,.82) calc(100% - 110px),#070d28),url(couple.webp);background-size:auto,200% auto;background-position:0 0,78% 0;background-repeat:no-repeat}
+#story{background-image:linear-gradient(#070d28,rgba(6,11,32,.56) 110px,rgba(6,11,32,.62) calc(100% - 110px),#070d28),url(sky.webp);background-position:0 0,center 64%}
+#venue{background-image:linear-gradient(#070d28,rgba(12,16,52,.55) 110px,rgba(6,11,32,.66) calc(100% - 110px),#070d28),url(sky.webp);background-position:0 0,center 20%}
+#notes{overflow:hidden}
+#rsvp{background-image:linear-gradient(#070d28,rgba(18,14,58,.56) 110px,rgba(6,11,32,.66) calc(100% - 110px),#070d28),url(sky.webp);background-position:0 0,center 80%}
+/* the moon with jasmine, cut out, as a section ornament */
+.orn{display:block;width:132px;height:auto;margin:-28px auto 10px;pointer-events:none}
+.orn.mir{transform:scaleX(-1)}
+.js .sec .orn.rv{transform:translateY(16px) rotate(-8deg)}
+.js .sec .orn.mir.rv{transform:scaleX(-1) translateY(16px) rotate(-8deg)}
+.js .sec.in .orn.rv{transform:none}
+.js .sec.in .orn.mir.rv{transform:scaleX(-1)}
+.orn.side{position:absolute;right:-8px;top:22px;width:104px;margin:0;opacity:.95}
 .eyebrow,.names,.sec h2,.sec h3,.date,.town,.lead{text-shadow:0 0 5px rgba(6,11,32,.9)}
 /* laptop: big quiet constellations either side of the invite column */
 .wide-art{display:none}
@@ -41,6 +58,8 @@ html.dawn #sky{opacity:.35}
 @keyframes tw{from{opacity:.25}to{opacity:1}}
 @keyframes pl{from{transform:scale(.75);opacity:.5}to{transform:scale(1.4);opacity:1}}
 html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!important}
+/* loops rest while the cover hides them and while their section is off screen */
+html.js:not(.opened) main *,html.js:not(.opened) .wide-art *,html.js:not(.opened) main *::before,.sec.off *,.sec.off *::before,html.opened #cover *,html.opened #cover *::after{animation-play-state:paused!important}
 
 main{position:relative;z-index:1;max-width:520px;margin:0 auto}
 @media(min-width:900px){main::before,main::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(232,204,143,.28) 12%,rgba(232,204,143,.28) 88%,transparent)}main::before{left:0}main::after{right:0}}
@@ -66,18 +85,21 @@ h2{font-weight:300;font-size:42px;line-height:1.08;margin:12px 0 18px;letter-spa
 .js .sec .sg{opacity:0;transition:opacity 1s ease 1.1s}
 .js .sec.in .sg{opacity:1}
 
-/* hero */
-.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding-top:96px;padding-bottom:70px}
-.hero-in{width:100%}
-.moon-top{position:absolute;right:20px;top:70px;width:64px;height:64px;opacity:.9}
-.crest{width:150px;height:84px;margin:0 auto 14px;display:block}
-.names{font-weight:300;font-size:76px;line-height:.98;letter-spacing:.01em;margin:16px 0 18px}
+/* hero: the couple on the hilltop, names over the sky above them */
+.hero{min-height:100vh;min-height:max(100svh,880px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:74px;padding-bottom:0;overflow:hidden;background:#0b1430}
+.hart{position:absolute;inset:0;overflow:hidden;pointer-events:none;will-change:transform}
+.hart img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 100%;transform:scale(1.12);transform-origin:40% 85%;transition:transform 6s cubic-bezier(.2,.6,.2,1) .2s}
+html.opened .hart img,html:not(.js) .hart img{transform:none}
+.hart::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,11,32,.93) 0,rgba(6,11,32,.86) 26%,rgba(6,11,32,.6) 44%,rgba(6,11,32,.12) 58%,rgba(6,11,32,0) 64%,rgba(6,11,32,0) 86%,#070d28 100%)}
+.hero-in{position:relative;width:100%}
+.crest{width:120px;height:67px;margin:0 auto 8px;display:block}
+.names{font-weight:300;font-size:64px;line-height:.98;letter-spacing:.01em;margin:10px 0 12px}
 .names span{display:block}
-.names .amp{font-size:38px;font-style:italic;color:var(--gold);line-height:1.4}
+.names .amp{font-size:34px;font-style:italic;color:var(--gold);line-height:1.3}
 .date{font:400 22px/1.3 var(--serif);letter-spacing:.08em}
-.town{font:500 15px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:8px}
-.lead{max-width:340px;margin:26px auto 0;font-size:21px;font-style:italic;color:var(--mute)!important}
-.cue{width:1px;height:54px;margin:34px auto 0;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+.town{font:500 15px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.lead{max-width:330px;margin:16px auto 0;font-size:21px;font-style:italic;color:#d6dbf0!important}
+.cue{position:absolute;left:50%;bottom:22px;width:1px;height:54px;margin:0;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* families */
@@ -116,7 +138,11 @@ h2{font-weight:300;font-size:42px;line-height:1.08;margin:12px 0 18px;letter-spa
 .js .sec .evs::before{transform:scaleY(0);transition:transform 2s cubic-bezier(.5,0,.2,1)}
 .js .sec.in .evs::before{transform:none}
 .ev{position:relative;margin-bottom:22px;padding:20px 20px 18px;border:1px solid rgba(232,204,143,.28);border-radius:16px;background:rgba(10,18,56,.84)}
-.ev::before{content:"";position:absolute;left:-38px;top:26px;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(232,204,143,.16)}
+.ev::before{content:"";position:absolute;left:-43px;top:21px;width:23px;height:23px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 6.5px,rgba(232,204,143,.18) 7px 11.5px,transparent 12px)}
+/* the valley under the event list: the night painting's hills, mirrored, fading up into the sky */
+#events{padding-bottom:300px;overflow:hidden}
+#events::before{content:"";position:absolute;left:0;right:0;bottom:0;height:min(150vw,760px);background:linear-gradient(rgba(7,13,40,0) 78%,#070d28),url(hills.webp) center bottom/cover no-repeat;transform:scaleX(-1);pointer-events:none}
+#events>*{position:relative}
 .ev.main{border-color:var(--gold);background:rgba(28,34,92,.7)}
 .ev h3{font-weight:400;font-size:30px;line-height:1.15}
 .ev .day{font:500 15px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:8px}
@@ -127,7 +153,10 @@ h2{font-weight:300;font-size:42px;line-height:1.08;margin:12px 0 18px;letter-spa
 /* venue */
 .venue-name{font-size:44px;font-weight:300;line-height:1.1;margin:10px 0 8px}
 address{font-style:normal;font-size:21px;color:var(--mute);line-height:1.5}
-.map{display:block;width:100%;max-width:380px;margin:30px auto 24px;border:1px solid rgba(232,204,143,.35);border-radius:18px;background:rgba(8,14,44,.6)}
+.tentpic{position:relative;display:block;max-width:380px;margin:28px auto 0;border-radius:18px;overflow:hidden;border:1px solid rgba(232,204,143,.45)}
+.tentpic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.tentpic figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(rgba(6,11,32,0),rgba(6,11,32,.86));font:500 14px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.map{display:block;width:100%;max-width:380px;margin:22px auto 24px;border:1px solid rgba(232,204,143,.35);border-radius:18px;background:rgba(8,14,44,.6)}
 .map text{font-family:var(--serif);fill:var(--ink)}
 .ripple{transform-box:fill-box;transform-origin:center;animation:rip 3s ease-out infinite;animation-delay:var(--d,0s)}
 @keyframes rip{from{transform:scale(.4);opacity:.8}to{transform:scale(2.6);opacity:0}}
@@ -159,13 +188,17 @@ textarea{min-height:96px;resize:vertical}
 .thanks p{margin-top:10px;color:var(--mute)}
 
 /* closing + dawn */
-.closing{padding-bottom:0}
+.closing{padding-bottom:0;background-image:linear-gradient(#070d28,rgba(6,11,32,.7) 110px,rgba(6,11,32,.8)),url(sky.webp);background-position:0 0,center 10%}
 .closing h2{font-size:46px}
 .closing p.big{font-size:22px;font-style:italic;max-width:340px;margin:0 auto 28px;color:var(--ink)}
-.hills{display:block;width:calc(100% + 52px);margin:60px -26px 0;height:auto}
-.foot{position:relative;z-index:2;text-align:center;padding:6px 20px calc(70px + env(safe-area-inset-bottom));margin-top:-6px;background:#1c1237;color:#f3dbe2}
+/* the end: the valley with the lit wedding tent */
+.endart{position:relative;width:calc(100% + 52px);margin:10px -26px 0;aspect-ratio:1100/920;overflow:hidden}
+.endart img{display:block;width:100%;height:100%;object-fit:cover}
+.endart .tglow{left:68%;top:46.6%;width:34%}
+.endart::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 26% at 30% 24%,rgba(240,170,170,.26),rgba(240,170,170,0) 72%)}
+.foot{position:relative;z-index:2;max-width:520px;margin:-2px auto 0;text-align:center;padding:6px 20px calc(70px + env(safe-area-inset-bottom));background:#0f1c1c;color:#e6efe6}
 #made-by{font:400 15px/1.5 var(--sans)}
-#made-by a{display:inline-block;padding:13px 8px;min-height:46px;color:#f6cfd9}
+#made-by a{display:inline-block;padding:13px 8px;min-height:46px;color:#f2dca6}
 #made-by .sep{opacity:.5}
 
 #sample-tag{position:fixed;z-index:200;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:30px;background:rgba(6,11,32,.72);border:1px solid rgba(232,204,143,.3);color:var(--mute);font:400 13px/1.2 var(--sans);letter-spacing:.06em;white-space:nowrap;pointer-events:none}
@@ -173,44 +206,80 @@ textarea{min-height:96px;resize:vertical}
 .tk{position:fixed;z-index:210;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px;animation:tk .8s ease-out forwards}
 @keyframes tk{0%{transform:scale(.2) rotate(0);opacity:1}100%{transform:scale(1.5) rotate(70deg);opacity:0}}
 
-/* cover */
+/* cover: the night painting over Coorg, in layers (sky, moon, constellation, hills) */
 #cover{display:none}
-.js #cover{display:block;position:fixed;inset:0;z-index:100;overflow:hidden;background:linear-gradient(180deg,#040818 0%,#0a1238 55%,#1b2156 100%);transform-origin:50% 100%;touch-action:manipulation}
-#cover.leave{transform:perspective(900px) rotateX(12deg) scale(1.3) translateY(-9%);opacity:0;pointer-events:none;transition:transform 1.3s cubic-bezier(.6,0,.3,1),opacity 1.1s ease .1s}
-.c-neb{position:absolute;inset:0;background:radial-gradient(60% 38% at 28% 28%,rgba(88,74,178,.30),transparent 70%),radial-gradient(48% 36% at 78% 62%,rgba(170,86,140,.16),transparent 70%),linear-gradient(115deg,transparent 34%,rgba(180,190,255,.06) 46%,rgba(190,200,255,.13) 52%,rgba(180,190,255,.05) 60%,transparent 70%)}
-#c-stars{position:absolute;inset:0;width:100%;height:100%}
-.c-moon{position:absolute;right:6%;top:calc(env(safe-area-inset-top) + 108px);width:54px;height:54px;opacity:.92}
-.c-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:max(17svh,min(27.5vw,36svh))}
-.c-names,.c-date{text-shadow:0 0 18px #070d2a,0 0 6px #070d2a}
-.c-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 58px) 22px calc(env(safe-area-inset-bottom) + 26px);text-align:center}
-.c-top{font:500 15px/1.5 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);transition:opacity .5s}
-#c-const{flex:1;min-height:0;width:min(100%,420px);margin:6px 0;overflow:visible}
-.c-names{font-weight:300;font-size:44px;line-height:1;letter-spacing:.02em;transition:opacity .6s}
-.c-date{margin-top:8px;font:400 15px/1.3 var(--sans);letter-spacing:.3em;color:var(--mute);transition:opacity .6s}
-#open-invite{position:relative;margin-top:20px;min-width:210px;min-height:54px;border:1px solid var(--gold);background:rgba(6,11,32,.55);color:var(--gold);border-radius:40px;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:opacity .5s,transform .3s}
+.js #cover{display:block;position:fixed;inset:0;z-index:100;overflow:hidden;background:#0a1230;touch-action:manipulation;transition:opacity 1.2s ease .5s}
+#cover.leave{opacity:0;pointer-events:none}
+.lyr{position:absolute;inset:-4%;pointer-events:none;will-change:transform}
+.cart{position:absolute;left:50%;bottom:min(0px,calc(24svh - 46.7vw));width:max(108vw,60.75svh);margin-left:calc(max(108vw,60.75svh) / -2);aspect-ratio:1100/1956;transform-origin:68% 75.7%;transition:transform 2.2s cubic-bezier(.6,0,.4,1)}
+.cart img{position:absolute;left:0;width:100%;display:block}
+.cb{top:0;height:64.67%;transform:scale(1.1);transform-origin:50% 80%;transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}
+.cf{top:52.92%;height:47.04%;transform:translateY(4%);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+#cover.ready .cb,#cover.ready .cf{transform:none}
+#cover.leave .back .cart{transform:scale(1.12)}
+#cover.leave .front .cart{transform:scale(1.55)}
+/* the tent's lamps breathe; mist drifts across the valley */
+.tglow{position:absolute;left:68%;top:75.7%;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.55),rgba(255,196,110,.22) 45%,rgba(255,190,100,0));opacity:.45;animation:glow 3.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{from{opacity:.35}to{opacity:.95}}
+.endart .tglow{top:48.5%;width:30%;margin:-15% 0 0 -15%}
+.mist{position:absolute;left:-30%;right:-30%;top:52%;height:20%;pointer-events:none}
+.mist i{position:absolute;inset:0;background:radial-gradient(30% 34% at 30% 50%,rgba(196,212,236,.30),rgba(196,212,236,0) 72%),radial-gradient(26% 30% at 72% 62%,rgba(206,218,240,.26),rgba(206,218,240,0) 72%);animation:drift 19s ease-in-out infinite alternate}
+.mist i+i{top:30%;background:radial-gradient(34% 30% at 52% 50%,rgba(220,228,246,.22),rgba(220,228,246,0) 72%);animation-duration:26s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+/* twinkles: a few stars of the painting catch the light (opacity only) */
+.tws{position:absolute;inset:0;pointer-events:none}
+.tws b,.endart b{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;background:radial-gradient(circle,#fff 0 1.3px,rgba(255,240,205,.55) 2.2px,rgba(255,240,205,0) 5px),linear-gradient(90deg,rgba(255,246,220,0),rgba(255,246,220,.85),rgba(255,246,220,0)) center/100% 1px no-repeat,linear-gradient(rgba(255,246,220,0),rgba(255,246,220,.85),rgba(255,246,220,0)) center/1px 100% no-repeat;opacity:.2;animation:tw 2.8s ease-in-out infinite alternate}
+/* scrims: names on top, the constellation in the middle, the button at the bottom */
+.cscrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,9,28,.8) 0,rgba(5,9,28,.5) 17%,rgba(5,9,28,0) 32%,rgba(5,9,28,0) 70%,rgba(5,9,28,.45) 84%,rgba(5,9,28,.85) 100%),radial-gradient(44% 24% at 50% 42%,rgba(5,9,28,.55),rgba(5,9,28,0))}
+.cmoon{position:absolute;right:3vw;top:calc(env(safe-area-inset-top) + 146px);width:min(27vw,150px);height:auto;pointer-events:none;will-change:transform;opacity:0;transition:opacity 1.6s ease .4s}
+#cover.ready .cmoon{opacity:1}
+#cover.leave .cmoon{opacity:0;transition:opacity .6s}
+.c-names,.c-date,.c-top{text-shadow:0 0 18px #070d2a,0 0 6px #070d2a,0 1px 2px #070d2a}
+.c-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 50px) 22px calc(env(safe-area-inset-bottom) + 26px);text-align:center}
+.c-head>*{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#cover.ready .c-head>*{opacity:1;transform:none}
+#cover.ready .c-head>:nth-child(2){transition-delay:.2s}
+#cover.ready .c-head>:nth-child(3){transition-delay:.4s}
+.c-top{font:500 15px/1.5 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+#c-const{flex:none;height:min(44svh,430px);width:min(100%,420px);margin:4px 0 0;overflow:visible;will-change:transform;transition:opacity .9s ease}
+#cover.leave #c-const{opacity:0}
+.c-spacer{flex:1}
+.c-names{font-weight:300;font-size:44px;line-height:1;letter-spacing:.02em;margin-top:8px}
+.c-date{margin-top:8px;font:400 15px/1.3 var(--sans);letter-spacing:.3em;color:#d3d8ee}
+#open-invite{position:relative;min-width:210px;min-height:54px;border:1px solid var(--gold);background:rgba(6,11,32,.6);color:var(--gold);border-radius:40px;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:0;transition:opacity .7s ease .5s,transform .3s}
+#cover.ready #open-invite{opacity:1}
 #open-invite::after{content:"";position:absolute;inset:-7px;border-radius:44px;border:1px solid rgba(232,204,143,.5);animation:halo 2.4s ease-out infinite}
 @keyframes halo{from{transform:scale(.94);opacity:.9}to{transform:scale(1.12);opacity:0}}
 #open-invite:active{transform:scale(.96)}
-#cover.go #open-invite,#cover.go .c-top{opacity:0;pointer-events:none}
+#cover.go #open-invite{opacity:0;pointer-events:none;transition:opacity .5s}
+#cover.go .c-top{opacity:0;transition:opacity .5s}
 #cover.go #open-invite::after{animation:none}
-#cover.go .c-names,#cover.go .c-date{opacity:1}
-.ghost{fill:none;stroke:rgba(232,204,143,.28);stroke-width:1;stroke-dasharray:1.5 6;stroke-linecap:round}
+#cover.leave .c-head>*{opacity:0;transition:opacity .7s}
+.ghost{fill:none;stroke:rgba(232,204,143,.34);stroke-width:1.1;stroke-dasharray:1.5 6;stroke-linecap:round}
 #cover .draw{stroke-dashoffset:1;transition:stroke-dashoffset var(--t,1.4s) cubic-bezier(.5,0,.2,1) var(--d,0s)}
 #cover.go .draw{stroke-dashoffset:0}
-#cover .cl{stroke:#f3e3b4;stroke-width:1.3}
-#cover .gl{stroke:var(--gold);stroke-width:1.6}
-#cover .tl{stroke:rgba(243,239,230,.5);stroke-width:1}
-.ns{opacity:.7;transition:opacity .8s}
+#cover .cl{stroke:#f6e7bd;stroke-width:1.7}
+#cover .gl{stroke:#f1d48f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#cover .tl{stroke:rgba(243,239,230,.6);stroke-width:1.2}
+.ns{opacity:.8;transition:opacity .8s}
 #cover.go .ns{opacity:1}
 .shoot{position:absolute;left:-14%;top:16%;width:170px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));opacity:0}
-.shoot::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px rgba(255,240,200,.7)}
+.shoot::after{content:"";position:absolute;right:-8px;top:-7px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 2.5px,rgba(255,240,200,.6) 4px,rgba(255,240,200,0) 8px)}
 .shoot.s2{top:34%;width:120px;height:1.5px}
 #cover.go .shoot{animation:shoot 1s cubic-bezier(.35,0,.7,.6) 1s both}
 #cover.go .shoot.s2{animation-delay:1.4s;animation-duration:.9s}
 @keyframes shoot{0%{opacity:0;transform:rotate(24deg) translateX(-120px)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:rotate(24deg) translateX(1500px)}}
+/* laptop: the portrait painting sits centred, its edges fading into the night */
+.cedge{display:none}
+@media(min-aspect-ratio:1/1){
+ .cart{width:62vw;margin-left:-31vw;bottom:calc(20.7vh - 26.8vw)}
+ #c-const{height:min(34svh,300px)}
+ .cedge{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a1230 0,#0a1230 19%,rgba(10,18,48,0) 30%,rgba(10,18,48,0) 70%,#0a1230 81%,#0a1230 100%)}
+ .cmoon{right:calc(50% - 290px);top:120px;width:120px}
+}
 
-@media(max-height:700px){.names{font-size:64px}.c-names{font-size:38px}.c-top{font-size:15px}}
-@media(min-width:900px){.names{font-size:84px}.c-names{font-size:52px}}
+@media(max-height:700px){.names{font-size:58px}.c-names{font-size:38px}.c-top{font-size:15px}.cmoon{top:calc(env(safe-area-inset-top) + 128px);width:min(24vw,130px)}}
+@media(min-width:900px){.names{font-size:72px}.c-names{font-size:52px}}
 @media(prefers-reduced-motion:reduce){
  #cover{display:none!important}
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -218,6 +287,8 @@ textarea{min-height:96px;resize:vertical}
  .js .sec .draw{stroke-dashoffset:0}
  .js .sec .sg,.js .sec .moons .m{opacity:1;transform:none}
  .js .sec .evs::before{transform:none}
+ .hart img,.js .sec .orn.rv{transform:none}
+ .js .sec .orn.mir.rv{transform:scaleX(-1)}
 }
 </style>
 </head>
@@ -226,7 +297,6 @@ textarea{min-height:96px;resize:vertical}
 <!-- shared drawing: a four pointed star -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="spk" d="M0-10Q1.3-1.3 10 0Q1.3 1.3 0 10Q-1.3 1.3-10 0Q-1.3-1.3 0-10Z"/></defs></svg>
 
-<div id="sky" aria-hidden="true"><svg class="lay" id="far"></svg><svg class="lay" id="near"></svg></div>
 
 <svg class="wide-art wl" viewBox="0 0 300 420" aria-hidden="true">
   <path d="M60 60L118 104L104 176L150 226L214 204L238 276L196 346"/>
@@ -245,31 +315,22 @@ textarea{min-height:96px;resize:vertical}
 
 <!-- the sealed cover: a night sky over Coorg -->
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
-  <div class="c-neb"></div>
-  <svg id="c-stars" aria-hidden="true"></svg>
-  <svg class="c-moon" viewBox="0 0 80 80" aria-hidden="true">
-    <circle cx="40" cy="40" r="38" fill="none" stroke="rgba(232,204,143,.22)" stroke-width="1"/>
-    <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(232,204,143,.12)" stroke-width="1"/>
-    <path d="M52 12A30 30 0 1 0 52 68A34 34 0 0 1 52 12Z" fill="#f3e3b4"/>
-  </svg>
-  <i class="shoot"></i><i class="shoot s2"></i>
-  <svg class="c-hills" id="c-hills" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 150C60 120 110 100 170 118C230 136 270 96 340 88C420 78 470 122 540 112C620 100 680 70 760 96L800 104V220H0Z" fill="#111d52"/>
-    <path d="M0 178C80 150 150 160 220 146C300 130 340 160 430 150C520 140 560 112 650 124C720 134 770 150 800 144V220H0Z" fill="#0a1238"/>
-    <g id="c-pines" fill="#0a1238"></g>
-    <g fill="#050a1c"><rect x="588" y="118" width="26" height="12"/><path d="M584 118L601 104L618 118Z"/></g>
-    <rect x="596" y="121" width="5" height="6" fill="#f3d27a"/><rect x="605" y="121" width="4" height="6" fill="#f3d27a" opacity=".6"/>
-    <path d="M0 200C90 184 170 196 260 186C350 176 420 196 520 190C620 184 700 170 800 188V220H0Z" fill="#050a1c"/>
-    <g id="c-pines2" fill="#050a1c"></g>
-  </svg>
+  <div class="lyr back" aria-hidden="true"><div class="cart"><img class="cb" id="skyimg" src="nightsky.webp" width="1100" height="1265" alt="" decoding="async" fetchpriority="high"></div></div>
+  <div class="tws" aria-hidden="true"></div>
+  <i class="shoot" aria-hidden="true"></i><i class="shoot s2" aria-hidden="true"></i>
+  <div class="lyr front" aria-hidden="true"><div class="cart"><img class="cf" id="hillsimg" src="hills.webp" width="1100" height="920" alt="" decoding="async" fetchpriority="high"><div class="mist"><i></i><i></i></div><i class="tglow"></i></div></div>
+  <div class="cedge" aria-hidden="true"></div>
+  <div class="cscrim" aria-hidden="true"></div>
+  <img class="cmoon" src="moon.webp" width="616" height="700" alt="" aria-hidden="true" decoding="async">
   <div class="c-in">
-    <p class="c-top">Written in the stars</p>
-    <svg id="c-const" viewBox="0 0 360 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-    <div>
+    <div class="c-head">
+      <p class="c-top">Written in the stars</p>
       <h1 class="c-names">Naina &amp; Vihaan</h1>
       <p class="c-date">23 · 10 · 2027</p>
-      <button id="open-invite" type="button">Tap to open</button>
     </div>
+    <svg id="c-const" viewBox="0 0 360 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="c-spacer"></div>
+    <button id="open-invite" type="button">Tap to open</button>
   </div>
 </div>
 
@@ -277,7 +338,7 @@ textarea{min-height:96px;resize:vertical}
 
 <!-- 1. hero -->
 <section class="sec hero" id="hero">
-  <svg class="moon-top rv z" viewBox="0 0 80 80" aria-hidden="true" style="--d:.9s"><path d="M52 12A30 30 0 1 0 52 68A34 34 0 0 1 52 12Z" fill="#f3e3b4" opacity=".9"/></svg>
+  <div class="hart" id="hart"><img src="couple.webp" width="1150" height="1533" alt="A painting of the couple on a Coorg hilltop at night, holding a lantern under the Milky Way" decoding="async"></div>
   <div class="hero-in">
     <svg class="crest" viewBox="0 0 150 84" aria-hidden="true" data-stars>
       <path class="draw" pathLength="1" d="M58 14L84 22L90 46L72 68L44 64L30 42L40 22Z" stroke="#f3e3b4" stroke-width="1.2" style="--d:.4s"/>
@@ -288,12 +349,13 @@ textarea{min-height:96px;resize:vertical}
     <p class="date rv" style="--d:.9s">Saturday, 23 October 2027</p>
     <p class="town rv" style="--d:1.05s">Coorg · Karnataka</p>
     <p class="lead rv" style="--d:1.25s">Join us for the evening two skies become one.</p>
-    <div class="cue rv" aria-hidden="true" style="--d:1.5s"></div>
   </div>
+  <div class="cue rv" aria-hidden="true" style="--d:1.5s"></div>
 </section>
 
 <!-- 2. families -->
 <section class="sec" id="families">
+  <img class="orn rv" src="moon.webp" width="616" height="700" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <p class="eyebrow rv">With the blessings of</p>
   <h2 class="rv" style="--d:.1s">Our families</h2>
   <div class="fam">
@@ -333,6 +395,7 @@ textarea{min-height:96px;resize:vertical}
 
 <!-- 4. story -->
 <section class="sec" id="story">
+  <img class="orn mir rv" src="moon.webp" width="616" height="700" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <p class="eyebrow rv">Our story</p>
   <h2 class="rv" style="--d:.1s">Four constellations</h2>
   <div class="moment">
@@ -416,18 +479,19 @@ textarea{min-height:96px;resize:vertical}
   <p class="eyebrow rv">The place</p>
   <h2 class="venue-name rv" style="--d:.1s">Starlight Estate</h2>
   <address class="rv" style="--d:.2s">Galibeedu Road, Madikeri<br>Coorg, Karnataka 571201</address>
+  <figure class="tentpic rv" style="--d:.25s"><img src="tent.webp" width="800" height="500" alt="A painting of a lit wedding tent among the coffee hills at night" loading="lazy" decoding="async"></figure>
   <svg class="map rv z" viewBox="0 0 340 250" role="img" aria-label="A hand drawn night map of the hills around Madikeri with the estate marked by a star" style="--d:.3s">
     <g fill="none" stroke="rgba(232,204,143,.4)" stroke-width="1">
-      <path class="draw" pathLength="1" d="M18 250C8 210 40 178 82 188C124 198 134 236 112 250" style="--d:.4s"/>
-      <path class="draw" pathLength="1" d="M44 250C38 224 60 206 84 212C104 218 108 238 98 250" style="--d:.6s"/>
-      <path class="draw" pathLength="1" d="M0 44C30 18 72 22 92 50C104 72 70 92 38 86C14 82 4 68 0 62" style="--d:.5s"/>
-      <path class="draw" pathLength="1" d="M0 66C20 52 48 52 60 62" style="--d:.8s"/>
-      <path class="draw" pathLength="1" d="M236 0C246 22 290 30 340 24" style="--d:.5s"/>
-      <path class="draw" pathLength="1" d="M272 0C282 12 308 14 340 10" style="--d:.7s"/>
+      <path d="M18 250C8 210 40 178 82 188C124 198 134 236 112 250" style="--d:.4s"/>
+      <path d="M44 250C38 224 60 206 84 212C104 218 108 238 98 250" style="--d:.6s"/>
+      <path d="M0 44C30 18 72 22 92 50C104 72 70 92 38 86C14 82 4 68 0 62" style="--d:.5s"/>
+      <path d="M0 66C20 52 48 52 60 62" style="--d:.8s"/>
+      <path d="M236 0C246 22 290 30 340 24" style="--d:.5s"/>
+      <path d="M272 0C282 12 308 14 340 10" style="--d:.7s"/>
     </g>
-    <path class="draw" pathLength="1" d="M-4 214C54 204 92 164 152 160C204 156 238 126 346 64" stroke="#f3efe6" stroke-width="1.6" opacity=".7" style="--d:.8s"/>
+    <path d="M-4 214C54 204 92 164 152 160C204 156 238 126 346 64" stroke="#f3efe6" stroke-width="1.6" opacity=".7" style="--d:.8s"/>
     <path d="M-4 214C54 204 92 164 152 160C204 156 238 126 346 64" fill="none" stroke="#bcc2de" stroke-width="1" stroke-dasharray="2 7" opacity=".5"/>
-    <path class="draw" pathLength="1" d="M120 0C150 40 130 70 168 96C190 112 176 150 210 190C226 210 214 232 240 250" stroke="#7c93e6" stroke-width="2" opacity=".7" style="--d:1.2s"/>
+    <path d="M120 0C150 40 130 70 168 96C190 112 176 150 210 190C226 210 214 232 240 250" stroke="#7c93e6" stroke-width="2" opacity=".7" style="--d:1.2s"/>
     <circle class="ripple" cx="226" cy="116" r="12" fill="none" stroke="#e8cc8f" stroke-width="1.2"/>
     <circle class="ripple" cx="226" cy="116" r="12" fill="none" stroke="#e8cc8f" stroke-width="1.2" style="--d:1.5s"/>
     <g transform="translate(226 116) scale(1.5)"><use href="#spk" class="au pl"/></g>
@@ -443,6 +507,7 @@ textarea{min-height:96px;resize:vertical}
 
 <!-- 7. notes -->
 <section class="sec" id="notes">
+  <img class="orn side" src="moon.webp" width="616" height="700" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <p class="eyebrow rv">Good to know</p>
   <h2 class="rv" style="--d:.1s">A few notes</h2>
   <div class="notes">
@@ -467,6 +532,7 @@ textarea{min-height:96px;resize:vertical}
 
 <!-- 8. rsvp -->
 <section class="sec" id="rsvp">
+  <img class="orn rv" src="moon.webp" width="616" height="700" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <p class="eyebrow rv">Kindly reply</p>
   <h2 class="rv" style="--d:.1s">Will you join us?</h2>
   <p class="mute rv" style="--d:.2s">Please reply by 1 September 2027.</p>
@@ -500,14 +566,7 @@ textarea{min-height:96px;resize:vertical}
   <h2 class="rv" style="--d:.1s">See you under the stars</h2>
   <p class="big rv" style="--d:.25s">With love, Naina, Vihaan and both our families.</p>
   <a id="share-whatsapp" class="btn fill rv" style="--d:.4s" href="https://wa.me/?text=You%20are%20invited%20to%20the%20wedding%20of%20Naina%20%26%20Vihaan" target="_blank" rel="noopener">Share on WhatsApp</a>
-  <svg class="hills" viewBox="0 0 520 170" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="dw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a7b8" stop-opacity="0"/><stop offset="1" stop-color="#f1b9a8" stop-opacity=".55"/></linearGradient></defs>
-    <rect width="520" height="170" fill="url(#dw)"/>
-    <circle cx="150" cy="118" r="34" fill="#f6c9a8" opacity=".55"/>
-    <path d="M0 110C50 80 100 92 150 106C210 122 250 70 320 76C390 82 430 104 520 70V170H0Z" fill="#8a5a86"/>
-    <path d="M0 140C70 116 120 130 190 126C260 122 310 100 380 112C440 122 480 120 520 108V170H0Z" fill="#4d2f6c"/>
-    <path d="M0 160C90 144 170 152 260 146C340 140 420 150 520 140V170H0Z" fill="#1c1237"/>
-  </svg>
+  <div class="endart" aria-hidden="true"><img src="hills.webp" width="1100" height="920" alt="" loading="lazy" decoding="async"><i class="tglow"></i><b style="left:22%;top:20%"></b><b style="left:84%;top:12%;animation-delay:-1.1s"></b><b style="left:58%;top:28%;animation-delay:-2s"></b></div>
 </section>
 </main>
 
@@ -531,53 +590,60 @@ function field(p,w,h,seed,nd,ns,np,tw,skip){var r=rng(seed),i;
     if(skip&&skip(x,y))continue; // keep sparkles off the lettering
     glyph(p,x,y,k,pulse?'pl':(tw&&i%3==0?'tw':''),dl)}}
 
-/* cover art */
+/* cover: a few painted stars twinkle (HTML, opacity only) */
 function buildCover(){
-  var w=innerWidth,h=innerHeight,cs=$('#c-stars');cs.textContent='';cs.setAttribute('viewBox','0 0 '+w+' '+h);
-  field(cs,w,h,11,Math.min(300,Math.round(w*h/3300)),Math.round(w*h/20000)+8,9,true,function(x,y){var dx=Math.abs(x-w/2);return (y>h-300&&dx<230)||(y<110&&dx<230)});
-  $('#c-hills').setAttribute('preserveAspectRatio',(w/h>1.15)?'none':'xMidYMax slice');
+  var r=rng(11),h='',i;
+  for(i=0;i<11;i++){var x=4+r()*92,y=3+r()*44;if(y>14&&y<40&&x>18&&x<82)y=r()<.5?3+r()*10:40+r()*7;
+    h+='<b style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;animation-delay:-'+(r()*2.8).toFixed(2)+'s;animation-duration:'+(2.2+r()*1.8).toFixed(2)+'s"></b>'}
+  $('#cover .tws').innerHTML=h;
 }
 function buildConst(){
   var g=$('#c-const');g.textContent='';var r=rng(5),i;
-  // far dust inside the composition
-  for(i=0;i<26;i++)el('circle',{cx:(r()*360).toFixed(1),cy:(r()*420).toFixed(1),r:(.5+r()*.7).toFixed(2),fill:'#fff','fill-opacity':(.3+r()*.5).toFixed(2)},g);
   function ring(cx,cy,rad,n,off,seed,d){var rr=rng(seed),pts=[];
     el('circle',{class:'ghost',cx:cx,cy:cy,r:rad+7},g);
     for(var k=0;k<n;k++){var a=off+k*2*Math.PI/n,q=rad*(1+(rr()-.5)*.16);pts.push([cx+q*Math.cos(a),cy+q*Math.sin(a)])}
     el('path',{d:'M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L')+'Z',pathLength:1,class:'draw cl',style:'--d:'+d+'s;--t:1.5s'},g);
     return pts}
   var p1=ring(125,212,76,9,-1.2,3,.1),p2=ring(235,212,76,9,-.4,8,.55);
-  // tails: two small neighbouring constellations
-  el('path',{d:'M232 30L258 50L292 42L316 72L286 96',pathLength:1,class:'draw tl',style:'--d:.3s;--t:1.2s'},g);
+  // tail: a small neighbouring constellation (the moon painting sits top right)
   el('path',{d:'M34 352L66 334L60 378L100 368',pathLength:1,class:'draw tl',style:'--d:.8s;--t:1.2s'},g);
-  [[232,30],[258,50],[292,42],[316,72],[286,96],[34,352],[66,334],[60,378],[100,368]].forEach(function(p,i){glyph(g,p[0],p[1],.3+(i%3)*.1,'ns'+(i%4==0?' tw':''),(i*.4).toFixed(1))});
+  [[34,352],[66,334],[60,378],[100,368]].forEach(function(p,i){glyph(g,p[0],p[1],.3+(i%3)*.1,'ns',0)});
   // initials N and V, drawn as stars joined by gold lines
-  el('path',{d:'M107 236L107 190L143 236L143 190',pathLength:1,class:'draw gl',style:'--d:1.1s;--t:.9s'},g);
-  el('path',{d:'M215 190L235 238L255 190',pathLength:1,class:'draw gl',style:'--d:1.5s;--t:.8s'},g);
+  el('path',{d:'M107 236L107 190L143 236L143 190',pathLength:1,class:'draw gl',style:'--d:.7s;--t:.8s'},g);
+  el('path',{d:'M215 190L235 238L255 190',pathLength:1,class:'draw gl',style:'--d:1.05s;--t:.75s'},g);
   [[107,236],[107,190],[143,236],[143,190],[215,190],[235,238],[255,190]].forEach(function(p,i){glyph(g,p[0],p[1],.42,'ns au')});
-  p1.concat(p2).forEach(function(p,i){var big=(i==2||i==7||i==13);glyph(g,p[0],p[1],big?1:.45+(i%4)*.1,big?'pl ns':'ns'+(i%5==0?' tw':''),(i*.23).toFixed(2))});
-  // pines on the hills
-  var pr=rng(9),a=$('#c-pines'),b=$('#c-pines2'),x;a.textContent='';b.textContent='';
-  for(x=-10;x<820;x+=11+pr()*9){var ht=9+pr()*13;el('path',{d:'M'+x.toFixed(1)+' '+(166+pr()*8-ht*.2).toFixed(1)+'l-4 '+ht.toFixed(1)+'h8z'},a)}
-  for(x=-10;x<820;x+=9+pr()*10){var ht2=11+pr()*16;el('path',{d:'M'+x.toFixed(1)+' '+(196-ht2).toFixed(1)+'l-5 '+ht2.toFixed(1)+'h10z'},b)}
+  p1.concat(p2).forEach(function(p,i){var big=(i==2||i==7||i==13);glyph(g,p[0],p[1],big?1:.45+(i%4)*.1,big?'pl ns':'ns',(i*.23).toFixed(2))});
 }
 
-/* page sky: two layers wrapped so parallax never runs out */
-var LH=0,LW=0;
-function buildSky(){var w=innerWidth,h=innerHeight;LW=w;LH=h;
-  [['far',21,Math.round(w*h/9000)+16,0],['near',37,Math.round(w*h/60000)+4,10]].forEach(function(c){
-    var s=$('#'+c[0]);s.textContent='';s.setAttribute('width',w);s.setAttribute('height',2*h);s.setAttribute('viewBox','0 0 '+w+' '+2*h);
-    var g=el('g',{id:c[0]+'-g'},s);field(g,w,h,c[1],c[0]=='far'?c[2]:Math.round(c[2]*.3),c[0]=='near'?c[2]:0,0,true);
-    el('use',{href:'#'+c[0]+'-g',transform:'translate(0 '+h+')'},s)})}
-var ticking=false;
-function par(){ticking=false;var y=scrollY;
-  $('#far').style.transform='translate3d(0,'+(-(y*.05)%LH).toFixed(1)+'px,0)';
-  $('#near').style.transform='translate3d(0,'+(-(y*.14)%LH).toFixed(1)+'px,0)'}
+/* cover: the opening waits for the painting to decode (1.8 s at most) */
+function coverReady(){var c=$('#cover'),left=2,done=false;
+  function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('ready')})})}
+  ['#skyimg','#hillsimg'].forEach(function(s){var im=$(s);function ok(){if(--left<=0)go()}
+    if(im.complete&&im.naturalWidth){(im.decode?im.decode():Promise.resolve()).then(ok,ok)}else{im.addEventListener('load',ok);im.addEventListener('error',ok)}});
+  setTimeout(go,1800);
+  /* touch signature: sky, moon, stars and hills shift against each other with a finger or a tilt */
+  var L=[[$('#cover .back'),-10,-6],[$('#cover .cmoon'),6,4],[$('#c-const'),3,2],[$('#cover .front'),16,5]];
+  var tx=0,ty=0,cx=0,cy=0,raf=0;
+  function frame(){raf=0;cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;
+    for(var i=0;i<L.length;i++)L[i][0].style.transform='translate3d('+(cx*L[i][1]).toFixed(2)+'px,'+(cy*L[i][2]).toFixed(2)+'px,0)';
+    if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004&&!H.classList.contains('opened'))raf=requestAnimationFrame(frame)}
+  function aim(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(frame)}
+  c.addEventListener('pointermove',function(e){aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
+  c.addEventListener('pointerleave',function(){aim(0,0)});
+  addEventListener('deviceorientation',function(e){if(e.gamma==null||H.classList.contains('opened'))return;aim(e.gamma/22,(e.beta-45)/30)},{passive:true});
+}
+
+/* the couple painting drifts as the first screen scrolls away */
+var hart=$('#hart'),hraf=0;
+var hparked=false;
+function heroPar(){hraf=0;var y=pageYOffset;
+  if(y>innerHeight*1.4||innerHeight>2000){if(!hparked){hparked=true;hart.style.transform=''}return}
+  hparked=false;hart.style.transform='translate3d(0,'+(y*.2).toFixed(1)+'px,0)'}
 
 /* stars at vertices of drawn lines */
 function decorate(){$$('svg[data-stars]').forEach(function(s){var sg=$('.sg',s);if(!sg)sg=el('g',{class:'sg'},s);
   $$('path.draw',s).forEach(function(p,pi){var d=p.getAttribute('d'),m=d.match(/-?\d+\.?\d*[ ,]-?\d+\.?\d*/g)||[];
-    m.forEach(function(t,i){var c=t.split(/[ ,]/);glyph(sg,+c[0],+c[1],.38,'au'+(i%2?' tw':''),(i*.5).toFixed(1))})})})}
+    m.forEach(function(t,i){var c=t.split(/[ ,]/);glyph(sg,+c[0],+c[1],.38,'au'+(i%4==1?' tw':''),(i*.5).toFixed(1))})})})}
 
 /* twinkle where you touch */
 var tks=[];
@@ -591,16 +657,21 @@ D.addEventListener('pointerdown',function(e){
 /* opening */
 var cover=$('#cover'),btn=$('#open-invite'),started=false;
 function finish(){H.classList.add('opened');var hero=$('#hero');hero.classList.add('in');scrollTo(0,0)}
+/* tap: the stars join into N and V, then the view sinks down to the lit tent and the night opens */
 function open(){if(started)return;started=true;cover.classList.add('go');
-  setTimeout(function(){cover.classList.add('leave');finish()},2200);
-  setTimeout(function(){cover.hidden=true;cover.style.display='none'},3600)}
+  setTimeout(function(){cover.classList.add('leave')},2300);
+  setTimeout(finish,2700);
+  setTimeout(function(){cover.hidden=true;cover.style.display='none'},4300)}
 btn.addEventListener('click',open);
 
 /* sections */
 function scenes(){var secs=$$('.sec:not(.hero)');
   if(reduce||!('IntersectionObserver' in window)){secs.forEach(function(s){s.classList.add('in')});$('#hero').classList.add('in');return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id=='closing')H.classList.add('dawn')}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  secs.forEach(function(s){io.observe(s)})}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  secs.forEach(function(s){io.observe(s)});
+  /* loops in a section rest while it is off screen */
+  var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'80px 0px'});
+  $$('.sec').forEach(function(s){vo.observe(s)})}
 
 /* moons */
 function moons(){var s=$('#moons');s.textContent='';var T=new Date('2027-10-23T18:00:00+05:30').getTime(),days=Math.max(0,(T-Date.now())/864e5),lit=Math.max(0,8-Math.min(8,Math.floor(days/45)));
@@ -634,13 +705,11 @@ $('#rsvp-form').addEventListener('submit',function(e){e.preventDefault();var f=e
 
 /* start */
 H.classList.add('js');
-buildSky();decorate();moons();scenes();
+decorate();moons();scenes();
 if(reduce){H.classList.add('opened')}
-else{buildCover();buildConst()}
-addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});
-var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs(innerWidth-LW)>2||Math.abs(innerHeight-LH)>140)buildSky();if(!started&&!reduce)buildCover();par()},200)});
+else{buildCover();buildConst();coverReady();
+  addEventListener('scroll',function(){if(!hraf)hraf=requestAnimationFrame(heroPar)},{passive:true})}
 D.addEventListener('visibilitychange',function(){H.classList.toggle('hid',D.hidden)});
-par();
 })();
 </script>
 </body>

@@ -15,6 +15,8 @@
 <script>document.documentElement.className+=' js';</script>
 <link rel="preload" as="image" href="palace.webp" fetchpriority="high">
 <link rel="preload" as="image" href="seal.webp">
+<link rel="preload" as="image" href="env-body.webp">
+<link rel="preload" as="image" href="env-flap.webp">
 <link rel="preload" as="image" href="florals.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +74,7 @@ html.js .rv.in{opacity:1;transform:none}
 html.js .sc-stamp{transition-timing-function:cubic-bezier(.3,1.4,.5,1)}
 
 /* ---------- cover ---------- */
-#cover{display:none;position:fixed;inset:0;z-index:100;overflow:hidden;--w:min(76vw,39svh,380px);--h:calc(var(--w) * 1.375);--u:calc(var(--w) / 320);color:var(--cream);-webkit-user-select:none;user-select:none}
+#cover{display:none;position:fixed;inset:0;z-index:100;overflow:hidden;--w:min(92vw,52svh,470px);--h:calc(var(--w) / 1.345);--u:calc(var(--w) / 320);color:var(--cream);-webkit-user-select:none;user-select:none}
 html.js #cover{display:block}
 html.js #cover.gone{display:none}
 /* painted ground: the lake palace at sunset, under a dusk wash that keeps the words readable */
@@ -101,15 +103,17 @@ html.js #cover.gone{display:none}
 .env.opening{animation:none}
 .folw{position:absolute;left:50%;top:54svh;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);margin-top:calc(var(--h) / -2);z-index:2;pointer-events:none;will-change:transform}
 .folw img{position:absolute;display:block;height:auto}
-.folw .fa{left:-17%;bottom:-9%;width:66%}
-.folw .fb{right:-15%;top:-8%;width:50%;transform:rotate(180deg)}
+.folw .fa{left:-11%;bottom:-24%;width:46%}
+.folw .fb{right:-9%;top:-22%;width:36%;transform:rotate(180deg)}
 .folw .fa,.folw .fb{opacity:0;transition:opacity 1.2s ease .7s}
 #cover.ready .folw img{opacity:1}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .env>*{position:absolute}
 .e-in,.e-front,.fshadow{left:0;top:0;width:100%;height:100%}
+.e-front{display:block}
+.e-in{left:2%;top:.6%;width:96%;height:40%}
 .e-in{z-index:1}
-.card{z-index:3;left:12%;top:33%;width:76%;height:58%;background:linear-gradient(#fcf5e4,#f0e1c3);box-shadow:0 2px 10px rgba(0,0,0,.3);color:var(--bur);will-change:transform}
+.card{z-index:3;left:8%;top:7%;width:84%;height:84%;background:linear-gradient(#fcf5e4,#f0e1c3);box-shadow:0 2px 10px rgba(0,0,0,.3);color:var(--bur);will-change:transform}
 .card .cin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .card .cin:before{content:"";position:absolute;inset:calc(var(--u) * 8);border:1px solid var(--gold)}
 .card .cin:after{content:"";position:absolute;inset:calc(var(--u) * 13);border:1px solid rgba(181,144,63,.45)}
@@ -119,16 +123,18 @@ html.js #cover.gone{display:none}
 .card .rl{width:calc(var(--u) * 54);height:1px;background:var(--gold);margin:calc(var(--u) * 9) 0}
 .card .dt{font-family:var(--sans);font-size:calc(var(--u) * 12);letter-spacing:.22em;color:var(--goldd)}
 .card .tn{font-family:var(--sans);font-size:calc(var(--u) * 10);letter-spacing:.3em;text-transform:uppercase;margin-top:calc(var(--u) * 4);color:var(--muted)}
-.glow{z-index:4;left:0;top:0;width:100%;height:56%;opacity:0;clip-path:polygon(0 0,100% 0,50% 100%);background:radial-gradient(ellipse at 50% 60%,rgba(255,236,176,.95),rgba(255,206,120,.5) 42%,rgba(255,190,110,0) 75%);pointer-events:none}
+.glow{z-index:4;left:0;top:0;width:100%;height:30%;opacity:0;clip-path:polygon(0 0,100% 0,50% 100%);background:radial-gradient(ellipse at 50% 60%,rgba(255,236,176,.95),rgba(255,206,120,.5) 42%,rgba(255,190,110,0) 75%);pointer-events:none}
 .e-front{z-index:5}
 .fshadow{z-index:6;pointer-events:none}
-.flap{z-index:7;left:0;top:0;width:100%;height:56.8%;transform-origin:50% 0;transform-style:preserve-3d;transform:perspective(1000px) rotateX(0deg);will-change:transform}
+.flap{z-index:7;left:0;top:0;width:100%;height:69%;transform-origin:50% 0;transform-style:preserve-3d;transform:perspective(1000px) rotateX(0deg);will-change:transform}
 .flap.behind{z-index:2}
-.flap svg{position:absolute;left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.flap .fb{transform:rotateX(180deg)}
+.flap img{position:absolute;left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* the faces swap by opacity at the half-turn (works the same whether or not a browser honours backface-visibility) */
+.flap img{backface-visibility:visible;-webkit-backface-visibility:visible}
+.flap .fb{opacity:0}
 .eshadow{z-index:0;left:4%;right:4%;top:97%;height:9%;background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,.55),transparent 70%)}
 /* the painted seal: its wax disc is centred on the flap tip, the ribbons hang below */
-.seal{z-index:8;left:33%;top:41.4%;width:34%;aspect-ratio:496/640;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seal{z-index:8;left:38%;top:49%;width:24%;aspect-ratio:496/640;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .seal .art{position:absolute;inset:0;transition:transform .18s ease;transform-origin:50% 37%}
 .seal.press .art{transform:scale(.93)}
 .seal .half{position:absolute;inset:0;will-change:transform}
@@ -523,46 +529,16 @@ html.js:not(.opened) main *,html.opened #cover *,.sec.off *{animation-play-state
     <div class="glow" id="glow"></div>
 
     <!-- back of the envelope: three flaps and the embossed paper -->
-    <svg class="e-front" id="e-front" viewBox="0 0 320 440" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-8 448 L160 196 L328 448Z" fill="#000" opacity=".26" filter="url(#soft)"/>
-      <path d="M0 0 L160 238 L0 440Z" fill="url(#gL)"/>
-      <path d="M0 0 L160 238 L0 440Z" fill="url(#emb)"/>
-      <path d="M320 0 L160 238 L320 440Z" fill="url(#gR)"/>
-      <path d="M320 0 L160 238 L320 440Z" fill="url(#emb)"/>
-      <path d="M0 440 L160 210 L320 440Z" fill="url(#gB)"/>
-      <path d="M0 440 L160 210 L320 440Z" fill="url(#emb)"/>
-      <path d="M0 440 L160 210 L320 440" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" transform="translate(0 1.3)"/>
-      <path d="M0 0 L160 238" fill="none" stroke="#a8875a" stroke-opacity=".35" stroke-width="1"/>
-      <path d="M320 0 L160 238" fill="none" stroke="#a8875a" stroke-opacity=".35" stroke-width="1"/>
-      <!-- border, sheen and edge only on the paper, never across the open mouth of the pocket -->
-      <clipPath id="pocket"><path d="M0 0 L150.4 223.7 L160 210 L169.6 223.7 L320 0 V440 H0Z"/></clipPath>
-      <g clip-path="url(#pocket)">
-        <rect x="9" y="9" width="302" height="422" rx="3" fill="none" stroke="#b5903f" stroke-opacity=".7" stroke-width="1" stroke-dasharray="2.4 3.6"/>
-        <rect width="320" height="440" rx="5" fill="url(#sheen)"/>
-        <rect x=".5" y=".5" width="319" height="439" rx="5" fill="none" stroke="#8a6a3a" stroke-opacity=".55" stroke-width="1.4"/>
-      </g>
-    </svg>
+    <img class="e-front" id="e-front" src="env-body.webp" alt="" width="900" height="669" decoding="async">
 
-    <svg class="fshadow" id="fshadow" viewBox="0 0 320 440" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 3 H320 L176 237 Q160 262 144 237Z" fill="#000" opacity=".4" filter="url(#soft)"/>
+    <svg class="fshadow" id="fshadow" viewBox="0 0 1411 1049" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 H1411 L770 700 Q706 760 642 700Z" fill="#5a3a10" opacity=".28" filter="url(#soft)"/>
     </svg>
 
     <!-- the top flap, with front and inner faces -->
     <div class="flap" id="flap">
-      <svg class="ff" viewBox="0 0 320 250" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0 H320 L176 232 Q160 258 144 232Z" fill="url(#gF)"/>
-        <path d="M0 0 H320 L176 232 Q160 258 144 232Z" fill="url(#emb)"/>
-        <path d="M0 0 H320 L176 232 Q160 258 144 232Z" fill="url(#sheen)"/>
-        <path d="M13 9 H307 L170 226 Q160 240 150 226Z" fill="none" stroke="#b5903f" stroke-opacity=".8" stroke-width="1" stroke-dasharray="2.4 3.6"/>
-        <path d="M0 0 L144 232 Q160 258 176 232 L320 0" fill="none" stroke="#a8875a" stroke-opacity=".45" stroke-width="1.2" transform="translate(0 1.2)"/>
-        <path d="M0 .8 H320" stroke="#8a6a3a" stroke-opacity=".4" stroke-width="1.6"/>
-      </svg>
-      <svg class="fb" viewBox="0 0 320 250" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0 H320 L176 232 Q160 258 144 232Z" fill="#3a0b16"/>
-        <path d="M0 0 H320 L176 232 Q160 258 144 232Z" fill="url(#lin)"/>
-        <path d="M0 0 H320 L176 232 Q160 258 144 232Z" fill="#d6b264" opacity=".07"/>
-        <path d="M13 9 H307 L170 226 Q160 240 150 226Z" fill="none" stroke="#d6b264" stroke-opacity=".45" stroke-width="1"/>
-      </svg>
+      <img class="ff" id="flapimg" src="env-flap.webp" alt="" width="900" height="462" decoding="async">
+      <img class="fb" src="env-flapback.webp" alt="" width="900" height="462" decoding="async">
     </div>
 
     <!-- the wax seal: two halves that crack apart -->
@@ -981,9 +957,9 @@ html.js:not(.opened) main *,html.opened #cover *,.sec.off *{animation-play-state
   var cover = $('#cover');
   (function () {
     /* the entrance plays on the real pictures: wait for the palace and the seal to decode (or 1.8 s at most) */
-    var left = 2, done = false;
+    var left = 3, done = false;
     function go() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { cover.classList.add('ready'); }); }); }
-    ['#palimg', '#sealimg'].forEach(function (s) {
+    ['#palimg', '#sealimg', '#e-front'].forEach(function (s) {
       var im = $(s); function ok() { if (--left <= 0) go(); }
       if (im.complete && im.naturalWidth) { (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }
       else { im.addEventListener('load', function () { (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }); im.addEventListener('error', ok); }
@@ -1075,8 +1051,11 @@ html.js:not(.opened) main *,html.opened #cover *,.sec.off *{animation-play-state
     /* 2. the top flap lifts in 3D, light spills out */
     A(flap, [{ transform: 'perspective(1000px) rotateX(0deg)' }, { transform: 'perspective(1000px) rotateX(-178deg)' }], { duration: 950, delay: 300, easing: 'cubic-bezier(.45,.05,.2,1)' });
     setTimeout(function () { flap.classList.add('behind'); }, 790);
-    A($('#fshadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 360 });
-    A($('#glow'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 620, easing: 'ease-out' });
+    var half = [{ opacity: 1 }, { opacity: 1, offset: 0.46 }, { opacity: 0, offset: 0.47 }, { opacity: 0 }];
+    A($('.ff', flap), half, { duration: 950, delay: 300 });
+    A($('.fb', flap), half.map(function (k) { return Object.assign({}, k, { opacity: 1 - k.opacity }); }), { duration: 950, delay: 300 });    A($('#fshadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 360 });
+    /* light spills out of the pocket, then settles as the card rises through it */
+    A($('#glow'), [{ opacity: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], { duration: 1300, delay: 620, easing: 'ease-out' });
 
     /* 3. the card slides up out of the pocket */
     var T = Math.min(er.height * 0.75, er.top + er.height * 0.33 - 36);
@@ -1089,7 +1068,7 @@ html.js:not(.opened) main *,html.opened #cover *,.sec.off *{animation-play-state
     var tx = vw / 2 - (cr.left + cr.width / 2), ty = vh / 2 - (cr.top + cr.height / 2);
     A(card, [{ transform: 'translate(0,' + (-T) + 'px) scale(1)' }, { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')' }], { duration: 1050, delay: 1980, easing: 'cubic-bezier(.55,0,.2,1)', composite: 'replace' });
     A(cin, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 2420 });
-    ['#e-in', '#e-front', '#fshadow', '#glow', '#flap', '.eshadow'].forEach(function (q) {
+    ['#e-in', '#e-front', '#fshadow', '#flap', '.eshadow'].forEach(function (q) {
       var el = $(q, env); if (!el) return;
       A(el, [{ opacity: q === '#fshadow' ? 0 : 1 }, { opacity: 0 }], { duration: 520, delay: 2000 });
     });

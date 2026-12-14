@@ -12,6 +12,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f5f1e8">
 <meta name="description" content="You are invited to the wedding of Aanya and Reyansh, Chennai, 22 August 2027. A sample invitation.">
+<link rel="preload" as="image" href="still-wall.webp">
+<link rel="preload" as="image" href="still-vase.webp">
+<link rel="preload" as="image" href="couple.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,11 +60,28 @@ h2.disp{font-size:clamp(40px,8.6vw,104px);margin:clamp(22px,4vw,44px) 0 clamp(26
 #sample-tag{position:fixed;z-index:80;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:rgba(245,241,232,.92);border:1px solid var(--rule);font-size:13px;line-height:1.3;letter-spacing:.04em;color:var(--mute);white-space:nowrap;pointer-events:none}
 
 /* ---------- COVER ---------- */
-#cover{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;--F:min(23vw,16svh,150px)}
+#cover{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;--F:min(19vw,13.5svh,150px);--T:calc(env(safe-area-inset-top,0px) + 168px)}
 html.js:not(.opened) #cover{display:block}
 html.opening #cover{pointer-events:none}
-.cv-bg{position:absolute;inset:0;background:var(--grain),var(--ivory);transition:opacity .8s ease .6s}
+.cv-bg{position:absolute;inset:0;background:#dcd7ce;transition:opacity .8s ease .6s}
 html.opening .cv-bg{opacity:0}
+/* the photograph: plaster wall and the lifted vase share one box so they stay registered */
+.cplate{position:absolute;top:-8px;left:50%;--Hp:max(calc(104svh + 16px),calc((var(--T) + 3.2 * var(--F)) / .47),calc(177.8vw + 30px));height:var(--Hp);width:calc(var(--Hp) * .5624);margin-left:calc(var(--Hp) * -.2812);transform-origin:52% 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+html.opening .cplate{opacity:0;transform:scale(1.07);transition:opacity 1.3s ease .35s,transform 1.9s cubic-bezier(.3,0,.2,1) .2s}
+.cwall,.cvase,.clight{position:absolute;will-change:transform}
+.cwall{inset:0;width:100%;height:100%}
+.cvase{left:31.3%;top:48.48%;width:39.2%;height:auto}
+html.js:not(.rm) #cover:not(.ready) .cplate{opacity:0}
+html.js:not(.rm) #cover.ready .cplate{animation:platein 1.6s ease backwards}
+@keyframes platein{from{opacity:0}to{opacity:1}}
+html.js:not(.rm) #cover:not(.ready) .ring path,html.js:not(.rm) #cover:not(.ready) .mk i,html.js:not(.rm) #cover:not(.ready) .amp-w span,html.js:not(.rm) #cover:not(.ready) .cv-dek,html.js:not(.rm) #cover:not(.ready) .sl-arr path{animation-play-state:paused}
+/* ambient: the slant of window light breathes across the wall, a few motes float in it */
+.clight{inset:0;pointer-events:none;overflow:hidden}
+.clight .beam{position:absolute;left:-30%;top:-10%;width:160%;height:120%;background:linear-gradient(118deg,transparent 38%,rgba(255,251,242,.34) 47%,rgba(255,251,242,.12) 55%,transparent 62%);animation:beam 14s ease-in-out infinite alternate}
+@keyframes beam{from{transform:translate3d(-7%,0,0);opacity:.55}to{transform:translate3d(7%,2%,0);opacity:1}}
+.clight b{position:absolute;border-radius:50%;background:rgba(255,253,246,.9);opacity:0;animation:mote linear infinite}
+@keyframes mote{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.85}85%{opacity:.6}100%{transform:translate3d(26px,-120px,0);opacity:0}}
+.cscrim{position:absolute;left:0;right:0;top:calc(100svh + 8px - min(200px,26svh));height:min(200px,26svh);background:linear-gradient(to bottom,rgba(220,215,206,0),rgba(226,221,212,.78) 55%,rgba(230,225,216,.92));pointer-events:none}
 .cv-fade{transition:opacity .45s ease}
 html.opening .cv-fade{opacity:0!important}
 .cm{position:absolute;width:20px;height:20px;border:0 solid var(--ink);opacity:.7}
@@ -78,7 +98,7 @@ html.opening .cv-fade{opacity:0!important}
 .cv-reg.a{left:calc(50% - 13px);top:calc(100% - 6px - 13px)}
 .cv-top{position:absolute;left:var(--pad);right:var(--pad);top:calc(env(safe-area-inset-top,0px) + 50px);display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--ink)}
 .cv-top span:first-child::before{content:"";display:inline-block;width:9px;height:9px;background:var(--verm);margin-right:9px;vertical-align:-1px}
-.cv-mid{position:absolute;inset:0;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 110px) 0 calc(env(safe-area-inset-bottom,0px) + 250px)}
+.cv-mid{position:absolute;inset:0;display:grid;place-items:start center;padding-top:var(--T)}
 .stage{position:relative;width:3.5em;height:3.2em;font-size:var(--F)}
 .ring{position:absolute;left:50%;top:50%;width:3.05em;height:3.05em;margin:-1.525em 0 0 -1.525em;overflow:visible}
 .ring path{fill:none;stroke:var(--verm);stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -100,11 +120,12 @@ html.js:not(.rm) .mk.r i{animation-delay:.2s}
 html.js:not(.rm) .amp-w .l,html.js:not(.rm) .amp-w .rr{animation:ampin 1s var(--ease) both}
 @keyframes ampin{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
 @keyframes rise{from{opacity:0;transform:translateY(8%)}to{opacity:1;transform:none}}
-.cv-dek{position:absolute;left:50%;top:100%;margin-top:clamp(18px,4svh,40px);transform:translateX(-50%);width:max-content;max-width:80vw;text-align:center;font-size:15px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cv-dek{position:absolute;left:50%;bottom:100%;margin-bottom:10px;transform:translateX(-50%);width:max-content;max-width:80vw;text-align:center;font-size:15px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:#3d3a34}
 .cv-dek b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;letter-spacing:.01em;text-transform:none;color:var(--ink);margin-top:4px}
 html.js:not(.rm) .cv-dek{animation:fadein 1s ease .9s both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-.cv-cap{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);display:flex;justify-content:space-between;font-size:15px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cv-cap{position:absolute;right:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 128px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:15px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:#3d3a34}
+.cv-cap span+span{padding-top:6px;border-top:1px solid var(--verm)}
 .cv-bot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 26px);max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .sl{position:relative;height:56px;touch-action:none}
 .sl::before{content:"";position:absolute;left:28px;right:6px;top:50%;height:1px;background:var(--ink)}
@@ -120,7 +141,7 @@ html.js:not(.rm) .sl-arr path{stroke-dasharray:1;stroke-dashoffset:1;animation:d
 #open-invite{min-width:96px}
 
 /* ---------- HERO ---------- */
-#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 56px) var(--pad) 0;overflow:clip}
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 56px) var(--pad) 0;overflow:clip}
 .mast{display:flex;justify-content:space-between;gap:12px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--ink);max-width:1200px;width:100%;margin:0 auto}
 .mast span:first-child::before{content:"";display:inline-block;width:9px;height:9px;background:var(--verm);margin-right:9px;vertical-align:-1px}
 .names{--N:min(19.5vw,27svh);font-family:var(--disp);font-weight:400;font-size:var(--N);line-height:1.04;letter-spacing:-.02em;max-width:1200px;width:100%;margin:clamp(18px,4svh,48px) auto;position:relative;z-index:1}
@@ -144,9 +165,18 @@ html.js:not(.rm) .names .ch.on.instant{transition:none}
 .tick span{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--mute);padding-right:2.2em}
 .tick span:nth-child(3n)::after{content:"";display:inline-block;width:7px;height:7px;background:var(--verm);margin-left:2.2em;vertical-align:1px}
 @keyframes tk{to{transform:translateX(-50%)}}
-.hero-orb{position:absolute;right:-30vw;top:12%;width:min(90vw,820px);aspect-ratio:1;z-index:0;animation:spin 90s linear infinite;pointer-events:none;opacity:.8}
-.hero-orb circle{fill:none;stroke:var(--rule);vector-effect:non-scaling-stroke}
-.hero-orb .dot{fill:var(--verm);stroke:none}
+/* the portrait sits in a window between the names and the date, like a cover photograph: faces always clear of type */
+#hero>*{position:relative;z-index:1}
+#hero>.hwin{z-index:0;flex:1 0 62vw;margin:0 calc(var(--pad) * -1)}
+.hphoto{position:absolute;left:0;right:0;top:calc(min(19.5vw,27svh) * -.55 - 28px);bottom:-30px;overflow:hidden;pointer-events:none;background:#cfcac2}
+.hphoto img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:50% 25%;will-change:transform}
+/* the fades carry the same paper grain as the page, so the photograph melts into it with no seam */
+.hphoto::before,.hero-foot::before{content:"";position:absolute;left:0;right:0;background:var(--grain),var(--ivory);pointer-events:none}
+.hphoto::before{top:-1px;height:110px;z-index:1;-webkit-mask-image:linear-gradient(#000 12%,transparent);mask-image:linear-gradient(#000 12%,transparent)}
+.hero-foot{margin:0 calc(var(--pad) * -1);padding:0 var(--pad);background:var(--grain),var(--ivory)}
+.hero-foot::before{bottom:100%;height:60px;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+html.js:not(.rm) .hphoto{opacity:0;transition:opacity 1.2s ease 1s}
+html.js:not(.rm).opening .hphoto,html.js.opened .hphoto{opacity:1}
 html.js:not(.rm) #hero [data-h]{opacity:0;transform:translateY(22px);transition:opacity .9s ease var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 html.js:not(.rm) #hero [data-h].in{opacity:1;transform:none}
 
@@ -165,8 +195,20 @@ html.js:not(.rm) .in .rule,html.js:not(.rm) .rule.in{transform:none}
 html.js:not(.rm) .dr{stroke-dasharray:1;stroke-dashoffset:1}
 html.js:not(.rm) .in .dr,html.js:not(.rm) .dr.in{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s ease calc(.15s + var(--d,0s))}
 
+/* ---------- photographic plates ---------- */
+.plate{position:relative;overflow:hidden;background:#d8d3ca;margin:0}
+.plate img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover}
+.plate.bleed{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1)}
+#count{padding-top:0}
+.rings-plate{aspect-ratio:4/3;margin-bottom:clamp(56px,9vw,110px)}
+.rings-plate img{object-position:50% 52%}
+.hands-plate{aspect-ratio:16/10;margin:0 0 clamp(20px,4vw,40px)}
+.hands-plate img{object-position:50% 50%}
+.bloom-plate{aspect-ratio:9/7;width:78%;margin:clamp(4px,2vw,20px) 0 clamp(36px,6vw,56px) auto}
+.bloom-plate img{object-position:40% 50%}
+
 /* ---------- families ---------- */
-#families{background:var(--ivory)}
+#families,#venue{background:linear-gradient(rgba(245,241,232,.4),rgba(245,241,232,.4) 160px,var(--ivory) 520px),url(wall.webp) center top/max(100%,640px) auto no-repeat,var(--ivory)}
 .fam-grid{display:grid;gap:clamp(40px,6vw,80px);margin-top:10px}
 .fam{position:relative;padding-top:18px}
 .fam .gl{position:absolute;right:-.04em;top:-.12em;font-family:var(--disp);font-size:clamp(150px,34vw,360px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--rule);pointer-events:none;z-index:0}
@@ -210,6 +252,7 @@ html.js:not(.rm) .in .cd .num [data-unit],html.js:not(.rm) .cd.in .num [data-uni
 .mo-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 
 /* ---------- events ---------- */
+#events{background:linear-gradient(to bottom,rgba(236,230,216,.30),rgba(236,230,216,.7) 300px,var(--paper) 520px),url(silk.webp) center top/auto 480px no-repeat,var(--paper)!important}
 #events .ev-grid{display:grid;gap:clamp(36px,5vw,64px)}
 .ev{position:relative;padding-top:16px;border-top:1px solid var(--ink)}
 .ev::after{content:"";position:absolute;inset:0;background:var(--ivory);transform-origin:right;transition:transform 1.2s var(--ease) var(--d,0s);pointer-events:none;z-index:2}
@@ -280,10 +323,13 @@ html.js:not(.rm) .rs-grid [data-r="left"]{transition-delay:var(--d,0s)}
 #made-by{border-top:1px solid var(--ivory);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:14px 0 calc(env(safe-area-inset-bottom,0px) + 20px);font-size:15px}
 #made-by a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid transparent}
 #made-by a:hover{border-color:currentColor}
-.fin-ring{position:absolute;right:-18vw;bottom:-12vw;width:min(70vw,640px);aspect-ratio:1;opacity:.5;pointer-events:none}
-.fin-ring circle{fill:none;stroke:rgba(245,241,232,.25);vector-effect:non-scaling-stroke}
+/* closing: the orchid again, at dusk */
+.cl-photo{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#1b1916}
+.cl-photo img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:50% 62%;will-change:transform}
+.cl-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,17,15,.55),rgba(18,17,15,0) 34%,rgba(18,17,15,0) 52%,rgba(18,17,15,.82) 78%,rgba(18,17,15,.95))}
 
 html.paused *{animation-play-state:paused!important}
+html.js:not(.opened):not(.opening) .tick div,.off .tick div,.off .map .pulse{animation-play-state:paused}
 
 /* ---------- wide ---------- */
 @media (min-width:760px){
@@ -307,6 +353,9 @@ html.paused *{animation-play-state:paused!important}
   .note:nth-child(even){padding-left:30px}
   .rs-grid{grid-template-columns:5fr 6fr}
   .rs-grid h2{max-width:10ch}
+  .rings-plate{aspect-ratio:21/9}
+  .hands-plate{aspect-ratio:2/1}
+  .plate.bleed{margin-left:0;margin-right:0}
   .cv-ruler{opacity:.6}
 }
 @media (min-width:1000px){
@@ -318,7 +367,33 @@ html.paused *{animation-play-state:paused!important}
   .note svg{grid-row:auto;margin-bottom:10px}
 }
 @media (max-width:400px){.ev dl>div{grid-template-columns:72px 1fr}.ev .big{font-size:28px}}
-@media (max-height:640px){#cover{--F:min(20vw,15svh)}}
+@media (max-width:380px){.cv-top,.mast{font-size:13px;letter-spacing:.1em;white-space:nowrap}.sl-lab{left:64px;right:14px;font-size:14px;letter-spacing:.1em}}
+@media (max-height:700px){#cover{--F:min(17vw,12svh);--T:calc(env(safe-area-inset-top,0px) + 158px)}}
+/* wide screens: a two-page spread, type on the left page, the photograph on the right */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  #cover{--F:min(11vw,19svh,150px);--T:calc(50svh - 1.6 * var(--F) + 20px)}
+  .cplate{left:auto;right:-12px;margin-left:0;--Hp:calc(100svh + 16px)}
+  .cv-mid,.cv-bot{right:calc(100svh * .5624)}
+  .cv-mid{left:0;overflow:hidden}
+  .cv-bot{left:var(--pad)}
+  .cscrim{display:none}
+  .cv-bg{background:var(--grain),var(--ivory)}
+  .cv-cap{right:calc(100svh * .5624 + var(--pad))}
+  .cv-ruler.r{right:calc(100svh * .5624 + 14px)}
+  .cv-top{right:calc(100svh * .5624 + var(--pad))}
+  .cm.tr,.cm.br{right:calc(100svh * .5624 + 14px)}
+  #hero{padding-right:calc(40vw + var(--pad))}
+  #hero .mast,#hero .names,#hero .hero-meta{max-width:none}
+  .names{--N:min(10.5vw,21svh)}
+  #hero>.hwin{position:static;flex:1 0 auto;margin:0}
+  .hphoto{left:auto;width:40vw;top:0;bottom:0}
+  .hphoto img{object-position:50% 30%}
+  .hphoto::before,.hero-foot::before{display:none}
+  .cl-photo{left:auto;width:min(40vw,calc(100svh * .58))}
+  .closer{font-size:clamp(52px,8.4vw,128px)}
+  .cl-photo::after{background:linear-gradient(to right,#12110f,rgba(18,17,15,0) 30%),linear-gradient(to bottom,rgba(18,17,15,.35),rgba(18,17,15,0) 30%,rgba(18,17,15,0) 70%,rgba(18,17,15,.6))}
+  .bloom-plate{width:100%;max-width:440px;margin:clamp(20px,3vw,36px) 0 0}
+}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -334,6 +409,12 @@ html.paused *{animation-play-state:paused!important}
 <!-- ================= COVER ================= -->
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
   <div class="cv-bg"></div>
+  <div class="cplate" aria-hidden="true">
+    <img class="cwall" id="cwall" src="still-wall.webp" alt="" width="1000" height="1778" decoding="async" fetchpriority="high">
+    <div class="clight"><i class="beam"></i></div>
+    <div class="cscrim"></div>
+    <img class="cvase" id="cvase" src="still-vase.webp" alt="" width="392" height="760" decoding="async" fetchpriority="high">
+  </div>
 
   <div class="cv-fade" aria-hidden="true">
     <div class="cv-ruler l"></div><div class="cv-ruler r"></div>
@@ -377,7 +458,6 @@ html.paused *{animation-play-state:paused!important}
 <main>
 
 <header id="hero">
-  <svg class="hero-orb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="38"/><circle class="dot" cx="50" cy="1" r="1.3"/></svg>
   <div class="mast" data-h style="--d:.1s"><span>Wedding issue</span><span>22.08.2027</span></div>
 
   <h1 class="names" aria-label="Aanya and Reyansh">
@@ -385,7 +465,8 @@ html.paused *{animation-play-state:paused!important}
     <span class="line l2" aria-hidden="true"><span class="ch amp"><i>&amp;</i></span><span class="rt"><span class="ch f2"><i>R</i></span><span class="ch"><i>e</i></span><span class="ch"><i>y</i></span><span class="ch"><i>a</i></span><span class="ch"><i>n</i></span><span class="ch"><i>s</i></span><span class="ch"><i>h</i></span></span></span>
   </h1>
 
-  <div>
+  <div class="hwin" aria-hidden="true"><div class="hphoto"><img id="hcouple" src="couple.webp" alt="" width="1050" height="1400" decoding="async" fetchpriority="high"></div></div>
+  <div class="hero-foot">
     <div class="hero-meta" data-h style="--d:.15s">
       <p class="dnum" aria-hidden="true">22</p>
       <div class="dtxt"><b>August 2027</b>Sunday, 6:30 in the evening<br>The Atelier, Nungambakkam</div>
@@ -429,6 +510,7 @@ html.paused *{animation-play-state:paused!important}
 
 <!-- 3 countdown -->
 <section id="count" class="sec ink">
+  <figure class="plate rings-plate" aria-hidden="true"><img src="rings.webp" alt="" width="1300" height="1300" loading="lazy" decoding="async"></figure>
   <div class="wrap">
     <div class="sec-h" data-r="rise"><span class="no">02</span><span>The countdown</span></div>
     <h2 class="disp" data-r="pop"><span class="mask"><span>Not long now.</span></span></h2>
@@ -450,6 +532,7 @@ html.paused *{animation-play-state:paused!important}
   <div class="wrap">
     <div class="sec-h" data-r="rise"><span class="no">03</span><span>Our story</span></div>
     <h2 class="disp" data-r="pop"><span class="mask"><span>Four small</span></span><span class="mask"><span style="--d:.12s">moments.</span></span></h2>
+    <figure class="plate bleed hands-plate" data-r="rise" aria-hidden="true"><img src="hands.webp" alt="" width="1051" height="654" loading="lazy" decoding="async"></figure>
     <div class="story">
 
       <article class="mo" data-r="rise">
@@ -606,7 +689,10 @@ html.paused *{animation-play-state:paused!important}
   <div class="wrap">
     <div class="sec-h" data-r="rise"><span class="no">07</span><span>RSVP</span></div>
     <div class="rs-grid">
-      <h2 class="disp" data-r="pop"><span class="mask"><span>Will you</span></span><span class="mask"><span style="--d:.12s">join us?</span></span></h2>
+      <div>
+        <h2 class="disp" data-r="pop"><span class="mask"><span>Will you</span></span><span class="mask"><span style="--d:.12s">join us?</span></span></h2>
+        <figure class="plate bloom-plate" data-r="rise" aria-hidden="true"><img src="blossom.webp" alt="" width="720" height="560" loading="lazy" decoding="async"></figure>
+      </div>
       <div>
         <form novalidate id="rsvp-form">
           <label class="fld" data-r="left" style="--d:0s"><span>Your name</span><input type="text" name="name" autocomplete="name" required maxlength="60"></label>
@@ -635,7 +721,7 @@ html.paused *{animation-play-state:paused!important}
 
 <!-- 9 closing -->
 <section id="closing" class="ink" style="position:relative;overflow:clip">
-  <svg class="fin-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="40"/></svg>
+  <div class="cl-photo" aria-hidden="true"><img src="dusk.webp" alt="" width="1000" height="1778" loading="lazy" decoding="async"></div>
   <div class="wrap" style="position:relative">
     <p class="sec-h" data-r="rise"><span class="no">08</span><span>With love</span></p>
     <p class="closer disp" style="margin-top:clamp(24px,4vw,48px)"><span class="mask" data-r="rise" style="--d:0s"><span>See you</span></span><span class="mask"><span style="--d:.14s">on the <em>22nd.</em></span></span></p>
@@ -662,16 +748,49 @@ var RM=H.classList.contains('rm');
 
 /* ---------- pause ambient loops when hidden ---------- */
 D.addEventListener('visibilitychange',function(){H.classList.toggle('paused',D.hidden);});
+/* loops in a section rest while it is off screen */
+if('IntersectionObserver' in window){
+  var offIO=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('off',!en.isIntersecting);});});
+  $$('#hero,main section').forEach(function(s){offIO.observe(s);});
+}
+
+/* ---------- cover: the photograph in layers ---------- */
+(function(){
+  var c=$('#cover');if(!c)return;
+  /* the entrance plays on the real photograph: wait for both layers to decode (1.8 s at most) */
+  var left=2,done=false;
+  function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('ready');});});}
+  ['#cwall','#cvase'].forEach(function(s){var im=$(s);function ok(){if(--left<=0)go();}
+    if(im.complete&&im.naturalWidth){(im.decode?im.decode():Promise.resolve()).then(ok,ok);}else{im.addEventListener('load',ok);im.addEventListener('error',ok);}});
+  setTimeout(go,1800);
+  /* motes drifting in the window light */
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var d='';for(var i=0;i<11;i++){var sz=(2+rnd()*2.6).toFixed(1);d+='<b style="left:'+(30+rnd()*55).toFixed(1)+'%;top:'+(18+rnd()*50).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(9+rnd()*8).toFixed(1)+'s;animation-delay:-'+(rnd()*14).toFixed(1)+'s"></b>';}
+  $('.clight',c).insertAdjacentHTML('beforeend',d);
+  if(RM)return;
+  /* touch signature: wall and vase shift against each other as a finger (or the phone) moves */
+  var L=[[$('#cwall'),-5,-4],[$('.clight',c),-3,-2],[$('#cvase'),-8,-6]];
+  var tx=0,ty=0,cx=0,cy=0,raf=0;
+  function frame(){raf=0;cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;
+    for(var i=0;i<L.length;i++){L[i][0].style.transform='translate3d('+(cx*L[i][1]).toFixed(2)+'px,'+(cy*L[i][2]).toFixed(2)+'px,0)';}
+    if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004&&!H.classList.contains('opened'))raf=requestAnimationFrame(frame);}
+  function aim(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(frame);}
+  c.addEventListener('pointermove',function(e){aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);},{passive:true});
+  c.addEventListener('pointerleave',function(){aim(0,0);});
+  window.addEventListener('deviceorientation',function(e){if(e.gamma==null||H.classList.contains('opened'))return;aim(e.gamma/22,(e.beta-45)/30);},{passive:true});
+})();
 
 /* ---------- opening ---------- */
 var state=0,thumb=$('#thumb'),sl=$('#slider'),slLab=$('#slLab'),ampL=$('#ampL'),ampR=$('#ampR'),mkA=$('#mkA'),mkR=$('#mkR');
-var pv=0,max=0,dragging=false,sx=0;
+var pv=0,max=0,dragging=false,sx=0,plate=$('.cplate');
 function setP(p){
   pv=p;
   thumb.style.transform='translate3d('+(p*max)+'px,0,0)';
   slLab.style.opacity=String(Math.max(0,1-p*1.8));
   ampL.style.transform='translate3d('+(-p*0.2)+'em,0,0)';
   ampR.style.transform='translate3d('+(p*0.2)+'em,0,0)';
+  /* the photograph leans in as the slider travels */
+  if(plate&&!state)plate.style.transform=p?'scale('+(1+p*0.025).toFixed(4)+')':'';
   thumb.setAttribute('aria-valuenow',String(Math.round(p*100)));
 }
 function measureMax(){max=Math.max(0,sl.clientWidth-thumb.offsetWidth);}
@@ -679,6 +798,8 @@ function pos(ch){var ln=ch.parentNode.closest('.line'),lr=ln.getBoundingClientRe
 function openInvite(){
   if(state||RM)return;
   state=1;
+  $('#cover').classList.add('ready');
+  if(plate)plate.style.transform='';
   H.classList.add('opening');
   H.classList.remove('dragging');
   window.scrollTo(0,0);
@@ -865,6 +986,29 @@ tickCd();setInterval(function(){if(!D.hidden)tickCd();},1000);
     py=Math.max(60,Math.min(innerHeight*0.6,r.top+r.height*0.38));
     ask();
   },{passive:true});
+})();
+
+/* ---------- photographs drift a little slower than the page ---------- */
+(function(){
+  if(RM)return;
+  var items=$$('.plate img,.cl-photo img').map(function(im){return {im:im,box:im.parentNode,on:false};});
+  var hero=$('#hero'),hc=$('#hcouple'),raf=0;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){items.forEach(function(it){if(it.box===en.target)it.on=en.isIntersecting;});});ask();});
+    items.forEach(function(it){io.observe(it.box);});
+  }else{items.forEach(function(it){it.on=true;});}
+  function f(){
+    raf=0;var vh=innerHeight,y=window.pageYOffset;
+    if(hc&&y<hero.offsetHeight)hc.style.transform='translate3d(0,'+Math.min(y*.12,hc.parentNode.offsetHeight*.038).toFixed(1)+'px,0)';
+    items.forEach(function(it){
+      if(!it.on)return;
+      var r=it.box.getBoundingClientRect(),k=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);
+      it.im.style.transform='translate3d(0,'+(k*-r.height*.045).toFixed(1)+'px,0)';
+    });
+  }
+  function ask(){if(!raf)raf=requestAnimationFrame(f);}
+  window.addEventListener('scroll',ask,{passive:true});
+  window.addEventListener('resize',ask);
 })();
 })();
 </script>

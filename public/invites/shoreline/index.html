@@ -13,6 +13,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f5c63">
 <meta name="description" content="Maya and Ashwin are getting married at the beach in Mahabalipuram on 30 January 2027. A sample invite by The Extra Hands.">
+<link rel="preload" as="image" href="scene.webp">
+<link rel="preload" as="image" href="hero.webp">
+<link rel="preload" as="image" href="couple.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Caveat:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -23,7 +26,8 @@
   --serif:'Fraunces',Georgia,'Times New Roman',serif;--hand:'Caveat','Segoe Print','Bradley Hand',cursive;--sans:'Nunito Sans',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html.js{scroll-behavior:smooth}}
 html.js:not(.opened),html.js:not(.opened) body{overflow:hidden;height:100%}
 body{font:400 17px/1.65 var(--sans);color:var(--ink);background:var(--teal2);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
@@ -35,9 +39,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- desktop backdrop ---------- */
 .bgdeco{display:none}
 @media (min-width:900px){
-  body{background:linear-gradient(180deg,#0a4149,#0f5c63 45%,#0a4149)}
-  .bgdeco{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-  .page{box-shadow:0 0 90px rgba(0,20,25,.45)}
+  body{background:#0b4a52}
+  .bgdeco{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bgdeco .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.5}
+  .bgdeco::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,58,66,.5),rgba(8,58,66,.86) 30%,rgba(8,58,66,.86) 70%,rgba(8,58,66,.5))}
+  .bgdeco .o{position:absolute;z-index:1;height:auto}
+  .page{outline:1px solid rgba(252,249,240,.12)}
 }
 .page{position:relative;z-index:1;max-width:480px;margin:0 auto;background:var(--sand);overflow:hidden}
 
@@ -46,93 +53,124 @@ button,input,select,textarea{font:inherit;color:inherit}
   background:rgba(252,249,240,.92);color:var(--teal);font:600 13px/1 var(--sans);padding:7px 12px;border-radius:99px;
   white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,40,45,.18)}
 
-/* ---------- cover ---------- */
-#cover{position:fixed;inset:0;z-index:70;overflow:hidden;cursor:pointer;
-  background:linear-gradient(180deg,#c3a572 0,#d2b98a 22%,#e0cda3 55%,#ecdcb9 100%)}
-.cover-sea{position:absolute;left:0;top:0;width:100%;height:clamp(116px,18svh,170px)}
-.cover-sea svg{width:100%;height:100%}
-.tide{animation:tide 5s ease-in-out infinite alternate}
-@keyframes tide{from{transform:translateY(0)}to{transform:translateY(5px)}}
-.stage{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,480px,52svh);transform:translateX(-50%)}
-.art{position:absolute;inset:0;width:100%;height:100%}
-.cta{position:absolute;left:0;right:0;bottom:max(22px,calc(env(safe-area-inset-bottom) + 14px));display:flex;flex-direction:column;align-items:center;gap:2px}
-#open-invite{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:12px 30px 12px 22px;border:0;border-radius:99px;
-  background:var(--coral);color:#fff;font:600 20px/1 var(--serif);letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 0 #8f2f1e,0 12px 22px rgba(80,40,20,.3);
-  transition:transform .15s ease,box-shadow .15s ease}
-#open-invite:active{transform:translateY(4px);box-shadow:0 2px 0 #8f2f1e,0 4px 10px rgba(80,40,20,.3)}
+/* ---------- cover: a painted shore, names written in its wet sand ---------- */
+#cover{position:fixed;inset:0;z-index:70;overflow:hidden;cursor:pointer;background:#d6b68c}
+.cback{display:none}
+/* one 9:16 box that covers the screen, so the names always sit on the same patch of sand */
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,56.25vh);height:max(100vh,177.78vw);transform:translate(-50%,-50%);overflow:hidden}
+@supports (height:100svh){.stage{width:max(100vw,56.25svh);height:max(100svh,177.78vw)}}
+.cpic{position:absolute;inset:-2.5%;will-change:transform}
+.cpic>img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transform-origin:50% 62%;transition:transform 3.6s cubic-bezier(.2,.7,.2,1)}
+#cover.ready .cpic>img{transform:none}
+html.wash-in .cpic>img{transform:scale(1.07) translate3d(0,-2%,0);transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
+.cscrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(236,212,174,0) 47%,rgba(236,212,174,.5) 55%,rgba(236,212,174,.68) 66%,rgba(230,204,164,.7) 86%,rgba(214,182,140,.5) 100%)}
+/* sparkle on the water: the quiet layer */
+.glints{position:absolute;left:34%;right:0;top:39%;height:24%;pointer-events:none}
+.glints b{position:absolute;width:7px;height:7px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fffdf3 0,rgba(255,244,214,.85) 35%,rgba(255,236,200,0) 70%);animation:glint 4.6s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.95;transform:scale(1.25)}60%{opacity:.5;transform:scale(1)}}
+html.wash-in .glints{opacity:0;transition:opacity .4s}
+.sandwrite{position:absolute;left:6%;width:88%;top:50.5%;height:33%;overflow:visible;opacity:0;transform:translate3d(0,8px,0) scale(1.03);
+  transition:opacity 1.3s ease .3s,transform 1.8s cubic-bezier(.2,.7,.2,1) .3s}
+#cover.ready .sandwrite{opacity:1;transform:none}
+html.wash-in .sandwrite{opacity:0;transition:opacity .6s ease .5s}
+/* painted shells lying in front, closest to the eye */
+.cfg{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.cfg img{position:absolute;height:auto}
+.cfg .f1{left:-16px;bottom:calc(76px + env(safe-area-inset-bottom));width:min(26vw,118px);transform:rotate(-16deg)}
+.cfg .f2{right:-14px;bottom:calc(104px + env(safe-area-inset-bottom));width:min(21vw,92px);transform:rotate(20deg)}
+.cfg .f3{right:-6px;bottom:calc(22px + env(safe-area-inset-bottom));width:min(14vw,60px);transform:rotate(-8deg)}
+.cta{position:absolute;left:0;right:0;bottom:max(22px,calc(env(safe-area-inset-bottom) + 14px));display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+#open-invite{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:12px 30px 12px 22px;border:0;border-bottom:5px solid #8f2f1e;border-radius:99px;
+  background:var(--coral);color:#fff;font:600 20px/1 var(--serif);letter-spacing:.01em;cursor:pointer;transition:transform .15s ease}
+#open-invite:active{transform:translateY(3px)}
 #open-invite:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
-#open-invite::after{content:"";position:absolute;inset:-6px;border-radius:99px;border:2px solid var(--coral2);opacity:0;animation:ring 2.6s ease-out infinite}
-@keyframes ring{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.18,1.4);opacity:0}}
-#open-invite svg{width:30px;height:27px}
-.hint{font:500 22px/1.2 var(--hand);color:#7b5d31;text-shadow:1px 1px 0 rgba(255,246,224,.8)}
-.sidedeco{display:none}
-@media (min-width:900px){.sidedeco{display:block;position:absolute;inset:0;width:100%;height:100%}.wetg{display:none}}
-.cover-fade-hide{}
+#open-invite::after{content:"";position:absolute;inset:-6px;border-radius:99px;border:2px solid #fff3dc;opacity:0;animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.94);opacity:.8}100%{transform:scale(1.18,1.4);opacity:0}}
+#open-invite img{width:32px;height:auto}
+.hint{font:600 22px/1.2 var(--hand);color:#5d421c;text-shadow:0 1px 0 rgba(255,246,224,.9)}
+@media (min-aspect-ratio:5/8){
+  /* wide screens: the sharp painting stands in a centre column over a washed copy of itself */
+  .cback{display:block;position:absolute;inset:-4%;will-change:transform}
+  .cback img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+  .cback::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,74,82,.55),rgba(11,74,82,.78) 40%,rgba(11,74,82,.78) 60%,rgba(11,74,82,.55))}
+  .stage{width:56.25vh;height:100vh;box-shadow:none;outline:1px solid rgba(255,243,220,.35)}
+  @supports (height:100svh){.stage{width:56.25svh;height:100svh}}
+  .cfg{left:calc(50% - 28.125vh);right:calc(50% - 28.125vh)}
+  .cfg .f1{width:118px}.cfg .f2{width:92px}.cfg .f3{width:60px}
+  .cside{display:block}
+}
+.cside{display:none;position:absolute;inset:0;pointer-events:none;will-change:transform}
+.cside img{position:absolute;height:auto}
 html.wash-out #cover{background:transparent}
-html.wash-out .cover-sea,html.wash-out .stage,html.wash-out .sidedeco{visibility:hidden}
+html.wash-out .stage,html.wash-out .cback,html.wash-out .cfg,html.wash-out .cside,html.wash-out .cta{visibility:hidden}
 html.cover-done #cover{visibility:hidden;pointer-events:none}
 html.opened.cover-done #cover{display:none}
 
-/* the wash: four translucent layers fall over the screen, then pull back */
-.wv{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;transform:translate3d(0,calc(-100% - 200px),0);will-change:transform}
-.wv .body{position:absolute;inset:0}
-.wv .edge{position:absolute;left:0;width:100%;top:calc(100% - 1px);height:170px}
+/* the wash: painted sea falls over the screen, then pulls back */
+.wv{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;transform:translate3d(0,calc(-100% - 240px),0);will-change:transform}
+.wv .body{position:absolute;inset:0 0 140px 0}
+.wv .edge{position:absolute;left:0;width:100%;top:calc(100% - 1px);height:120px}
 .wv .edge svg{width:100%;height:100%}
-.wv-d{z-index:1}.wv-d .body{background:#083a42}
-.wv-t{z-index:2}.wv-t .body{background:linear-gradient(180deg,rgba(15,92,99,.93),rgba(20,110,114,.93))}
-.wv-g{z-index:3}.wv-g .body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cg fill='none' stroke='%23f2fbf7' stroke-linecap='round' stroke-opacity='.55' stroke-width='2'%3E%3Cpath d='M8 30q14 -9 28 0t28 0'/%3E%3Cpath d='M98 78q14 -9 28 0t28 0t24 0'/%3E%3Cpath d='M30 104q10 -6 20 0'/%3E%3C/g%3E%3Cg fill='%23fbfffd' fill-opacity='.6'%3E%3Ccircle cx='132' cy='24' r='3'/%3E%3Ccircle cx='144' cy='34' r='1.8'/%3E%3Ccircle cx='62' cy='66' r='2.4'/%3E%3Ccircle cx='18' cy='86' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/180px 120px,linear-gradient(180deg,rgba(165,214,201,.8),rgba(125,192,178,.8))}
-.wv-t .body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='150'%3E%3Cg fill='none' stroke='%23a5d6c9' stroke-linecap='round' stroke-opacity='.35' stroke-width='2'%3E%3Cpath d='M10 40q16 -10 32 0t32 0'/%3E%3Cpath d='M120 110q16 -10 32 0t32 0'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,rgba(15,92,99,.93),rgba(20,110,114,.93))}
-.wv-f{z-index:4}.wv-f .body{background:transparent}
-@keyframes wvin{from{transform:translate3d(0,calc(-100% - 200px),0)}to{transform:translate3d(0,0,0)}}
-@keyframes wvout{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(-100% - 200px),0)}}
+.wv .pw{position:absolute;left:0;width:100%;bottom:-54px;height:auto;min-height:70%;object-fit:cover;object-position:50% 100%}
+.wv-p{z-index:2}.wv-p .body{background:linear-gradient(180deg,#4f817f,#8f9a8a 45%,#ac9981)}.wv-p .pw{transform:scaleX(-1)}
+.wv-f{z-index:3}.wv-f .body{background:linear-gradient(180deg,#5d8c88,#99a08e 45%,#ac9981)}
+#cover.wl .wv-f .body{background:linear-gradient(180deg,rgba(80,128,124,.45) 0,rgba(172,153,129,.2) 50%),url(ev-waves.webp) center top/cover no-repeat,#ac9981}
+@keyframes wvin{from{transform:translate3d(0,calc(-100% - 240px),0)}to{transform:translate3d(0,0,0)}}
+@keyframes wvout{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(-100% - 240px),0)}}
 html.wash-in .wv{animation:wvin 1.2s cubic-bezier(.25,.75,.3,1) both}
 html.wash-out .wv{animation:wvout 1.2s cubic-bezier(.55,0,.35,1) both}
-html.wash-in .wv-f{animation-delay:0s}html.wash-in .wv-g{animation-delay:.1s}html.wash-in .wv-t{animation-delay:.2s}html.wash-in .wv-d{animation-delay:.3s}
-html.wash-out .wv-f{animation-delay:.3s}html.wash-out .wv-g{animation-delay:.2s}html.wash-out .wv-t{animation-delay:.1s}html.wash-out .wv-d{animation-delay:0s}
+html.wash-in .wv-f{animation-delay:0s}html.wash-in .wv-p{animation-delay:.14s}
+html.wash-out .wv-f{animation-delay:.14s}html.wash-out .wv-p{animation-delay:0s}
 
 /* ---------- finger marks ---------- */
 #marks{position:fixed;inset:0;z-index:75;pointer-events:none}
-.fm{position:absolute;left:0;top:0;width:15px;height:21px;border-radius:50%;opacity:0;background:rgba(150,115,70,.2);
-  box-shadow:inset 1.5px 1.5px 0 rgba(255,248,226,.55),inset -2px -2px 3px rgba(90,64,30,.38)}
+.fm{position:absolute;left:0;top:0;width:15px;height:21px;border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse at 60% 62%,rgba(90,64,30,.42),rgba(150,115,70,.24) 55%,rgba(255,248,226,.35) 78%,rgba(255,248,226,0) 100%)}
 
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;padding:158px 22px 70px;text-align:center;
-  background:linear-gradient(180deg,#c7aa78 0,#d6bf90 18%,#e3d0a6 50%,#ead9b6 100%)}
-.hsea{position:absolute;left:0;top:0;width:100%;height:150px;overflow:hidden}
-.hsea svg{position:absolute;left:0;top:0;width:200%;height:100%}
-.hsea .a{animation:drift 26s linear infinite}
-.hsea .b{animation:drift 17s linear infinite reverse}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---------- hero: names over the painted surf, the couple on the wet sand ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:62px 18px 0;text-align:center;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#d9b88a}
+.hall{position:absolute;inset:0;overflow:hidden;pointer-events:none;will-change:transform}
+.hall img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.12);transform-origin:50% 85%;transition:transform 6s cubic-bezier(.2,.6,.2,1) .2s}
+html.opened .hall img{transform:none}
+.hall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,238,216,.94) 0,rgba(250,238,216,.88) 30%,rgba(250,238,216,.55) 45%,rgba(250,238,216,0) 58%)}
+.hin{position:relative;z-index:1}
 .eyebrow{font:700 15px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
 .hero .eyebrow{color:#6e5328}
-.names{margin-top:14px;display:flex;flex-direction:column;align-items:center;font-family:var(--hand);font-weight:700;line-height:.95;color:var(--sandink);
-  text-shadow:2px 2.5px 0 rgba(255,248,226,.9),-1px -1px 1px rgba(80,55,25,.4)}
-.nm{font-size:clamp(88px,28vw,132px);display:block}
+.names{margin-top:8px;display:flex;flex-direction:column;align-items:center;font-family:var(--hand);font-weight:700;line-height:.92;color:#6b4a22;
+  text-shadow:2px 2.5px 0 rgba(255,248,226,.95),-1px -1px 1px rgba(80,55,25,.35)}
+.nm{font-size:clamp(74px,22vw,110px);display:block}
 .nm:first-child{transform:rotate(-3deg)}
 .nm:last-child{transform:rotate(2.5deg)}
-.amp{position:relative;display:grid;place-items:center;width:112px;height:100px;margin:-4px 0 -2px;font:700 52px/1 var(--hand)}
+.amp{position:relative;display:grid;place-items:center;width:84px;height:70px;margin:-2px 0 0;font:700 42px/1 var(--hand)}
 .amp svg{position:absolute;inset:0;width:100%;height:100%}
 .amp b{position:relative;top:-2px;font-weight:700}
 .ch{display:inline-block}
 .js .ch{opacity:0}
 html.opened .ch{animation:inksand .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(1.25s + var(--i) * .1s)}
 @keyframes inksand{from{opacity:0;transform:translateY(14px) scale(1.25)}to{opacity:1;transform:none}}
-.hdate{margin-top:20px;font:600 clamp(24px,7vw,30px)/1.2 var(--serif);color:var(--teal)}
-.htown{margin-top:4px;font:700 15px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6e5328}
-.hline{margin:20px auto 0;max-width:19em;font-size:19px;color:var(--ink)}
-.dec{position:absolute;pointer-events:none;filter:drop-shadow(2px 3px 2px rgba(107,79,40,.3))}
-.d1{width:62px;height:62px;right:18px;top:176px;transform:rotate(16deg)}
-.d2{width:56px;height:50px;left:14px;top:228px;transform:rotate(-22deg)}
-.d3{width:50px;height:50px;left:22px;bottom:96px;transform:rotate(8deg)}
-.d4{width:58px;height:52px;right:20px;bottom:70px;transform:rotate(24deg)}
-.d5{width:44px;height:44px;left:46%;bottom:34px}
+.hdate{margin-top:14px;font:600 clamp(23px,6.6vw,29px)/1.2 var(--serif);color:var(--teal2)}
+.hcw{position:relative;z-index:1;margin-top:auto;height:44vh;height:44svh;max-height:470px;min-height:300px;aspect-ratio:622/1000;will-change:transform}
+.hcw::before{content:"";position:absolute;left:-14%;right:-14%;bottom:-2%;height:9%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(74,48,20,.42),rgba(74,48,20,.18) 60%,rgba(74,48,20,0))}
+.hcouple{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.js .hcw .hcouple{opacity:0;transform:translateY(26px) scale(.96);transition:opacity 1.2s ease 1.6s,transform 1.5s cubic-bezier(.2,.7,.2,1) 1.6s}
+html.opened .hcw .hcouple{opacity:1;transform:none}
+.dec{position:absolute;pointer-events:none;z-index:1;height:auto}
+.d1{width:76px;right:4%;bottom:5%;transform:rotate(16deg)}
 .js .hero .rise{opacity:0;transform:translateY(14px)}
 html.opened .hero .rise{animation:risein .9s ease both;animation-delay:calc(2.1s + var(--d,0s))}
 @keyframes risein{to{opacity:1;transform:none}}
 .js .hero .dec{opacity:0}
 html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;animation-delay:2.2s}
 @keyframes washup{from{opacity:0;transform:translateY(40px) scale(.8)}to{opacity:1}}
-.hsea+.hero-in{position:relative}
+/* the band under the first screen: the rest of the welcome on painted sand */
+.hinfo{position:relative;padding:34px 26px 40px;text-align:center;background:#ecdcb9;
+  background-image:linear-gradient(rgba(240,226,196,.74),rgba(240,226,196,.86)),url(sand.webp);background-size:auto,100% auto;background-position:0 0,center 30%;background-repeat:no-repeat}
+.htown{font:700 15px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6e5328}
+.hline{margin:12px auto 0;max-width:19em;font-size:19px;color:var(--ink)}
+.hinfo .o1{position:absolute;right:-10px;top:-34px;width:70px;height:auto;transform:rotate(14deg);z-index:2}
 
 /* ---------- sections ---------- */
 .sec{position:relative;padding:76px 22px 70px}
@@ -144,6 +182,16 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 .sec.teal2{background:var(--teal);color:var(--foam)}.sec.teal2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14'%3E%3Cpath d='M0 14A22 14 0 0 1 44 14Z' fill='%230f5c63'/%3E%3C/svg%3E")}
 .sec.deep{background:var(--deep);color:var(--foam)}.sec.deep::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14'%3E%3Cpath d='M0 14A22 14 0 0 1 44 14Z' fill='%23083a42'/%3E%3C/svg%3E")}
 .sec.teal .eyebrow,.sec.teal2 .eyebrow,.sec.deep .eyebrow{color:var(--glass)}
+/* painted grounds: the shore picture and its crops under a colour wash */
+.sec.foam,.sec.sand{background-image:linear-gradient(180deg,rgba(244,234,208,.7) 0,rgba(244,234,208,.84) 360px,rgba(244,234,208,.97) 620px),url(sand.webp);
+  background-size:auto,100% auto;background-position:0 0,center top;background-repeat:no-repeat}
+.sec.sand{background-image:linear-gradient(180deg,rgba(234,217,182,.68) 0,rgba(234,217,182,.82) 360px,rgba(234,217,182,.97) 620px),url(sand.webp)}
+.sec.glass{background-image:linear-gradient(180deg,rgba(207,232,223,.7) 0,rgba(207,232,223,.82) 420px,rgba(207,232,223,.97) 640px),url(hero.webp);background-size:auto,100% auto;background-position:0 0,center top;background-repeat:no-repeat}
+#notes.sec.glass{background-image:linear-gradient(180deg,rgba(207,232,223,.97) 0,rgba(207,232,223,.97) calc(100% - 700px),rgba(207,232,223,.8) calc(100% - 380px),rgba(207,232,223,.72) 100%),url(scene.webp);background-position:0 0,center bottom}
+.sec.teal{background-image:linear-gradient(180deg,rgba(11,74,82,.8),rgba(11,74,82,.88)),url(hero.webp);background-size:auto,cover;background-position:0 0,center top;background-repeat:no-repeat}
+.sec.teal2{background-image:linear-gradient(180deg,rgba(15,92,99,.84),rgba(11,74,82,.9)),url(scene.webp);background-size:auto,cover;background-position:0 0,center 30%;background-repeat:no-repeat}
+.orn{position:absolute;pointer-events:none;height:auto;z-index:0}
+.sec>.orn~:not(.orn){position:relative;z-index:1}
 .sh{position:relative;overflow:hidden;text-align:center;padding:6px 0 10px;margin-bottom:30px}
 .sh h2{font-size:clamp(32px,9vw,40px);margin-top:8px}
 .mw{display:none}
@@ -166,8 +214,8 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 
 /* families */
 .fam{display:grid;gap:22px}
-.card{position:relative;background:var(--foam);border-radius:26px;padding:30px 24px 28px;text-align:center;box-shadow:0 10px 26px rgba(100,76,38,.14)}
-.card svg.ic{width:54px;height:50px;margin:0 auto 12px}
+.card{position:relative;background:rgba(252,249,240,.94);border-radius:26px;padding:30px 24px 28px;text-align:center;border:1.5px solid rgba(141,109,62,.22)}
+.card .ic{display:block;width:70px;height:auto;margin:0 auto 12px}
 .card .who{font:600 15px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
 .card p{font-size:18px}
 .card .name{display:block;margin-top:10px;font:700 56px/1 var(--hand);color:var(--sandink);text-shadow:1.5px 2px 0 rgba(255,248,226,.9)}
@@ -183,10 +231,10 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 .cd-done .cd{display:none}.cd-done #married{display:block}
 .cd-note{text-align:center;margin:22px auto 0;max-width:20em;color:#d3ece3}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:99px;border:0;text-decoration:none;
-  font:700 17px/1.1 var(--sans);cursor:pointer;background:var(--coral);color:#fff;box-shadow:0 5px 0 #8f2f1e;transition:transform .12s ease,box-shadow .12s ease}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8f2f1e}
+  font:700 17px/1.1 var(--sans);cursor:pointer;background:var(--coral);color:#fff;border-bottom:5px solid #8f2f1e;transition:transform .12s ease}
+.btn:active{transform:translateY(3px)}
 .btn:focus-visible,.pill:focus-within,a:focus-visible{outline:3px solid var(--coral2);outline-offset:3px}
-.btn.light{background:var(--foam);color:var(--teal);box-shadow:0 5px 0 #6fa79f}
+.btn.light{background:var(--foam);color:var(--teal);border-bottom-color:#6fa79f}
 .cta-row{display:flex;justify-content:center;margin-top:30px}
 .bub{position:absolute;bottom:0;border-radius:50%;border:1.5px solid rgba(252,249,240,.35);background:rgba(255,255,255,.07);opacity:0;animation:bub 9s ease-in infinite}
 .bub:nth-child(1){left:8%;width:14px;height:14px}.bub:nth-child(2){left:30%;width:9px;height:9px;animation-delay:3s;animation-duration:11s}
@@ -194,12 +242,14 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 .bub:nth-child(5){left:92%;width:8px;height:8px;animation-delay:7s}
 @keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-300px);opacity:0}}
 .bubs{position:absolute;left:0;right:0;bottom:30px;height:320px;pointer-events:none;overflow:hidden}
+.idle .bub,.idle .mw{animation-play-state:paused}
 
 /* story */
 .story{position:relative;display:grid;gap:34px;padding-left:80px}
 .story::before{content:"";position:absolute;left:30px;top:20px;bottom:20px;width:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='48'%3E%3Cpath d='M7 0C14 12 0 12 7 24C14 36 0 36 7 48' fill='none' stroke='%230f5c63' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") repeat-y}
 .mom{position:relative}
-.mom .ico{position:absolute;left:-80px;top:-4px;width:62px;height:62px;border-radius:50%;background:var(--foam);box-shadow:0 4px 12px rgba(100,76,38,.2);display:grid;place-items:center}
+.mom .ico{position:absolute;left:-80px;top:-4px;width:62px;height:62px;border-radius:50%;background:var(--foam);border:1.5px solid rgba(15,92,99,.25);display:grid;place-items:center}
+.mpic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-top:14px;border:3px solid var(--foam)}
 .mom .ico svg{width:42px;height:42px}
 .mom .yr{font:700 15px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--coral)}
 .mom h3{font-size:24px;margin:4px 0 6px}
@@ -207,9 +257,9 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 
 /* events */
 .evs{display:grid;gap:26px}
-.ev{position:relative;background:var(--foam);border-radius:28px;padding:0 24px 26px;overflow:hidden;box-shadow:0 12px 28px rgba(15,92,99,.16)}
-.ev .top{margin:0 -24px 18px;height:96px;display:block}
-.ev .top svg{width:100%;height:100%}
+.ev{position:relative;background:var(--foam);border-radius:28px;padding:0 24px 26px;overflow:hidden;border:1.5px solid rgba(15,92,99,.2)}
+.ev .top{margin:0 -24px 18px;height:132px;display:block;overflow:hidden}
+.ev .top img{display:block;width:100%;height:100%;object-fit:cover}
 .ev h3{font-size:30px}
 .ev .tag{margin:4px 0 14px;font:700 15px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
 .ev dl{display:grid;gap:8px;margin-bottom:14px}
@@ -219,7 +269,7 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 .ev p.d{font-size:17px}
 
 /* venue */
-.venue-art{border-radius:26px;overflow:hidden;box-shadow:0 12px 28px rgba(100,76,38,.2);background:#ecdcb9}
+.venue-art{border-radius:26px;overflow:hidden;border:3px solid var(--foam);background:#ecdcb9}
 .venue-art svg{width:100%;height:auto}
 .draw{stroke-dasharray:1;stroke-dashoffset:1}
 .venue-art.in .draw{animation:draw 2.2s ease-out .2s forwards}
@@ -235,13 +285,13 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 
 /* notes */
 .notes{display:grid;gap:18px}
-.note{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:start;background:rgba(252,249,240,.7);padding:18px 18px 18px 16px;border-radius:22px}
+.note{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:start;background:rgba(252,249,240,.86);padding:18px 18px 18px 16px;border-radius:22px}
 .note svg{width:54px;height:54px}
 .note h3{font-size:21px;margin-bottom:2px}
 .note p{font-size:17px}
 
 /* rsvp */
-.rsvp-box{background:var(--foam);color:var(--ink);border-radius:28px;padding:30px 22px 26px;box-shadow:0 14px 30px rgba(0,30,35,.3)}
+.rsvp-box{background:var(--foam);color:var(--ink);border-radius:28px;padding:30px 22px 26px}
 .f{display:block;margin-bottom:18px}
 .f>span,.legend{display:block;font:700 15px/1.3 var(--sans);letter-spacing:.06em;color:var(--teal);margin-bottom:7px}
 .f input,.f select,.f textarea{width:100%;min-height:52px;padding:12px 14px;border:2px solid #b9d6cc;border-radius:16px;background:#fff;font-size:17px}
@@ -254,13 +304,20 @@ html.opened .hero .dec{animation:washup 1.2s cubic-bezier(.2,.8,.3,1) both;anima
 .err{min-height:24px;margin:-6px 0 10px;color:#a5301d;font-weight:700;font-size:16px}
 .fine{margin-top:14px;text-align:center;font-size:15px;color:#4c6b6e}
 #thanks{display:none;text-align:center;padding:10px 4px}
-#thanks svg{width:90px;height:80px;margin:0 auto 10px}
+#thanks img{display:block;width:96px;height:auto;margin:0 auto 10px}
 #thanks h3{font-size:30px;margin-bottom:6px}
 .rsvp-done form{display:none}.rsvp-done #thanks{display:block}
 .rsvp-intro{text-align:center;margin:-8px auto 26px;max-width:21em;color:#d3ece3}
 
 /* closing */
-.closing{text-align:center;padding-bottom:40px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.closing{text-align:center;padding-bottom:30px;display:flex;flex-direction:column;justify-content:center}
+.endart{position:relative;height:min(128vw,560px,54vh);margin:34px -22px 0;overflow:hidden}
+.endart .es{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.endart::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#083a42 0,rgba(8,58,66,.55) 14%,rgba(8,58,66,0) 32%,rgba(8,58,66,0) 84%,#083a42 100%)}
+.endart .ecw{position:absolute;left:50%;bottom:5%;height:40%;aspect-ratio:622/1000;transform:translateX(-50%);z-index:2}
+.endart .ecw::before{content:"";position:absolute;left:-16%;right:-16%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,36,14,.45),rgba(60,36,14,0))}
+.endart .ec{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.endart+#made-by{margin-top:0;border-top:0;padding-top:14px}
 .closing .cta-row{margin-top:0}
 html:not(.js) #cover{display:none}
 .closing h2{font-size:clamp(34px,10vw,46px)}
@@ -271,12 +328,14 @@ html:not(.js) #cover{display:none}
 #made-by a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--foam);font-weight:700}
 #made-by a.get{color:var(--glass)}
 
-@media (max-width:359px){.nm{font-size:84px}.tile b{font-size:25px}}
+@media (max-width:359px){.tile b{font-size:25px}}
 @media (min-width:900px){.hero{min-height:max(100svh,860px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.js .sh .t,.js .ch,.js .hero .rise,.js .hero .dec,.js .venue-art .pin{opacity:1!important;transform:none!important}
-  .js .mw,.bub{display:none!important}
+  .js .rv,.js .sh .t,.js .ch,.js .hero .rise,.js .hero .dec,.js .venue-art .pin,.js .hcw .hcouple,.sandwrite{opacity:1!important;transform:none!important}
+  .cpic>img,.hall img{transform:none!important}
+  .js .hero .d1{transform:rotate(16deg)!important}
+  .js .mw,.bub,.glints{display:none!important}
   .draw{stroke-dashoffset:0}
   html.js:not(.opened),html.js:not(.opened) body{overflow:hidden}
 }
@@ -307,9 +366,6 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 </symbol>
 <symbol id="s-glass" viewBox="0 0 40 40"><path d="M8 14C10 5 26 3 33 11C38 18 32 33 20 35C9 36 5 24 8 14Z" fill="#8fd3c3" fill-opacity=".85" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><path d="M13 14C15 10 22 9 26 12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="s-pebble" viewBox="0 0 40 26"><ellipse cx="20" cy="13" rx="18" ry="10.5" fill="#cdbb98" stroke="#a89068" stroke-width="2"/><ellipse cx="14" cy="9" rx="6" ry="2.6" fill="#e9dcc0"/></symbol>
-<filter id="sh" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="2" dy="3" stdDeviation="2.2" flood-color="#6b4f28" flood-opacity=".38"/></filter>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .16 0 0 0 .55 0"/></filter>
-<linearGradient id="wetg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a58" stop-opacity=".55"/><stop offset="1" stop-color="#a98a58" stop-opacity="0"/></linearGradient>
 <g id="names"><text x="200" y="320" font-size="110" text-anchor="middle" textLength="236" lengthAdjust="spacingAndGlyphs" transform="rotate(-3 200 290)">Maya</text>
 <text x="200" y="520" font-size="108" text-anchor="middle" textLength="262" lengthAdjust="spacingAndGlyphs" transform="rotate(2.5 200 490)">Ashwin</text>
 <text x="200" y="217" font-size="30" text-anchor="middle" textLength="262" lengthAdjust="spacingAndGlyphs" font-weight="500">together with our families</text>
@@ -320,90 +376,90 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 </defs>
 </svg>
 
-<svg class="bgdeco" viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2" stroke-linecap="round">
-    <path d="M-20 120q60 -24 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0"/>
-    <path d="M-20 240q60 -24 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0"/>
-    <path d="M-20 360q60 -24 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0"/>
-    <path d="M-20 480q60 -24 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0"/>
-    <path d="M-20 600q60 -24 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0"/>
-    <path d="M-20 720q60 -24 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0"/>
-  </g>
-  <g opacity=".5" filter="url(#sh)"><use href="#s-shell" x="150" y="520" width="120" height="110" transform="rotate(-18 210 575)"/><use href="#s-star" x="1120" y="170" width="120" height="120" transform="rotate(20 1180 230)"/><use href="#s-spiral" x="1090" y="560" width="96" height="96"/><use href="#s-dollar" x="170" y="150" width="90" height="90"/></g>
-</svg>
+<div class="bgdeco" aria-hidden="true">
+  <img class="bgp" src="scene.webp" alt="" decoding="async">
+  <img class="o" src="coral.webp" alt="" loading="lazy" style="left:7%;top:12%;width:150px;transform:rotate(-10deg)">
+  <img class="o" src="starfish.webp" alt="" loading="lazy" style="left:13%;bottom:12%;width:130px;transform:rotate(14deg)">
+  <img class="o" src="conch.webp" alt="" loading="lazy" style="right:8%;top:18%;width:170px;transform:rotate(18deg)">
+  <img class="o" src="sanddollar.webp" alt="" loading="lazy" style="right:13%;bottom:14%;width:120px">
+</div>
 
 <div id="marks" aria-hidden="true"></div>
 <div id="sample-tag">Sample invite · made-up couple</div>
 
 <!-- ======================= COVER ======================= -->
 <div id="cover" role="dialog" aria-label="Wedding invitation cover. Tap to open.">
-  <div class="cover-sea" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="none"><defs><linearGradient id="seag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c8a91"/><stop offset=".55" stop-color="#66bdb1"/><stop offset="1" stop-color="#a8dccd"/></linearGradient></defs><rect width="400" height="110" fill="url(#seag)"/><g class="tide" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"><path d="M-10 26 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M-30 52 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M-5 78 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/></g><path d="M0 100 H400 V132 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 a16.67 13 0 0 1 -33.33 0 Z" fill="#b99b66" fill-opacity=".55"/><path d="M0 100 H400 V124 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 Z" fill="#fff" fill-opacity=".55"/><path d="M0 84 H400 V114 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 a14.29 13 0 0 1 -28.57 0 Z" fill="#fbf8ef"/><path d="M0 70 H400 V96 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 a22.22 12 0 0 1 -44.44 0 Z" fill="#cdeee3" fill-opacity=".72"/><g fill="#fff" fill-opacity=".8"><circle cx="40" cy="140" r="3"/><circle cx="118" cy="146" r="2"/><circle cx="190" cy="141" r="3.4"/><circle cx="262" cy="147" r="2"/><circle cx="330" cy="142" r="3"/><circle cx="384" cy="148" r="2"/></g></svg></div>
-  <svg class="sidedeco" viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g filter="url(#sh)"><use href="#s-shell" x="120" y="250" width="110" height="100" transform="rotate(-20 175 300)"/><use href="#s-star" x="260" y="520" width="104" height="104" transform="rotate(14 312 572)"/><use href="#s-spiral" x="80" y="560" width="80" height="80"/><use href="#s-dollar" x="300" y="200" width="70" height="70"/><use href="#s-pebble" x="190" y="430" width="60" height="40"/>
-    <use href="#s-shell" x="1100" y="520" width="120" height="110" transform="rotate(24 1160 575)"/><use href="#s-star" x="1010" y="230" width="100" height="100" transform="rotate(-24 1060 280)"/><use href="#s-dollar" x="1180" y="330" width="76" height="76"/><use href="#s-glass" x="1000" y="470" width="44" height="44"/><use href="#s-pebble" x="1160" y="210" width="56" height="38"/></g>
-  </svg>
-  <div class="stage">
-    <svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g class="wetg"><rect x="-30" y="100" width="460" height="260" fill="url(#wetg)"/>
-      <ellipse cx="120" cy="190" rx="170" ry="22" fill="#fff" fill-opacity=".1"/></g>
-      <rect class="wetg" x="-30" y="0" width="460" height="800" filter="url(#grain)" opacity=".4"/>
-      <g fill="none" stroke="#9c7e4c" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"><path d="M-10 190 q35 7 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /><path d="M-10 262 q35 -6 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /><path d="M-10 338 q35 8 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /><path d="M-10 412 q35 -7 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /><path d="M-10 486 q35 6 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /><path d="M-10 560 q35 -8 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /><path d="M-10 650 q35 7 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /><path d="M-10 740 q35 -6 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" /></g>
-      <g font-family="Caveat,'Segoe Print','Bradley Hand',cursive" font-weight="700">
-        <use href="#names" fill="#fbf0d4" stroke="#fbf0d4" color="#fbf0d4" transform="translate(2.2 2.8)" opacity=".9"/>
-        <use href="#names" fill="#8a6a3b" color="#8a6a3b"/>
-      </g>
-      <g filter="url(#sh)"><use href="#s-star" x="326" y="134" width="50" height="50" transform="rotate(18 351.0 159.0)"/><use href="#s-shell" x="12" y="140" width="46" height="42" transform="rotate(-24 35.0 161.0)"/><use href="#s-spiral" x="16" y="352" width="54" height="54" transform="rotate(-12 43.0 379.0)"/><use href="#s-dollar" x="328" y="352" width="50" height="50" transform="rotate(10 353.0 377.0)"/><use href="#s-glass" x="78" y="440" width="22" height="22" transform="rotate(20 89.0 451.0)"/><use href="#s-pebble" x="330" y="448" width="26" height="16"/><use href="#s-pebble" x="52" y="470" width="18" height="11" transform="rotate(15 61.0 475.5)"/><use href="#s-star" x="18" y="612" width="58" height="58" transform="rotate(-30 47.0 641.0)"/><use href="#s-shell" x="322" y="622" width="62" height="56" transform="rotate(22 353.0 650.0)"/><use href="#s-glass" x="350" y="560" width="20" height="20" transform="rotate(-10 360.0 570.0)"/><use href="#s-pebble" x="96" y="660" width="20" height="13"/><use href="#s-spiral" x="296" y="690" width="40" height="40" transform="rotate(30 316.0 710.0)"/><use href="#s-dollar" x="40" y="716" width="36" height="36"/></g>
-    </svg>
-    <div class="cta">
-      <button id="open-invite" type="button">
-        <svg viewBox="0 0 100 92" aria-hidden="true"><use href="#s-shell" width="100" height="92"/></svg>
-        <span>Tap to open</span>
-      </button>
-      <span class="hint" aria-hidden="true">touch the sand, too</span>
+  <div class="cback" aria-hidden="true"><img src="scene.webp" alt="" decoding="async"></div>
+  <div class="cside" aria-hidden="true">
+    <img src="coral.webp" alt="" loading="lazy" style="left:7%;top:12%;width:160px;transform:rotate(-10deg)">
+    <img src="starfish.webp" alt="" loading="lazy" style="left:14%;bottom:12%;width:140px;transform:rotate(14deg)">
+    <img src="jasmine.webp" alt="" loading="lazy" style="left:22%;top:46%;width:92px">
+    <img src="conch.webp" alt="" loading="lazy" style="right:8%;top:18%;width:176px;transform:rotate(18deg)">
+    <img src="sanddollar.webp" alt="" loading="lazy" style="right:14%;bottom:14%;width:124px">
+    <img src="scallop.webp" alt="" loading="lazy" style="right:23%;top:50%;width:96px;transform:rotate(-14deg)">
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="cpic">
+      <img id="cpicimg" src="scene.webp" alt="" width="900" height="1600" decoding="async" fetchpriority="high">
+      <div class="glints"></div>
+      <div class="cscrim"></div>
+      <svg class="sandwrite" viewBox="0 186 400 452" preserveAspectRatio="xMidYMid meet">
+        <g font-family="Caveat,'Segoe Print','Bradley Hand',cursive" font-weight="700">
+          <use href="#names" fill="#fff3d6" stroke="#fff3d6" color="#fff3d6" transform="translate(2.2 2.8)" opacity=".85"/>
+          <use href="#names" fill="#4a300f" color="#4a300f"/>
+        </g>
+      </svg>
     </div>
   </div>
-  <div class="wv wv-d" aria-hidden="true"><div class="body"></div><div class="edge"><svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 -2 H400 V26 a33.33 22 0 0 1 -66.67 0 a33.33 22 0 0 1 -66.67 0 a33.33 22 0 0 1 -66.67 0 a33.33 22 0 0 1 -66.67 0 a33.33 22 0 0 1 -66.67 0 a33.33 22 0 0 1 -66.67 0 Z" fill="#083a42" fill-opacity="1"/></svg></div></div>
-  <div class="wv wv-t" aria-hidden="true"><div class="body"></div><div class="edge"><svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 -2 H400 V28 a28.57 26 0 0 1 -57.14 0 a28.57 26 0 0 1 -57.14 0 a28.57 26 0 0 1 -57.14 0 a28.57 26 0 0 1 -57.14 0 a28.57 26 0 0 1 -57.14 0 a28.57 26 0 0 1 -57.14 0 a28.57 26 0 0 1 -57.14 0 Z" fill="#0f5c63" fill-opacity=".94"/></svg></div></div>
-  <div class="wv wv-g" aria-hidden="true"><div class="body"></div><div class="edge"><svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 -2 H400 V34 a25.00 24 0 0 1 -50.00 0 a25.00 24 0 0 1 -50.00 0 a25.00 24 0 0 1 -50.00 0 a25.00 24 0 0 1 -50.00 0 a25.00 24 0 0 1 -50.00 0 a25.00 24 0 0 1 -50.00 0 a25.00 24 0 0 1 -50.00 0 a25.00 24 0 0 1 -50.00 0 Z" fill="#a5d6c9" fill-opacity=".86"/></svg></div></div>
-  <div class="wv wv-f" aria-hidden="true"><div class="body"></div><div class="edge"><svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 -2 H400 V40 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 a18.18 17 0 0 1 -36.36 0 Z" fill="#ffffff" fill-opacity=".6"/><path d="M0 -2 H400 V30 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 a12.50 14 0 0 1 -25.00 0 Z" fill="#fbf8ef" fill-opacity=".97"/><g fill="#fff" fill-opacity=".85"><circle cx="26" cy="56" r="3"/><circle cx="90" cy="62" r="2"/><circle cx="150" cy="58" r="3.4"/><circle cx="214" cy="64" r="2"/><circle cx="280" cy="57" r="3"/><circle cx="344" cy="63" r="2.4"/><circle cx="388" cy="58" r="2"/></g></svg></div></div>
+  <div class="cfg" aria-hidden="true"><img class="f1" src="starfish.webp" alt="" width="406" height="420"><img class="f2" src="scallop.webp" alt="" width="380" height="395"><img class="f3" src="jasmine2.webp" alt="" width="343" height="278"></div>
+  <div class="cta">
+    <button id="open-invite" type="button">
+      <img src="scallop-s.webp" alt="" width="210" height="208">
+      <span>Tap to open</span>
+    </button>
+    <span class="hint" aria-hidden="true">touch the sand, too</span>
+  </div>
+  <div class="wv wv-p" aria-hidden="true"><div class="body"></div><img class="pw" data-src="wave.webp" alt="" width="900" height="649"></div>
+  <div class="wv wv-f" aria-hidden="true"><div class="body"></div><img class="pw" data-src="wave.webp" alt="" width="900" height="649"></div>
 </div>
 
 <main class="page">
 
 <!-- ======================= HERO ======================= -->
 <header class="hero" id="hero">
-  <div class="hsea" aria-hidden="true">
-    <svg class="a" viewBox="0 0 800 150" preserveAspectRatio="none"><defs><linearGradient id="hseag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c8a91"/><stop offset=".6" stop-color="#6cc0b3"/><stop offset="1" stop-color="#a8dccd"/></linearGradient></defs><rect width="800" height="150" fill="url(#hseag)"/><g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"><path d="M0 30 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/><path d="M0 62 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/></g></svg>
-    <svg class="b" viewBox="0 0 800 150" preserveAspectRatio="none"><path d="M0 100 H800 V134 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 a16.67 12 0 0 1 -33.33 0 Z" fill="#bd9f6c" fill-opacity=".5"/><path d="M0 100 H800 V124 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 a10.00 9 0 0 1 -20.00 0 Z" fill="#fff" fill-opacity=".5"/><path d="M0 84 H800 V112 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 a12.50 13 0 0 1 -25.00 0 Z" fill="#fbf8ef"/><path d="M0 66 H800 V92 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 a20.00 12 0 0 1 -40.00 0 Z" fill="#cdeee3" fill-opacity=".7"/></svg>
+  <div class="hall" aria-hidden="true"><img src="hero.webp" alt="" width="857" height="1524" decoding="async"></div>
+  <div class="hin">
+    <p class="eyebrow rise">Together with their families</p>
+    <h1 class="names" aria-label="Maya and Ashwin">
+      <span class="nm" data-split aria-hidden="true">Maya</span>
+      <span class="amp" aria-hidden="true"><svg viewBox="0 0 112 100"><path d="M56 92C16 66 16 24 42 20C52 19 56 28 56 31C56 28 60 19 70 20C96 24 96 66 56 92Z" fill="none" stroke="#6b4a22" stroke-opacity=".6" stroke-width="3.5" stroke-linejoin="round"/></svg><b>&amp;</b></span>
+      <span class="nm" data-split aria-hidden="true">Ashwin</span>
+    </h1>
+    <p class="hdate rise" style="--d:.1s"><time datetime="2027-01-30">Saturday, <span style="white-space:nowrap">30 January 2027</span></time></p>
   </div>
-  <svg class="dec d1" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star" width="100" height="100"/></svg>
-  <svg class="dec d2" viewBox="0 0 100 92" aria-hidden="true"><use href="#s-shell" width="100" height="92"/></svg>
-  <svg class="dec d3" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-spiral" width="100" height="100"/></svg>
-  <svg class="dec d4" viewBox="0 0 100 92" aria-hidden="true"><use href="#s-shell" width="100" height="92"/></svg>
-  <svg class="dec d5" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-dollar" width="100" height="100"/></svg>
-  <p class="eyebrow rise">Together with their families</p>
-  <h1 class="names" aria-label="Maya and Ashwin">
-    <span class="nm" data-split aria-hidden="true">Maya</span>
-    <span class="amp" aria-hidden="true"><svg viewBox="0 0 112 100"><path d="M56 92C16 66 16 24 42 20C52 19 56 28 56 31C56 28 60 19 70 20C96 24 96 66 56 92Z" fill="none" stroke="#8d6d3e" stroke-opacity=".7" stroke-width="3.5" stroke-linejoin="round"/></svg><b>&amp;</b></span>
-    <span class="nm" data-split aria-hidden="true">Ashwin</span>
-  </h1>
-  <p class="hdate rise" style="--d:.1s"><time datetime="2027-01-30">Saturday, <span style="white-space:nowrap">30 January 2027</span></time></p>
-  <p class="htown rise" style="--d:.2s">Mahabalipuram, Tamil Nadu</p>
-  <p class="hline rise" style="--d:.3s">invite you to the water's edge to celebrate their wedding.</p>
+  <div class="hcw" aria-hidden="true"><img class="hcouple" id="hcouple" src="couple.webp" alt="" width="622" height="1000" decoding="async"></div>
+  <img class="dec d1" src="starfish.webp" alt="" aria-hidden="true" width="406" height="420">
 </header>
+<div class="hinfo">
+  <img class="o1" src="jasmine.webp" alt="" loading="lazy" width="346" height="351">
+  <p class="htown rv fade">Mahabalipuram, Tamil Nadu</p>
+  <p class="hline rv fade" style="--d:.1s">invite you to the water's edge to celebrate their wedding.</p>
+</div>
 
 <!-- ======================= FAMILIES ======================= -->
 <section class="sec foam" id="families" aria-labelledby="h-fam">
+  <img class="orn" src="jasmine.webp" alt="" loading="lazy" style="left:-16px;top:2px;width:82px;transform:rotate(-14deg)">
+  <img class="orn" src="scallop.webp" alt="" loading="lazy" style="right:-14px;top:12px;width:70px;transform:rotate(18deg)">
   <div class="sh"><div class="mw" aria-hidden="true"></div><p class="eyebrow t">Blessings</p><h2 class="t" id="h-fam">With the blessings of our parents</h2></div>
   <div class="fam">
     <article class="card rv sl">
-      <svg class="ic" viewBox="0 0 100 92" aria-hidden="true"><use href="#s-shell" width="100" height="92"/></svg>
+      <img class="ic" src="scallop-s.webp" alt="" loading="lazy" width="210" height="208">
       <p class="who">Bride's family</p>
       <p>Mr. Suresh Raghunathan and Mrs. Lakshmi Suresh of Adyar, Chennai, request the pleasure of your company at the wedding of their daughter</p>
       <span class="name">Maya</span>
     </article>
     <article class="card rv sr" style="--d:.12s">
-      <svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-spiral" width="100" height="100"/></svg>
+      <img class="ic" src="conch.webp" alt="" loading="lazy" width="420" height="331" style="width:84px">
       <p class="who">Groom's family</p>
       <p>Mr. Venkatesh Krishnan and Mrs. Padma Venkatesh of Race Course, Coimbatore, request the pleasure of your company at the wedding of their son</p>
       <span class="name">Ashwin</span>
@@ -415,6 +471,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 <!-- ======================= COUNTDOWN ======================= -->
 <section class="sec teal" id="countdown-sec" aria-labelledby="h-cd">
   <div class="bubs" aria-hidden="true"><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i></div>
+  <img class="orn" src="coral.webp" alt="" loading="lazy" style="right:-26px;top:-18px;width:78px;transform:rotate(-8deg)">
+  <img class="orn" src="starfish.webp" alt="" loading="lazy" style="left:-22px;bottom:-16px;width:100px;transform:rotate(-14deg)">
   <div class="sh"><div class="mw" aria-hidden="true"></div><p class="eyebrow t">Until the sundowner begins</p><h2 class="t" id="h-cd">The tide is coming in</h2></div>
   <div id="countdown" aria-live="off">
     <div class="cd">
@@ -431,6 +489,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 
 <!-- ======================= STORY ======================= -->
 <section class="sec sand" id="story" aria-labelledby="h-story">
+  <img class="orn" src="conch.webp" alt="" loading="lazy" style="right:-26px;top:18px;width:92px;transform:rotate(-14deg)">
+  <img class="orn" src="spire.webp" alt="" loading="lazy" style="right:-10px;bottom:8px;width:70px;transform:rotate(12deg)">
   <div class="sh"><div class="mw" aria-hidden="true"></div><p class="eyebrow t">Our story</p><h2 class="t" id="h-story">How the waves brought us here</h2></div>
   <div class="story">
     <div class="mom rv sl">
@@ -447,6 +507,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#0f5c63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 30C10 22 12 10 19 10C22 10 24 13 24 14C24 13 26 10 29 10C36 10 38 22 24 30Z" fill="#ee8a6e"/><path d="M4 38q5 -5 10 0t10 0t10 0t10 0"/></svg></div>
       <p class="yr">2025 · Mahabalipuram</p><h3>Four words in wet sand</h3>
       <p>Near the Shore Temple, Ashwin wrote his question in the sand. A wave arrived before Maya finished reading. She said yes anyway, and the sea kept the rest.</p>
+      <img class="mpic" src="ev-temple.webp" alt="" loading="lazy" width="760" height="441">
     </div>
     <div class="mom rv sl" style="--d:.05s">
       <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#0f5c63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24l16-12 16 12" /><path d="M12 23v14h24V23" fill="#a5d6c9"/><path d="M20 37v-8h8v8"/><circle cx="38" cy="11" r="4" fill="#ee8a6e"/><path d="M4 42q5 -4 10 0t10 0t10 0t10 0"/></svg></div>
@@ -458,22 +519,24 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 
 <!-- ======================= EVENTS ======================= -->
 <section class="sec glass" id="events" aria-labelledby="h-ev">
+  <img class="orn" src="sanddollar.webp" alt="" loading="lazy" style="left:-30px;top:6px;width:86px">
+  <img class="orn" src="jasmine2.webp" alt="" loading="lazy" style="right:-12px;bottom:4px;width:70px">
   <div class="sh"><div class="mw" aria-hidden="true"></div><p class="eyebrow t">The celebrations</p><h2 class="t" id="h-ev">Three tides, one weekend</h2></div>
   <div class="evs">
     <article class="ev rv roll">
-      <span class="top"><svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="96" fill="#f6b18a"/><rect width="400" height="46" fill="#f9cfa8"/><circle cx="200" cy="58" r="34" fill="#e8654d"/><rect y="58" width="400" height="38" fill="#2c8a91"/><path d="M0 66q25 -8 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4"/><path d="M0 80q25 -8 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4"/><path d="M170 62h60M180 70h40" stroke="#f9cfa8" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg></span>
+      <span class="top"><img src="ev-sun.webp" alt="" loading="lazy" width="760" height="440" style="object-position:50% 75%"></span>
       <h3>Sundowner Sangeet</h3><p class="tag">On the sand</p>
       <dl><div><dt>Day</dt><dd>Saturday</dd></div><div><dt>Date</dt><dd>30 January 2027</dd></div><div><dt>Time</dt><dd>4:45 PM</dd></div><div><dt>Place</dt><dd>The beach, Kadal Veedu Beach House</dd></div></dl>
       <p class="d">Songs, family performances and bare feet as the sun goes down. Tender coconut and sundal on arrival.</p>
     </article>
     <article class="ev rv roll" style="--d:.08s">
-      <span class="top"><svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="96" fill="#bfe3d6"/><rect width="400" height="50" fill="#f7e3b8"/><circle cx="200" cy="62" r="30" fill="#f2a43a"/><g stroke="#f2a43a" stroke-width="4" stroke-linecap="round"><path d="M200 18v10M160 28l7 7M240 28l-7 7M138 50l10 2M262 50l-10 2"/></g><rect y="62" width="400" height="34" fill="#0f5c63"/><path d="M0 70q25 -8 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4"/><path d="M0 84q25 -8 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.4"/></svg></span>
+      <span class="top"><img src="ev-temple.webp" alt="" loading="lazy" width="760" height="440" style="object-position:50% 42%"></span>
       <h3>Sunrise Muhurtham</h3><p class="tag">By the water</p>
       <dl><div><dt>Day</dt><dd>Sunday</dd></div><div><dt>Date</dt><dd>31 January 2027</dd></div><div><dt>Time</dt><dd>6:30 AM</dd></div><div><dt>Place</dt><dd>Seaside mandapam, Kadal Veedu Beach House</dd></div></dl>
       <p class="d">The wedding itself, as the first light reaches the water. Please be seated by 6:15 AM.</p>
     </article>
     <article class="ev rv roll" style="--d:.08s">
-      <span class="top"><svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="96" fill="#cfe8df"/><rect y="62" width="400" height="34" fill="#7fc4b6"/><path d="M0 70q25 -8 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4"/><path d="M120 66C130 20 250 20 280 66Z" fill="#e8654d"/><path d="M200 22V80" stroke="#8d6d3e" stroke-width="4" stroke-linecap="round"/><path d="M150 66C165 36 235 36 250 66" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4"/><ellipse cx="200" cy="86" rx="62" ry="8" fill="#6aa86f"/><circle cx="170" cy="85" r="3.6" fill="#f2a43a"/><circle cx="200" cy="87" r="3.6" fill="#e8654d"/><circle cx="230" cy="85" r="3.6" fill="#fcf9f0"/></svg></span>
+      <span class="top"><img src="ev-shore.webp" alt="" loading="lazy" width="760" height="440" style="object-position:50% 50%"></span>
       <h3>Lunch by the Sea</h3><p class="tag">Banana leaf feast</p>
       <dl><div><dt>Day</dt><dd>Sunday</dd></div><div><dt>Date</dt><dd>31 January 2027</dd></div><div><dt>Time</dt><dd>12:30 PM</dd></div><div><dt>Place</dt><dd>Shaded lawn facing the sea, Kadal Veedu Beach House</dd></div></dl>
       <p class="d">A slow, long lunch with the whole family, served on banana leaf with the sea breeze for company.</p>
@@ -483,6 +546,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 
 <!-- ======================= VENUE ======================= -->
 <section class="sec sand venue" id="venue" aria-labelledby="h-venue">
+  <img class="orn" src="cone.webp" alt="" loading="lazy" style="right:-4px;top:16px;width:56px;transform:rotate(22deg)">
+  <img class="orn" src="scallop-s.webp" alt="" loading="lazy" style="left:6px;top:24px;width:52px;transform:rotate(-16deg)">
   <div class="sh"><div class="mw" aria-hidden="true"></div><p class="eyebrow t">The venue</p><h2 class="t" id="h-venue">Find us at the shore</h2></div>
   <div class="venue-art rv fade" role="img" aria-label="Drawn map of the Mahabalipuram coast with the beach house marked">
     <svg viewBox="0 0 360 260">
@@ -519,6 +584,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 
 <!-- ======================= NOTES ======================= -->
 <section class="sec glass" id="notes" aria-labelledby="h-notes">
+  <img class="orn" src="starfish.webp" alt="" loading="lazy" style="right:-18px;top:8px;width:80px;transform:rotate(12deg)">
   <div class="sh"><div class="mw" aria-hidden="true"></div><p class="eyebrow t">Good to know</p><h2 class="t" id="h-notes">A few notes for the beach</h2></div>
   <div class="notes">
     <div class="note rv sr"><svg viewBox="0 0 54 54" fill="none" stroke="#0f5c63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#fcf9f0" stroke="none"/><path d="M19 12l8 5l8 -5l7 8l-6 4v18H18V24l-6 -4z" fill="#a5d6c9"/></svg><div><h3>What to wear</h3><p>Light cottons and sea colours. Flat sandals suit the sand, and a shawl helps once the sun is down.</p></div></div>
@@ -530,6 +596,8 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 
 <!-- ======================= RSVP ======================= -->
 <section class="sec teal2" id="rsvp" aria-labelledby="h-rsvp">
+  <img class="orn" src="conch.webp" alt="" loading="lazy" style="left:-26px;top:10px;width:90px;transform:rotate(-18deg)">
+  <img class="orn" src="jasmine.webp" alt="" loading="lazy" style="right:-14px;bottom:-4px;width:74px">
   <div class="sh"><div class="mw" aria-hidden="true"></div><p class="eyebrow t">RSVP</p><h2 class="t" id="h-rsvp">Will you join us on the sand?</h2></div>
   <p class="rsvp-intro rv fade">Please reply by 30 December 2026.</p>
   <div class="rsvp-box rv fade">
@@ -548,7 +616,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
       <p class="fine">Sample invite: replies are not sent.</p>
     </form>
     <div id="thanks" role="status">
-      <svg viewBox="0 0 100 92" aria-hidden="true"><use href="#s-shell" width="100" height="92"/></svg>
+      <img src="scallop.webp" alt="" loading="lazy" width="380" height="395">
       <h3>Thank you</h3>
       <p id="thanks-msg">Your reply has washed ashore. We cannot wait to see you.</p>
       <p class="fine">Sample invite: replies are not sent.</p>
@@ -558,11 +626,11 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 
 <!-- ======================= CLOSING ======================= -->
 <section class="sec deep closing" id="closing" aria-labelledby="h-close">
-  <svg class="sun rv fade" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 58A40 40 0 0 1 100 58Z" fill="#e8654d"/><path d="M0 52q15 -8 30 0t30 0t30 0t30 0" fill="none" stroke="#a5d6c9" stroke-width="3" stroke-linecap="round"/><path d="M10 58q12 -6 24 0t24 0t24 0t24 0" fill="none" stroke="#a5d6c9" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg>
   <h2 class="rv rise" id="h-close">See you at the water's edge</h2>
   <p class="sub rv fade">Maya &amp; Ashwin<br>30 and 31 January 2027, Mahabalipuram</p>
   <svg class="wavemark rv fade" viewBox="0 0 200 34" aria-hidden="true"><path d="M2 17q12 -14 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#a5d6c9" stroke-width="3" stroke-linecap="round"/></svg>
   <div class="cta-row rv fade" style="margin-top:0"><a id="share-whatsapp" class="btn" href="https://wa.me/?text=You%20are%20invited%20to%20Maya%20and%20Ashwin%27s%20wedding%20by%20the%20sea" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+  <div class="endart rv fade" aria-hidden="true"><img class="es" src="scene.webp" alt="" loading="lazy" width="900" height="1600"><div class="ecw"><img class="ec" src="couple.webp" alt="" loading="lazy" width="622" height="1000"></div></div>
   <footer id="made-by">
     <span>Made by <a href="../../">The Extra Hands</a></span>
     <a class="get" href="https://www.instagram.com/swathi_krithvi/" target="_blank" rel="noopener">Get an invite like this</a>
@@ -583,8 +651,38 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
     for(var k=0;k<t.length;k++){var s=d.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=t[k];el.appendChild(s);}
   });
 
-  /* opening: wave washes down, then pulls back */
+  /* cover: painted layers. The entrance plays on the real picture, so wait for it to decode (1.8 s at most) */
   var cover=d.getElementById('cover'),btn=d.getElementById('open-invite'),busy=false;
+  (function(){
+    var im=d.getElementById('cpicimg'),done=false;
+    function go(){if(done)return;done=true;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){cover.classList.add('ready');});});
+      /* the opening wave is only needed after a tap: fetch it once the first screen is in */
+      [].forEach.call(d.querySelectorAll('.wv .pw'),function(p){p.src=p.getAttribute('data-src');});cover.classList.add('wl');}
+    if(reduce){done=true;cover.classList.add('ready');[].forEach.call(d.querySelectorAll('.wv .pw'),function(p){p.src=p.getAttribute('data-src');});cover.classList.add('wl');}
+    else if(im.complete&&im.naturalWidth){(im.decode?im.decode():Promise.resolve()).then(go,go);}
+    else{im.addEventListener('load',function(){(im.decode?im.decode():Promise.resolve()).then(go,go);});im.addEventListener('error',go);}
+    setTimeout(go,1800);
+    /* sparkle on the water */
+    var g='',seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    for(var k=0;k<14;k++){var sz=(4+rnd()*6).toFixed(1);
+      g+='<b style="left:'+(rnd()*94).toFixed(1)+'%;top:'+(rnd()*90).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:-'+(rnd()*4.6).toFixed(2)+'s;animation-duration:'+(3.6+rnd()*2.6).toFixed(1)+'s"></b>';}
+    cover.querySelector('.glints').innerHTML=g;
+    if(reduce)return;
+    /* touch signature: the layers shift against each other as a finger (or the phone) moves */
+    var q=function(s){return cover.querySelector(s);};
+    var L=[[q('.cback'),-14,-8],[q('.cpic'),-6,-4],[q('.cfg'),16,7],[q('.cside'),22,9]];
+    var tx=0,ty=0,cx=0,cy=0,raf=0;
+    function frame(){raf=0;cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;
+      for(var j=0;j<L.length;j++){L[j][0].style.transform='translate3d('+(cx*L[j][1]).toFixed(2)+'px,'+(cy*L[j][2]).toFixed(2)+'px,0)';}
+      if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004&&!root.classList.contains('opened'))raf=requestAnimationFrame(frame);}
+    function aim(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(frame);}
+    cover.addEventListener('pointermove',function(e){aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);},{passive:true});
+    cover.addEventListener('pointerleave',function(){aim(0,0);});
+    window.addEventListener('deviceorientation',function(e){if(e.gamma==null||root.classList.contains('opened'))return;aim(e.gamma/22,(e.beta-45)/30);},{passive:true});
+  })();
+
+  /* opening: the painted sea washes over the names, then pulls back */
   function openInvite(){
     if(busy||root.classList.contains('opened'))return;busy=true;
     if(reduce){root.classList.add('opened','cover-done');window.scrollTo(0,0);return;}
@@ -657,6 +755,19 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
   if(!reduce){
     d.addEventListener('pointerdown',function(e){lx=-99;mark(e.clientX,e.clientY);},{passive:true});
     d.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||e.buttons)mark(e.clientX,e.clientY);},{passive:true});
+  }
+
+  /* bubbles rest while their section is off screen */
+  if('IntersectionObserver' in window){
+    var cds=d.getElementById('countdown-sec');cds.classList.add('idle');
+    new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('idle',!e.isIntersecting);});}).observe(cds);
+  }
+  /* the painted surf drifts behind the couple as the first screen scrolls away */
+  if(!reduce){
+    var hero=d.getElementById('hero'),hcw=hero.querySelector('.hcw'),hr=0;
+    window.addEventListener('scroll',function(){if(hr)return;hr=requestAnimationFrame(function(){hr=0;
+      var y=window.pageYOffset,h=hero.offsetHeight;if(y>h)return;
+      hcw.style.transform='translate3d(0,'+(y*-.05).toFixed(1)+'px,0)';});},{passive:true});
   }
 
   /* pause quiet loops when the tab is hidden */
