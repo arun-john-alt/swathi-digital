@@ -172,6 +172,20 @@ html.opened .rise{opacity:1;transform:none}
 .hero .arch>svg.glowsvg{animation:breath 5s ease-in-out infinite alternate}
 @keyframes breath{from{opacity:.7}to{opacity:1}}
 
+/* painted hall behind the first screen, painted tower at dawn in the closing */
+.hall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hall img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.18);transition:transform 7s cubic-bezier(.2,.6,.2,1) .2s}
+html.opened .hall img{transform:none}
+.hall::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,10,40,.6),rgba(48,14,28,.26) 46%,rgba(26,8,18,.82))}
+.hero .arch>svg.glowsvg{display:none}
+.hero .archin{text-shadow:0 1px 3px rgba(30,6,10,.8),0 0 18px rgba(30,6,10,.7)}
+.hero .invline{text-shadow:0 1px 3px rgba(30,6,10,.9)}
+.hero .stars{display:none}
+.endart{position:relative;height:min(84vw,380px);margin:30px -22px 0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+.endart .es{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.endart .et{position:absolute;left:50%;bottom:-5%;height:90%;width:auto;margin-left:calc(min(84vw,380px) * -.285)}
+.endart+#made-by{margin-top:0;padding-top:18px}
+
 /* reveal scenes */
 .js .rv{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.up{transform:translateY(28px)}
@@ -387,6 +401,7 @@ textarea{min-height:92px;resize:vertical}
 
 <!-- HERO -->
 <header class="sec hero" id="hero">
+ <div class="hall" aria-hidden="true"><img src="hall.webp" alt="" width="627" height="874" decoding="async"></div>
  <div class="stars" aria-hidden="true"></div>
  <div class="thoranam" aria-hidden="true"></div>
  <div class="arch">
@@ -673,6 +688,7 @@ textarea{min-height:92px;resize:vertical}
  <p class="big ta rv up" lang="ta">நன்றி</p>
  <p class="sub rv up" style="--d:.1s;margin-top:6px"><span class="ta" lang="ta">உங்கள் வருகையால் எங்கள் மகிழ்ச்சி நிறைவடையும்.</span><span class="en" style="margin-top:6px">We look forward to seeing you in Kumbakonam.</span></p>
  <a id="share-whatsapp" class="btn rv up" href="https://wa.me/?text=Meenakshi%20%26%20Sundar%20wedding%20invitation" target="_blank" rel="noopener" style="--d:.3s"><span class="ta" lang="ta">வாட்ஸ்அப்பில் பகிர</span><span class="en">Share on WhatsApp</span></a>
+ <div class="endart rv up" aria-hidden="true" style="--d:.2s"><img class="es" src="sky.webp" alt="" loading="lazy" decoding="async"><img class="et" src="tower.webp" alt="" loading="lazy" decoding="async"></div>
  <footer id="made-by">
   <span class="dim">Made by <a href="../../">The Extra Hands</a></span><br>
   <a href="https://www.instagram.com/swathi_krithvi/" rel="noopener" target="_blank">Get an invite like this</a>
