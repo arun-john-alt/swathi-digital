@@ -13,6 +13,10 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6b2417">
 <meta name="description" content="Sample wedding invite template: a kolam at dawn. Tamil first, English second.">
+<link rel="preload" as="image" href="door.webp" fetchpriority="high">
+<link rel="preload" as="image" href="lamp.webp">
+<link rel="preload" as="image" href="klines.webp">
+<link rel="preload" as="image" href="court.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta+Malar:wght@400;600&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
@@ -31,7 +35,9 @@ html.js:not(.opened),html.js:not(.opened) body{overflow:hidden;height:100%}
 body{
   font-family:var(--body);font-size:17px;line-height:1.65;color:var(--rice);
   background-color:var(--ox-dd);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='-28 -28 56 56'%3E%3Cg fill='none' stroke='%23f7f0e1' stroke-opacity='.10' stroke-width='1.2'%3E%3Cpath d='M0 -17Q15 -15 17 0Q15 15 0 17Q-15 15 -17 0Q-15 -15 0 -17Z'/%3E%3C/g%3E%3Ccircle r='2' fill='%23f7f0e1' fill-opacity='.16'/%3E%3C/svg%3E");
+  /* beside the page on wide screens: the painted kolam floor, deep in shadow */
+  background-image:linear-gradient(rgba(42,11,5,.88),rgba(42,11,5,.88)),url(kfloor.webp);
+  background-size:auto,320px 320px;
   min-height:100svh;overflow-x:hidden;
 }
 .ta{font-family:var(--serif-ta);font-weight:700;line-height:1.5}
@@ -39,13 +45,11 @@ body{
 a{color:inherit}
 .page{
   position:relative;z-index:2;max-width:480px;margin:0 auto;
-  background:
-    radial-gradient(120% 60% at 50% 0%,rgba(147,64,42,.55),transparent 70%),
-    var(--ox);
+  background:var(--ox);
   box-shadow:0 0 0 1px rgba(247,240,225,.08),0 0 60px rgba(0,0,0,.45);
 }
 section{position:relative;padding:76px 30px;text-align:center;overflow:hidden}
-.sh{margin-bottom:34px}
+.sh{margin-bottom:34px;position:relative;z-index:2}
 .sh .ta{font-size:24px;line-height:1.55;color:var(--rice)}
 .sh .en{font-size:19px;letter-spacing:.22em;text-transform:uppercase;color:var(--turm);margin-top:2px}
 .div{display:flex;justify-content:center;gap:10px;margin-bottom:14px;color:var(--turm)}
@@ -71,91 +75,139 @@ html.js:not(.opened) .frame{opacity:0}
 @keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.5}85%{opacity:.35}100%{transform:translate3d(var(--dx),-105vh,0);opacity:0}}
 html:not(.opened) .specks{display:none}
 html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
+/* ambient loops only run where they can be seen */
+html.js:not(.opened) main *,html.opened #cover *,section.off *,section.off *::before{animation-play-state:paused!important}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+@keyframes breathe{from{opacity:.45}to{opacity:.95}}
 
-/* ---------- cover ---------- */
-#cover{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:space-between;
-  text-align:center;padding:calc(env(safe-area-inset-top,0px) + 48px) 20px calc(env(safe-area-inset-bottom,0px) + 60px);
-  background:
-    radial-gradient(70% 32% at 50% -4%,rgba(234,168,38,.34),rgba(234,168,38,.08) 60%,transparent 80%),
-    radial-gradient(90% 70% at 50% 46%,#8f3b27 0%,var(--ox) 52%,var(--ox-d) 100%);overflow:hidden;touch-action:none}
-html.js #cover{display:flex}
-/* the kolam border of the cover: a double line with a chain of loops and dots, the same frame the page keeps */
-.cv-frame{position:absolute;inset:calc(env(safe-area-inset-top,0px) + 8px) 8px calc(env(safe-area-inset-bottom,0px) + 8px);z-index:0;pointer-events:none;
-  border:1.5px solid rgba(247,240,225,.5);border-radius:8px}
-.cv-frame::before{content:"";position:absolute;inset:6px;border:2px dotted rgba(247,240,225,.32);border-radius:4px}
-.cv-frame .band{position:absolute;left:16px;right:16px;height:22px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Cg fill='none' stroke='%23f7f0e1' stroke-opacity='.55' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 11Q9 0 18 11T36 11'/%3E%3Cpath d='M0 11Q9 22 18 11T36 11' stroke='%23eaa826' stroke-opacity='.7'/%3E%3C/g%3E%3Ccircle cx='9' cy='11' r='1.8' fill='%23f7f0e1' fill-opacity='.8'/%3E%3Ccircle cx='27' cy='11' r='1.8' fill='%23f7f0e1' fill-opacity='.8'/%3E%3C/svg%3E") repeat-x center/36px 22px;
-  opacity:0;animation:fadein 1s ease .2s forwards}
-.cv-frame .band.t{top:14px}.cv-frame .band.b{bottom:14px}
-.cv-frame svg{position:absolute;width:40px;height:40px;color:var(--turm);background:var(--ox-d);border-radius:50%;padding:3px}
-.cv-frame .c1{top:-7px;left:-7px}.cv-frame .c2{top:-7px;right:-7px}.cv-frame .c3{bottom:-7px;left:-7px}.cv-frame .c4{bottom:-7px;right:-7px}
-#cover .floor{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-#cover>*:not(.floor):not(.cv-frame){position:relative;z-index:1}
-.cv-top .ta{font-size:23px;color:var(--rice);text-shadow:0 1px 0 rgba(0,0,0,.25)}
-.cv-top .en{font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:var(--turm);margin-top:2px}
-.kwrap{position:relative;width:min(90vw,54svh,520px);aspect-ratio:1;flex:none;margin:8px 0}
-.kwrap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.k path.l{fill:none;stroke:var(--rice);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
-  animation:draw 1.1s var(--ease) forwards;animation-delay:var(--d,0s)}
-.k path.t{stroke:var(--turm);stroke-width:2}
-.k path.g{stroke:var(--leaf);stroke-width:2.4;fill:rgba(106,148,64,.22)}
-.k path.o{stroke-width:1.7;stroke:rgba(247,240,225,.7)}
-.k circle.d{fill:var(--rice);transform-box:fill-box;transform-origin:center;opacity:0;animation:dotin .6s var(--ease) forwards;animation-delay:var(--d,0s)}
-.k circle.m{fill:var(--turm)}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes dotin{0%{transform:scale(0);opacity:0}70%{transform:scale(1.5);opacity:1}100%{transform:scale(1);opacity:1}}
-.halo{position:absolute;left:50%;top:50%;width:0;height:0}
-.halo::before,.halo::after{content:"";position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:2px solid var(--turm);
-  opacity:0;animation:halo 3.2s ease-out infinite 2.4s}
-.halo::after{animation-delay:3.6s}
-@keyframes halo{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.9);opacity:0}}
-#open-invite{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border:0;border-radius:50%;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--ox-dd);
-  font-family:var(--body);font-weight:600;font-size:14px;line-height:1.15;
-  background:radial-gradient(circle at 50% 35%,#ffe08a 0%,var(--turm) 55%,#b8780f 100%);
-  box-shadow:0 0 0 5px rgba(234,168,38,.28),0 0 0 6px var(--ox-d),0 6px 22px rgba(0,0,0,.45);
-  opacity:0;animation:lampin .9s var(--ease) 1.2s forwards,glow 2.6s ease-in-out 2.2s infinite alternate;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#open-invite svg{width:26px;height:30px;margin-bottom:2px}
-#open-invite:active{transform:scale(.94)}
-#open-invite:focus-visible{outline:3px solid var(--rice);outline-offset:6px}
-@keyframes lampin{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
-@keyframes glow{0%{box-shadow:0 0 0 5px rgba(234,168,38,.25),0 0 0 6px var(--ox-d),0 6px 22px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 9px rgba(234,168,38,.16),0 0 0 10px var(--ox-d),0 6px 26px rgba(0,0,0,.5)}}
-.flame{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
-@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}100%{transform:scale(.92,1.08) rotate(2deg)}}
-.cv-bot{opacity:0;animation:fadein 1s ease .9s forwards}
-.cv-bot .names-ta{font-family:var(--serif-ta);font-weight:700;font-size:30px;line-height:1.3;color:var(--rice)}
-.cv-bot .names-en{font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--turm);margin-top:2px}
-.cv-bot .hint{font-size:15px;color:var(--rice-d);margin-top:8px}
-@keyframes fadein{to{opacity:1}}
-#cover.leaving{pointer-events:none;animation:coverout 1.3s ease .55s forwards}
-#cover.leaving .kwrap{animation:bloom 1.9s cubic-bezier(.4,0,.2,1) forwards}
-#cover.leaving .cv-top,#cover.leaving .cv-bot{animation:fadeout .6s ease forwards}
-#cover.leaving #open-invite{animation:lampout .7s ease forwards}
-#cover.leaving .floor{animation:fadeout 1.2s ease .3s forwards}
-@keyframes bloom{0%{transform:scale(1);opacity:1}55%{opacity:.9}100%{transform:scale(2.7);opacity:0}}
-@keyframes coverout{to{opacity:0}}
-@keyframes fadeout{to{opacity:0}}
-@keyframes lampout{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1.6);opacity:0}}
+/* ---------- cover: a painted Chettinad door at dawn, a lamp on the kolam at its step ---------- */
+#cover{position:fixed;inset:0;z-index:50;display:none;overflow:hidden;touch-action:none;overscroll-behavior:none;cursor:pointer;
+  background:#2a0b05;transition:opacity .75s ease,visibility 0s linear .75s}
+html.js #cover{display:block}
+html.opened #cover{opacity:0;visibility:hidden;pointer-events:none}
+.cvbg{position:absolute;inset:0;display:none;background:linear-gradient(rgba(42,11,5,.86),rgba(42,11,5,.9)),url(kfloor.webp) center/300px 300px}
+@media (min-aspect-ratio:3/4){.cvbg{display:block}}
+/* the stage is the painting's own box (1530 x 2720), sized to cover a phone and to fit a laptop, so the
+   lamp and the kolam can be placed on the painted doorstep in % of the picture */
+.stage{--w:max(100vw,56.25vh);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w) * 1.77778);
+  margin:calc(var(--w) * -.88889) 0 0 calc(var(--w) * -.5)}
+@supports (height:1svh){.stage{--w:max(100vw,56.25svh)}}
+@media (min-aspect-ratio:3/4){.stage{--w:56.25vh}@supports (height:1svh){.stage{--w:56.25svh}}}
+.layer{position:absolute;inset:0;pointer-events:none}
+.layer img{display:block;width:100%;height:100%;object-fit:cover}
+.lcourt{z-index:0}
+.lcourt img{transform:scale(1.14);transform-origin:50% 62%}
+.ldoor{z-index:1}
+.ldoor img{transform:scale(1.1);transform-origin:50% 70%;transition:transform 3.2s cubic-bezier(.2,.7,.2,1)}
+#cover.ready .ldoor img{transform:scale(1.03)}
+.lkolam{z-index:2}
+.kw{position:absolute;left:50%;top:90.4%;width:90%;aspect-ratio:1;
+  transform:translate(-50%,-50%) perspective(900px) rotateX(73deg) scale(1);transform-origin:50% 50%}
+.kw img{display:block;width:100%;height:100%;opacity:0;transform:scale(.82) rotate(-14deg);
+  transition:opacity 1s ease .1s,transform 1.4s cubic-bezier(.2,.7,.2,1) .1s}
+#cover.ready .kw img{opacity:.9;transform:none}
+.edge{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;
+  background:linear-gradient(90deg,#2a0b05 0,rgba(42,11,5,0) 12%,rgba(42,11,5,0) 88%,#2a0b05 100%)}
+@media (min-aspect-ratio:3/4){.edge{display:block}}
+#cover::before{content:"";position:absolute;z-index:4;left:0;right:0;top:0;height:46%;pointer-events:none;
+  background:linear-gradient(rgba(42,10,4,.92) 0,rgba(42,10,4,.78) 42%,rgba(42,10,4,.34) 74%,rgba(42,10,4,0))}
+.ctext{position:absolute;z-index:6;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 44px) 16px 0;text-align:center;pointer-events:none;
+  text-shadow:0 1px 3px rgba(30,6,2,.8),0 2px 18px rgba(30,6,2,.6);transition:opacity .45s}
+.ctext>*{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+#cover.ready .ctext>*{opacity:1;transform:none}
+#cover.ready .ctext>:nth-child(2){transition-delay:.12s}
+#cover.ready .ctext>:nth-child(3){transition-delay:.24s}
+#cover.ready .ctext>:nth-child(4){transition-delay:.34s}
+.ctext .ct-ta{font-family:var(--serif-ta);font-weight:700;font-size:19px;color:#ffe7b0}
+.ctext .ct-en{font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.34em;text-transform:uppercase;color:var(--turm)}
+.ctext .names-ta{font-family:var(--serif-ta);font-weight:700;font-size:clamp(32px,9.4vw,46px);line-height:1.3;color:#fff6e4;margin-top:1.2vh;white-space:nowrap}
+.ctext .names-ta .amp{font-family:var(--disp);color:var(--turm);font-weight:600;padding:0 .14em}
+.ctext .names-en{font-family:var(--disp);font-weight:700;font-size:clamp(19px,5.4vw,25px);letter-spacing:.14em;color:#ffd77a}
+/* the lamp is the button: it stays still (Playwright and thumbs need a steady target); its picture and glow move inside it */
+#open-invite{position:absolute;z-index:6;left:0;right:0;bottom:8.6%;width:-moz-fit-content;width:fit-content;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ox-dd);
+  font-family:var(--body);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#open-invite:focus-visible{outline:3px solid var(--rice);outline-offset:6px;border-radius:18px}
+.lampw{position:relative;display:block;height:25vh;height:25svh;aspect-ratio:292/640;opacity:0;transform:translateY(18px) scale(.94);
+  transition:opacity .8s ease .15s,transform 1s cubic-bezier(.2,.7,.2,1) .15s}
+#cover.ready .lampw{opacity:1;transform:none}
+.lampw img{position:relative;display:block;width:100%;height:100%}
+.lglow{position:absolute;left:50%;top:24%;width:300%;aspect-ratio:1;margin-left:-150%;transform:translateY(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,226,150,.78) 0,rgba(255,178,70,.32) 30%,rgba(255,150,50,0) 64%);opacity:.6;animation:breathe 2.6s ease-in-out infinite alternate}
+.cta{position:relative;margin-top:-10px;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px 0 18px;border-radius:99px;
+  font-weight:600;font-size:16px;line-height:1.1;white-space:nowrap;
+  background:radial-gradient(circle at 50% 30%,#ffe08a 0%,var(--turm) 58%,#b8780f 100%);border:1px solid #fff0bf;
+  opacity:0;transition:opacity .8s ease .55s}
+#cover.ready .cta{opacity:1}
+.cta svg{width:18px;height:22px;flex:none}
+#open-invite:active .cta{transform:scale(.95)}
+.chint{position:absolute;z-index:6;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 2.4%);text-align:center;pointer-events:none;opacity:0;transition:opacity .8s ease .8s}
+#cover.ready .chint{opacity:1}
+.chint span{display:inline-block;font-size:15px;line-height:1.3;color:var(--rice);background:rgba(42,10,4,.72);border:1px solid rgba(247,240,225,.22);border-radius:99px;padding:5px 14px}
+.dust{position:absolute;inset:0;z-index:5;pointer-events:none}
+.dust b{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffcf6a 55%,rgba(255,207,106,0) 70%);opacity:0;animation:dust 9s linear infinite}
+@keyframes dust{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}80%{opacity:.6}100%{transform:translate3d(22px,-58vh,0);opacity:0}}
+/* the opening: the lamp flares, the kolam lifts off the doorstep and blooms open over the screen,
+   and the door dissolves into the courtyard behind it */
+html.opening #cover .lglow{animation:none;opacity:1;transform:translateY(-50%) scale(1.7);transition:transform .9s ease-out,opacity .9s ease-out}
+html.opening #cover .lampw{opacity:0;transform:translateY(-8%) scale(1.05);transition:opacity .9s ease .35s,transform 1.2s ease .2s}
+html.opening #cover .cta,html.opening #cover .chint,html.opening #cover .ctext{opacity:0;transition:opacity .35s}
+html.opening #cover .kw{transform:translate(-50%,-125%) perspective(900px) rotateX(0deg) scale(2.9);transition:transform 2.1s cubic-bezier(.55,0,.25,1) .15s}
+html.opening #cover .kw img{opacity:0;transform:rotate(50deg);transition:transform 2.3s cubic-bezier(.4,0,.3,1) .15s,opacity .9s ease 1.5s}
+html.opening #cover .lcourt{opacity:1}
+html.opening #cover .lcourt img{transform:none;transition:transform 2.6s cubic-bezier(.3,0,.2,1) .3s}
+html.opening #cover .ldoor img{opacity:0;transform:scale(1.16);transition:opacity 1.1s ease .75s,transform 2s cubic-bezier(.5,0,.3,1) .2s}
+html.opening #cover .dust{opacity:0;transition:opacity .5s}
 
-/* ---------- hero ---------- */
-#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:96px;padding-bottom:64px}
+/* ---------- first screen inside: the courtyard ---------- */
+#hero{padding:0;background:var(--ox-dd);text-align:center}
+.hstage{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.court{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.court img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.court::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(rgba(61,18,9,.94) 0,rgba(61,18,9,.84) 24%,rgba(61,18,9,.2) 50%,rgba(61,18,9,0) 62%,rgba(40,10,4,0) 84%,rgba(40,10,4,.45) 100%)}
+.htho{position:relative;z-index:3;display:block;width:116%;max-width:none;margin:0 -8%;height:auto;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.htop{position:relative;z-index:2;padding:0 18px;display:flex;flex-direction:column;align-items:center;text-shadow:0 1px 3px rgba(30,6,2,.75),0 0 22px rgba(30,6,2,.6)}
 #hero .eyebrow{font-size:19px;color:var(--turm)}
-#hero .eyebrow-en{font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--rice-d);margin-bottom:24px}
-.hero-kolam{width:150px;height:150px;margin:2px auto 8px}
-.hero-kolam path{fill:none;stroke:var(--rice);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hero-kolam .t{stroke:var(--turm)}
-.hero-kolam circle{fill:var(--rice)}
+#hero .eyebrow-en{font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--rice-d);margin-bottom:8px}
 .names-ta{font-size:44px;line-height:1.25;color:var(--rice)}
 .names-ta .amp{font-family:var(--disp);color:var(--turm);font-weight:500;padding:0 .12em}
 .names-en{font-size:34px;letter-spacing:.06em;color:var(--turm);margin-top:2px}
-.date-block{margin:28px 0 8px;padding:14px 0;border-top:1px solid rgba(247,240,225,.28);border-bottom:1px solid rgba(247,240,225,.28);width:100%;max-width:300px}
+#hero h1 .names-ta{color:#fff3dc;font-size:clamp(31px,9.6vw,46px);white-space:nowrap}
+.hscene{position:relative;z-index:2;flex:1 1 auto;width:100%;min-height:46vh;min-height:46svh;margin-top:6px;display:flex;align-items:flex-end;justify-content:center}
+.hcouple{position:relative;z-index:2;display:block;height:47vh;height:47svh;max-height:470px;width:auto;margin-bottom:1vh}
+.hlamp{position:absolute;z-index:1;bottom:2.5%;height:22vh;height:22svh;max-height:210px;width:auto}
+.hlamp.l{left:2%}
+.hlamp.r{right:2%;transform:scaleX(-1)}
+.hglow{position:absolute;z-index:1;bottom:13vh;bottom:13svh;width:40vw;max-width:200px;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,206,120,.55),rgba(255,170,70,.18) 45%,rgba(255,170,70,0) 70%);animation:breathe 2.6s ease-in-out infinite alternate}
+.hglow.l{left:-9%}
+.hglow.r{right:-9%}
+.hinfo{position:relative;z-index:2;padding:26px 26px 40px;border-top:3px solid var(--turm);
+  background:#4a1209;background-image:linear-gradient(rgba(86,27,16,.8),rgba(52,14,7,.9)),url(silk.webp);background-size:auto,300px 300px}
+.date-block{margin:0 auto 8px;padding:14px 0;border-top:1px solid rgba(247,240,225,.28);border-bottom:1px solid rgba(247,240,225,.28);width:100%;max-width:300px}
 .date-block .big{font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:.1em;color:var(--rice)}
 .date-block .sm{font-size:16px;color:var(--rice-d)}
-.hero-line{max-width:330px;margin-top:22px}
+.hero-line{max-width:330px;margin:22px auto 0}
+.js .rise{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * .1s + 1.9s)}
+html.opening .rise,html.opened .rise{opacity:1;transform:none}
+.js .hcouple{opacity:0;transform:translateY(26px) scale(.96);transition:opacity 1.1s ease 2.1s,transform 1.4s cubic-bezier(.2,.7,.2,1) 2.1s}
+html.opening .hcouple,html.opened .hcouple{opacity:1;transform:none}
+.js .hlamp{opacity:0;transition:opacity 1.1s ease 2.4s}
+html.opening .hlamp,html.opened .hlamp{opacity:1}
+
+/* ---------- painted grounds and ornaments ---------- */
+.lightsec{background:#f3e8d2;background-image:linear-gradient(rgba(248,242,228,.8),rgba(242,231,208,.84)),url(relief.webp);
+  background-size:auto,100% auto;background-repeat:no-repeat,repeat-y}
+.tho{display:block;margin:-76px -30px 12px;overflow:hidden;pointer-events:none;position:relative;z-index:1}
+.tho img{display:block;width:116%;max-width:none;margin:0 -8%;height:auto;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.olamp{position:relative;display:block;width:64px;height:140px;margin:-22px auto 8px;pointer-events:none}
+.olamp img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.olamp::before{content:"";position:absolute;left:50%;top:22%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,210,120,.6),rgba(255,170,70,.2) 42%,rgba(255,170,70,0) 70%);animation:breathe 2.6s ease-in-out infinite alternate}
 
 /* ---------- families ---------- */
-#families{background:var(--rice);color:var(--ox-dd)}
+#families{color:var(--ox-dd)}
 #families .sh .ta{color:var(--ox)}
 #families .sh .en{color:var(--ox-l)}
 #families .div{color:var(--ox)}
@@ -171,9 +223,9 @@ html.js #cover{display:flex}
 .blessing{margin-top:8px;font-size:17px;color:var(--ox)}
 
 /* ---------- countdown ---------- */
-#countdown-sec{background:var(--ox-d)}
+#countdown-sec{background:#4a1209;background-image:linear-gradient(rgba(86,27,16,.76),rgba(52,14,7,.86)),url(silk.webp);background-size:auto,300px 300px}
 #countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 auto 30px;max-width:380px}
-.cd-cell{padding:14px 2px 10px;border:1.5px solid rgba(247,240,225,.38);border-radius:50% 50% 14px 14px/38% 38% 14px 14px;background:rgba(0,0,0,.14)}
+.cd-cell{padding:14px 2px 10px;border:1.5px solid rgba(247,240,225,.45);border-radius:50% 50% 14px 14px/38% 38% 14px 14px;background:rgba(40,8,3,.55)}
 .cd-cell b{display:block;font-family:var(--disp);font-weight:700;font-size:38px;line-height:1.1;color:var(--turm);font-variant-numeric:tabular-nums}
 .cd-cell span{display:block;font-size:14px;line-height:1.3;color:var(--rice-d);margin-top:4px}
 .cd-cell span em{display:block;font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -182,15 +234,16 @@ html.js #cover{display:flex}
 #countdown.done{display:block}
 #countdown.done .cd-done{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;text-decoration:none;
-  background:var(--turm);color:var(--ox-dd);font-weight:600;font-size:17px;border:0;cursor:pointer;font-family:var(--body);
-  box-shadow:0 4px 0 #a46f0c;transition:transform .2s var(--ease),box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a46f0c}
+  background:var(--turm);color:var(--ox-dd);font-weight:600;font-size:17px;border:0;border-bottom:4px solid #a46f0c;cursor:pointer;font-family:var(--body);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:translateY(2px)}
 .btn:focus-visible{outline:3px solid var(--rice);outline-offset:3px}
 .btn svg{width:20px;height:20px;flex:none}
-.btn.alt{background:var(--rice);box-shadow:0 4px 0 var(--rice-d)}
+.btn.alt{background:var(--rice);border-bottom-color:var(--rice-d)}
 
-/* ---------- story ---------- */
-#story{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* ---------- story: the painted kolam floor you can tap ---------- */
+#story{cursor:pointer;-webkit-tap-highlight-color:transparent;background:#5a1a0f;
+  background-image:linear-gradient(rgba(74,20,10,.8),rgba(60,16,8,.86)),url(kfloor.webp);background-size:auto,360px 360px}
 .tapnote{font-size:15px;color:var(--rice-d);margin:-12px 0 36px}
 .moments{position:relative;text-align:left;padding-left:0}
 .moment{position:relative;display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:start;padding:0 0 38px}
@@ -204,17 +257,19 @@ html.js #cover{display:flex}
 .moment .yr{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.2em;color:var(--turm)}
 .moment h3{font-family:var(--serif-ta);font-size:19px;line-height:1.5;color:var(--rice);font-weight:700}
 .moment p{font-size:16.5px;line-height:1.6;color:var(--rice-d);margin-top:2px}
-.drop{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;color:var(--turm);animation:dropf 3.4s var(--ease) forwards}
-.drop svg{width:100%;height:100%;overflow:visible}
+.moment>div:last-child{background:rgba(40,9,4,.5);border-radius:14px;padding:8px 12px 10px;margin:-8px -6px 0 -4px}
+.drop{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;animation:dropf 3.4s var(--ease) forwards}
+.drop{color:var(--turm)}.drop svg{width:100%;height:100%;overflow:visible}
 @keyframes dropf{0%{transform:scale(.1) rotate(-30deg);opacity:0}14%{transform:scale(1.15) rotate(0);opacity:1}24%{transform:scale(1)}78%{opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
 
 /* ---------- events ---------- */
-#events{background:var(--rice);color:var(--ox-dd)}
+#events{color:var(--ox-dd)}
 #events .sh .ta{color:var(--ox)}#events .sh .en{color:var(--ox-l)}#events .div{color:var(--ox)}#events .div svg:nth-child(2){color:var(--leaf)}
 .evlist{list-style:none;display:grid;gap:22px;text-align:left}
 .ev{position:relative;border:1.6px solid var(--ox);border-radius:22px;padding:24px 22px 22px;background:#fffaf0}
 .ev::before{content:"";position:absolute;inset:5px;border:1px dotted rgba(123,45,29,.5);border-radius:17px;pointer-events:none}
-.ev.main{background:var(--ox);color:var(--rice);border-color:var(--ox-dd)}
+.ev.main{background:var(--ox);color:var(--rice);border-color:var(--ox-dd);
+  background-image:linear-gradient(rgba(123,45,29,.86),rgba(100,34,20,.92)),url(silk.webp);background-size:auto,240px 240px}
 .ev.main::before{border-color:rgba(247,240,225,.5)}
 .ev .badge{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--leaf)}
 .ev.main .badge{color:var(--turm)}
@@ -228,22 +283,23 @@ html.js #cover{display:flex}
 .ev .where .ta-line{font-size:16px}
 
 /* ---------- venue ---------- */
-#venue{background:var(--ox-d)}
-.vsvg{width:100%;max-width:360px;height:auto;margin:0 auto 18px;display:block;overflow:visible}
-.vsvg .ln{fill:none;stroke:var(--rice);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.vsvg .tn{stroke:var(--turm)}.vsvg .gn{stroke:var(--leaf)}
-.vsvg .road{fill:none;stroke:rgba(247,240,225,.5);stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round}
-.vsvg .dot{fill:var(--turm)}
-.vsvg.in .ln{animation:draw 1.6s var(--ease) forwards;animation-delay:var(--d,0s)}
+#venue{background:#3d1209;background-image:linear-gradient(rgba(61,18,9,.86),rgba(50,14,7,.9)),url(kfloor.webp);background-size:auto,340px 340px}
+.varch{position:relative;display:block;width:min(100%,300px);aspect-ratio:3/4;margin:0 auto 22px;border:3px solid var(--turm);
+  border-radius:150px 150px 16px 16px/120px 120px 16px 16px;overflow:hidden;background:var(--ox-d)}
+.varch img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.varch::after{content:"";position:absolute;inset:6px;border:1px dotted rgba(247,240,225,.6);border-radius:144px 144px 11px 11px/114px 114px 11px 11px;pointer-events:none}
 .addr{font-size:18px;line-height:1.7}
 .addr .vn{font-family:var(--serif-ta);font-weight:700;font-size:26px;color:var(--rice);line-height:1.4}
 .addr .vn-en{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:.05em;color:var(--turm)}
 .addr p{color:var(--rice-d)}
 #venue .btn{margin-top:22px}
 
-/* ---------- notes ---------- */
+/* ---------- notes: under the painted door ---------- */
+#notes{background:#3d1209;background-image:linear-gradient(rgba(61,18,9,.9) 0,rgba(61,18,9,.84) 230px,rgba(61,18,9,.5) 400px,rgba(61,18,9,.55) calc(177.8vw - 320px),#3d1209 calc(177.8vw - 40px)),url(door.webp);
+  background-size:auto,100% auto;background-position:0 0,center 0;background-repeat:no-repeat}
+@media (min-width:480px){#notes{background-image:linear-gradient(rgba(61,18,9,.9) 0,rgba(61,18,9,.84) 230px,rgba(61,18,9,.5) 400px,rgba(61,18,9,.55) 530px,#3d1209 810px),url(door.webp)}}
 .notes{list-style:none;display:grid;gap:14px;text-align:left}
-.notes li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 16px 16px 14px;border:1px dotted rgba(247,240,225,.45);border-radius:18px;background:rgba(0,0,0,.12)}
+.notes li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 16px 16px 14px;border:1px dotted rgba(247,240,225,.5);border-radius:18px;background:rgba(38,9,4,.78)}
 .notes .nk{width:44px;height:44px;border-radius:50%;background:var(--turm);color:var(--ox-dd);display:grid;place-items:center}
 .notes .nk svg{width:26px;height:26px}
 .notes .nk path,.notes .nk circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -252,8 +308,8 @@ html.js #cover{display:flex}
 .notes p{font-size:16.5px;line-height:1.55;color:var(--rice-d)}
 
 /* ---------- rsvp ---------- */
-#rsvp{background:var(--rice);color:var(--ox-dd)}
-#rsvp .sh .ta{color:var(--ox)}#rsvp .sh .en{color:var(--ox-l)}#rsvp .div{color:var(--ox)}#rsvp .div svg:nth-child(2){color:var(--leaf)}
+#rsvp{color:var(--ox-dd)}
+#rsvp .sh .ta{color:var(--ox)}#rsvp .sh .en{color:var(--ox-l)}
 form{text-align:left;display:grid;gap:18px}
 label,.fl{display:block;font-size:16px;font-weight:600;color:var(--ox)}
 label small,.fl small{font-weight:400;color:#6b4a3e}
@@ -269,24 +325,25 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--turm);outline
 .choice input:focus-visible+span{outline:3px solid var(--turm);outline-offset:2px}
 .err{min-height:22px;font-size:15px;color:#a1261a;font-weight:600}
 .fine{font-size:14.5px;color:#6b4a3e;text-align:center}
-form .btn{background:var(--ox);color:var(--rice);box-shadow:0 4px 0 var(--ox-dd);width:100%}
+form .btn{background:var(--ox);color:var(--rice);border-bottom-color:var(--ox-dd);width:100%}
 .thanks{display:none;text-align:center;padding:10px 0}
-.thanks svg{width:110px;height:110px;color:var(--ox);margin:0 auto 10px;display:block}
+.thanks img{display:block;width:150px;height:150px;margin:0 auto 10px;border-radius:50%;object-fit:cover;border:3px solid var(--ox)}
 .thanks .ta{font-size:26px;color:var(--ox)}
 .thanks .en{font-size:22px;color:var(--ox-dd)}
 #rsvp.sent form{display:none}
 #rsvp.sent .thanks{display:block}
 
-/* ---------- closing ---------- */
-#closing{background:var(--ox);padding-bottom:40px}
-.close-k{width:200px;height:200px;margin:0 auto 14px;display:block;overflow:visible}
-.close-k path{fill:none;stroke:var(--rice);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.close-k .t{stroke:var(--turm)}
-.close-k circle{fill:var(--rice)}
-.close-k.in path{animation:draw 1.6s var(--ease) forwards;animation-delay:var(--d,0s)}
+/* ---------- closing: the couple at the door ---------- */
+#closing{background:var(--ox);padding-bottom:0;
+  background-image:linear-gradient(rgba(123,45,29,.9),rgba(110,38,24,.94)),url(silk.webp);background-size:auto,300px 300px}
+#closing .olamp{margin-top:-30px}
 #closing .ta{font-size:30px}
-#closing .btn{margin-top:26px}
-#made-by{position:relative;z-index:2;max-width:480px;margin:0 auto;text-align:center;padding:26px 20px calc(env(safe-area-inset-bottom,0px) + 64px);background:var(--ox-d);font-size:15.5px;color:var(--rice-d)}
+#closing .btn{margin-top:26px;position:relative;z-index:3}
+.endart{position:relative;height:min(122vw,560px,60vh);margin:30px -30px 0;overflow:hidden}
+.endart .ed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.endart::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#702819 0,rgba(112,40,25,.55) 14%,rgba(112,40,25,0) 32%)}
+.endart .ec{position:absolute;z-index:2;left:50%;bottom:4%;height:76%;width:auto;transform:translateX(-50%)}
+#made-by{position:relative;z-index:2;max-width:480px;margin:0 auto;text-align:center;padding:26px 20px calc(env(safe-area-inset-bottom,0px) + 64px);background:var(--ox-d);font-size:15.5px;color:var(--rice-d);border-top:3px solid var(--turm)}
 #made-by a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--turm);text-underline-offset:3px}
 #made-by .row{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
 
@@ -297,22 +354,14 @@ html.js .rv.sc-bloom{transform:scale(.55)}
 html.js .rv.sc-left{transform:translate3d(-48px,0,0)}
 html.js .rv.sc-right{transform:translate3d(48px,0,0)}
 html.js .rv.sc-pop{transform:scale(.4) translate3d(0,14px,0)}
-html.js .rv.sc-unroll{transform:scaleY(.55) translate3d(0,26px,0);transform-origin:50% 0}
 html.js .rv.sc-tilt{transform:perspective(600px) rotateX(-40deg) translate3d(0,20px,0);transform-origin:50% 0}
 html.js .rv.in{opacity:1;transform:none}
-.ic svg path{stroke-dasharray:1;stroke-dashoffset:1}
-html.js .moment.in .ic svg path,html.js .moment.in .ic svg circle{animation:draw 1.4s var(--ease) .15s forwards}
-html:not(.js) .ic svg path,html:not(.js) .vsvg .ln,html:not(.js) .close-k path{stroke-dashoffset:0}
-.hero-kolam path{stroke-dasharray:1;stroke-dashoffset:1}
-html:not(.js) .hero-kolam path{stroke-dashoffset:0}
-html.js .hero-kolam.in path{animation:draw 1.8s var(--ease) forwards;animation-delay:var(--d,0s)}
-html.js .hero-kolam circle{opacity:0;transition:opacity .6s ease 1.2s}
-html.js .hero-kolam.in circle{opacity:1}
 
 @media (min-width:900px){
   .frame{top:12px;bottom:12px}
   body{font-size:17.5px}
   #sample-tag{font-size:13px}
+  .ctext .names-ta{font-size:50px}
 }
 @media (max-width:359px){
   .names-ta{font-size:38px}.names-en{font-size:28px}
@@ -321,10 +370,10 @@ html.js .hero-kolam.in circle{opacity:1}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   #cover{display:none!important}
-  html.js .rv{opacity:1!important;transform:none!important;transition:none!important}
-  .ic svg path,.ic svg circle,.vsvg .ln,.close-k path,.hero-kolam path{stroke-dashoffset:0!important;animation:none!important}
-  .hero-kolam circle{opacity:1!important}
-  .specks,.flame,.halo{display:none!important}
+  html.js .rv,.js .rise,.js .hcouple,.js .hlamp{opacity:1!important;transform:none!important;transition:none!important}
+  .hlamp.r{transform:scaleX(-1)!important}
+  .specks,.hglow,.olamp::before{display:none!important}
+  .htho,.tho img{animation:none!important}
   html.js:not(.opened),html.js:not(.opened) body{overflow:auto;height:auto}
 }
 </style>
@@ -343,66 +392,69 @@ html.js .hero-kolam.in circle{opacity:1}
   </defs>
 </svg>
 
-<div class="frame" aria-hidden="true">
-  <svg class="c1"><use href="#flw"/></svg><svg class="c2"><use href="#flw"/></svg>
-  <svg class="c3"><use href="#flw"/></svg><svg class="c4"><use href="#flw"/></svg>
-</div>
+<div class="frame" aria-hidden="true"></div>
 <div class="specks" id="specks" aria-hidden="true"></div>
 <div id="sample-tag">Sample invite · made-up couple</div>
 
-<!-- ============ COVER: a kolam at dawn ============ -->
+<!-- ============ COVER: a kolam at dawn, at the door of a Chettinad house ============ -->
 <div id="cover" aria-label="Wedding invitation cover">
-  <svg class="floor" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="floor"></svg>
-  <div class="cv-frame" aria-hidden="true"><i class="band b"></i>
-    <svg class="c1"><use href="#flw"/></svg><svg class="c2"><use href="#flw"/></svg><svg class="c3"><use href="#flw"/></svg><svg class="c4"><use href="#flw"/></svg></div>
-  <div class="cv-top">
-    <p class="ta">திருமண அழைப்பிதழ்</p>
-    <p class="en">Wedding invitation</p>
+  <div class="cvbg" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <div class="layer lcourt" aria-hidden="true"><img src="court.webp" alt="" width="900" height="1600" decoding="async"></div>
+    <div class="layer ldoor" aria-hidden="true"><img id="doorimg" src="door.webp" alt="" width="860" height="1529" decoding="async" fetchpriority="high"></div>
+    <div class="layer lkolam" aria-hidden="true"><div class="kw"><img id="klimg" src="klines.webp" alt="" width="900" height="900" decoding="async"></div></div>
+    <div class="edge" aria-hidden="true"></div>
   </div>
-  <div class="kwrap">
-    <svg class="k" viewBox="-250 -250 500 500" aria-hidden="true" id="kolam">
-      <g id="k-rings"></g><g id="k-leaves"></g><g id="k-loops"></g><g id="k-stars"></g><g id="k-dots"></g>
-    </svg>
-    <div class="halo"></div>
-    <button id="open-invite" type="button" aria-label="Tap to open the invitation">
-      <svg viewBox="0 0 26 30" aria-hidden="true"><g class="flame"><path d="M13 2C16 8 21 11 21 18C21 23 17.5 26 13 26C8.5 26 5 23 5 18C5 13 9 12 10 6C11 8 12 8 13 2Z" fill="#c0392b"/><path d="M13 12C15 15 17 16 17 19.5C17 22 15.2 23.5 13 23.5C10.8 23.5 9 22 9 19.5C9 17 12 16 13 12Z" fill="#ffe08a"/></g></svg>
-      Tap to open
-    </button>
-  </div>
-  <div class="cv-bot">
-    <p class="names-ta">யாழினி &amp; கதிர்</p>
+  <div class="dust" aria-hidden="true"></div>
+  <div class="ctext">
+    <p class="ct-ta">திருமண அழைப்பிதழ்</p>
+    <p class="ct-en">Wedding invitation</p>
+    <p class="names-ta" lang="ta">யாழினி <span class="amp">&amp;</span> கதிர்</p>
     <p class="names-en">YAZHINI &amp; KATHIR</p>
-    <p class="hint">விளக்கைத் தொடுங்கள் · Touch the lamp</p>
   </div>
+  <button id="open-invite" type="button" aria-label="Tap to open the invitation">
+    <span class="lampw" aria-hidden="true"><span class="lglow"></span><img id="lampimg" src="lamp.webp" alt="" width="292" height="640" decoding="async"></span>
+    <span class="cta"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M13 2C16 8 21 11 21 18C21 23 17.5 26 13 26C8.5 26 5 23 5 18C5 13 9 12 10 6C11 8 12 8 13 2Z" fill="#c0392b"/><path d="M13 12C15 15 17 16 17 19.5C17 22 15.2 23.5 13 23.5C10.8 23.5 9 22 9 19.5C9 17 12 16 13 12Z" fill="#ffe08a"/></svg>Tap to open</span>
+  </button>
+  <p class="chint"><span>விளக்கைத் தொடுங்கள் · Touch the lamp</span></p>
 </div>
 
 <main class="page" id="top">
 
-<!-- 1. hero -->
+<!-- 1. hero: the courtyard inside the door -->
 <section id="hero">
-  <p class="ta eyebrow rv">திருமண அழைப்பிதழ்</p>
-  <p class="en eyebrow-en rv" style="--td:.1s">Wedding invitation</p>
-  <svg class="hero-kolam rv sc-bloom" viewBox="-60 -60 120 120" aria-hidden="true" style="--td:.2s">
-    <path pathLength="1" style="--d:.2s" d="M0 -30Q26 -26 30 0Q26 26 0 30Q-26 26 -30 0Q-26 -26 0 -30Z"/>
-    <path pathLength="1" style="--d:.7s" class="t" d="M0 -14Q6 -6 14 0Q6 6 0 14Q-6 6 -14 0Q-6 -6 0 -14Z"/>
-    <path pathLength="1" style="--d:1s" d="M-30 0Q-45 -14 -52 0Q-45 14 -30 0M30 0Q45 -14 52 0Q45 14 30 0M0 -30Q-14 -45 0 -52Q14 -45 0 -30M0 30Q-14 45 0 52Q14 45 0 30"/>
-    <circle cx="-42" cy="-42" r="2.6"/><circle cx="42" cy="-42" r="2.6"/><circle cx="-42" cy="42" r="2.6"/><circle cx="42" cy="42" r="2.6"/><circle r="3"/>
-  </svg>
-  <h1 class="rv sc-bloom" style="--td:.3s">
-    <span class="ta names-ta" lang="ta">யாழினி <span class="amp">&amp;</span> கதிர்</span><br>
-    <span class="en names-en">Yazhini &amp; Kathir</span>
-  </h1>
-  <div class="date-block rv" style="--td:.5s">
-    <p class="ta" lang="ta" style="font-size:19px;color:var(--turm)">ஞாயிறு · 7 பிப்ரவரி 2027</p>
-    <p class="big">07 · 02 · 2027</p>
-    <p class="sm">Sunday, Madurai · முகூர்த்தம் காலை 7:30</p>
+  <div class="hstage">
+    <div class="court" aria-hidden="true"><img id="courtimg" src="court.webp" alt="" width="900" height="1600" decoding="async"></div>
+    <img class="htho" src="thoranam.webp" alt="" width="1100" height="329" decoding="async">
+    <div class="htop">
+      <p class="ta eyebrow rise" style="--i:0">திருமண அழைப்பிதழ்</p>
+      <p class="en eyebrow-en rise" style="--i:1">Wedding invitation</p>
+      <h1 class="rise" style="--i:2">
+        <span class="ta names-ta" lang="ta">யாழினி <span class="amp">&amp;</span> கதிர்</span><br>
+        <span class="en names-en">Yazhini &amp; Kathir</span>
+      </h1>
+    </div>
+    <div class="hscene">
+      <span class="hglow l" aria-hidden="true"></span><span class="hglow r" aria-hidden="true"></span>
+      <img class="hlamp l" src="lamp.webp" alt="" width="292" height="640" decoding="async">
+      <img class="hcouple" id="hcouple" src="couple.webp" alt="A painted bride in a green silk saree and groom in a cream veshti, holding a small lamp together" width="509" height="1000" decoding="async">
+      <img class="hlamp r" src="lamp.webp" alt="" width="292" height="640" decoding="async">
+    </div>
   </div>
-  <p class="ta-line hero-line rv" lang="ta" style="--td:.65s">எங்கள் திருமணத்திற்கு உங்கள் குடும்பத்துடன் வந்து வாழ்த்த அன்புடன் அழைக்கிறோம்.</p>
-  <p class="en-line hero-line rv" style="--td:.75s;margin-top:6px">With joy in our hearts, we invite you and your family to bless our wedding.</p>
+  <div class="hinfo">
+    <div class="date-block rise" style="--i:4">
+      <p class="ta" lang="ta" style="font-size:19px;color:var(--turm)">ஞாயிறு · 7 பிப்ரவரி 2027</p>
+      <p class="big">07 · 02 · 2027</p>
+      <p class="sm">Sunday, Madurai · முகூர்த்தம் காலை 7:30</p>
+    </div>
+    <p class="ta-line hero-line rise" lang="ta" style="--i:5">எங்கள் திருமணத்திற்கு உங்கள் குடும்பத்துடன் வந்து வாழ்த்த அன்புடன் அழைக்கிறோம்.</p>
+    <p class="en-line hero-line rise" style="--i:6;margin-top:6px">With joy in our hearts, we invite you and your family to bless our wedding.</p>
+  </div>
 </section>
 
 <!-- 2. families -->
-<section id="families">
+<section id="families" class="lightsec">
+  <span class="tho" aria-hidden="true"><img src="thoranam.webp" alt="" width="1100" height="329" loading="lazy" decoding="async"></span>
   <header class="sh rv">
     <div class="div" aria-hidden="true"><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg></div>
     <h2 class="ta" lang="ta">இரு குடும்பங்களின் ஆசியுடன்</h2>
@@ -430,7 +482,7 @@ html.js .hero-kolam.in circle{opacity:1}
 <!-- 3. countdown -->
 <section id="countdown-sec">
   <header class="sh rv">
-    <div class="div" aria-hidden="true"><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg></div>
+    <span class="olamp" aria-hidden="true"><img src="lamp.webp" alt="" width="292" height="640" loading="lazy" decoding="async"></span>
     <h2 class="ta" lang="ta">திருமணத்திற்கு இன்னும்</h2>
     <p class="en">Until the muhurtham</p>
   </header>
@@ -493,7 +545,8 @@ html.js .hero-kolam.in circle{opacity:1}
 </section>
 
 <!-- 5. events -->
-<section id="events">
+<section id="events" class="lightsec">
+  <span class="tho" aria-hidden="true"><img src="thoranam.webp" alt="" width="1100" height="329" loading="lazy" decoding="async"></span>
   <header class="sh rv">
     <div class="div" aria-hidden="true"><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg></div>
     <h2 class="ta" lang="ta">நிகழ்வுகள்</h2>
@@ -528,21 +581,7 @@ html.js .hero-kolam.in circle{opacity:1}
     <h2 class="ta" lang="ta">நடைபெறும் இடம்</h2>
     <p class="en">The venue</p>
   </header>
-  <svg class="vsvg rv" viewBox="0 0 320 210" role="img" aria-label="Drawing of the mandapam with its tiered tower, pillars, a lotus pond and a kolam at the door">
-    <path class="ln" pathLength="1" style="--d:0s" d="M8 170H312"/>
-    <path class="ln" pathLength="1" style="--d:.2s" d="M62 170V122H258V170"/>
-    <path class="ln" pathLength="1" style="--d:.5s" d="M80 170V130M108 170V130M212 170V130M240 170V130"/>
-    <path class="ln" pathLength="1" style="--d:.7s" d="M104 122V102H216V122"/>
-    <path class="ln" pathLength="1" style="--d:.9s" d="M124 102V84H196V102"/>
-    <path class="ln" pathLength="1" style="--d:1.1s" d="M143 84V68H177V84"/>
-    <path class="ln tn" pathLength="1" style="--d:1.3s" d="M160 68V50M151 50H169M160 50Q154 42 160 34Q166 42 160 50"/>
-    <path class="ln" pathLength="1" style="--d:1s" d="M145 170V146Q160 128 175 146V170"/>
-    <path class="ln gn" pathLength="1" style="--d:1.4s" d="M284 168Q276 150 284 140Q292 150 284 168M284 168Q262 162 260 146Q276 150 284 168M284 168Q306 162 308 146Q292 150 284 168"/>
-    <path class="ln" pathLength="1" style="--d:1.2s" d="M14 186Q30 178 46 186T78 186T110 186"/>
-    <path class="ln tn" pathLength="1" style="--d:1.6s" d="M160 184Q172 178 184 184Q172 190 160 184Q148 190 136 184Q148 178 160 184Z"/>
-    <path class="road" d="M120 200Q150 196 160 190"/>
-    <circle class="dot" cx="106" cy="200" r="3"/><circle class="dot" cx="196" cy="184" r="2.2"/><circle class="dot" cx="124" cy="184" r="2.2"/>
-  </svg>
+  <div class="varch rv sc-bloom"><img src="court.webp" alt="A painted courtyard of the mandapam with pillars, garlands and a kolam on the red floor" width="900" height="1600" loading="lazy" decoding="async"></div>
   <div class="addr rv" style="--td:.1s">
     <p class="vn" lang="ta">தாமரை திருமண மண்டபம்</p>
     <p class="vn-en">Thamarai Thirumana Mandapam</p>
@@ -572,7 +611,8 @@ html.js .hero-kolam.in circle{opacity:1}
 </section>
 
 <!-- 8. rsvp -->
-<section id="rsvp">
+<section id="rsvp" class="lightsec">
+  <span class="tho" aria-hidden="true"><img src="thoranam.webp" alt="" width="1100" height="329" loading="lazy" decoding="async"></span>
   <header class="sh rv">
     <div class="div" aria-hidden="true"><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg><svg><use href="#flw"/></svg></div>
     <h2 class="ta" lang="ta">வருகைப் பதிவு</h2>
@@ -595,7 +635,7 @@ html.js .hero-kolam.in circle{opacity:1}
     <p class="fine">Sample invite: replies are not sent.</p>
   </form>
   <div class="thanks" role="status">
-    <svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#flw" x="-60" y="-60" width="120" height="120"/></svg>
+    <img src="kfloor.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
     <p class="ta" lang="ta">நன்றி!</p>
     <p class="en">Thank you, <span id="thanks-name">friend</span>. Your reply is noted.</p>
     <p class="fine" style="margin-top:8px">Sample invite: replies are not sent.</p>
@@ -604,13 +644,7 @@ html.js .hero-kolam.in circle{opacity:1}
 
 <!-- 9. closing -->
 <section id="closing">
-  <svg class="close-k rv" viewBox="-100 -100 200 200" aria-hidden="true">
-    <path pathLength="1" style="--d:0s" d="M0 -70Q60 -60 70 0Q60 60 0 70Q-60 60 -70 0Q-60 -60 0 -70Z"/>
-    <path class="t" pathLength="1" style="--d:.4s" d="M0 -42Q20 -20 42 0Q20 20 0 42Q-20 20 -42 0Q-20 -20 0 -42Z"/>
-    <path pathLength="1" style="--d:.8s" d="M0 -20Q8 -8 20 0Q8 8 0 20Q-8 8 -20 0Q-8 -8 0 -20Z"/>
-    <path pathLength="1" style="--d:1.1s" d="M-70 0Q-86 -16 -96 0Q-86 16 -70 0M70 0Q86 -16 96 0Q86 16 70 0M0 -70Q-16 -86 0 -96Q16 -86 0 -70M0 70Q-16 86 0 96Q16 86 0 70"/>
-    <circle cx="-58" cy="-58" r="3"/><circle cx="58" cy="-58" r="3"/><circle cx="-58" cy="58" r="3"/><circle cx="58" cy="58" r="3"/><circle r="3.4"/>
-  </svg>
+  <span class="olamp rv" aria-hidden="true"><img src="lamp.webp" alt="" width="292" height="640" loading="lazy" decoding="async"></span>
   <p class="ta rv" lang="ta" style="--td:.1s">வருக! வாழ்த்துக!</p>
   <p class="ta-line rv" lang="ta" style="--td:.2s;margin-top:6px">உங்கள் வருகையே எங்களுக்குப் பெரிய ஆசீர்வாதம்.</p>
   <p class="en-line rv" style="--td:.3s;margin-top:8px">Your presence is the only blessing we ask for.<br>With love, Yazhini &amp; Kathir</p>
@@ -618,6 +652,10 @@ html.js .hero-kolam.in circle{opacity:1}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.7z"/></svg>
     Share on WhatsApp
   </a>
+  <div class="endart" aria-hidden="true">
+    <img class="ed" src="door.webp" alt="" width="860" height="1529" loading="lazy" decoding="async">
+    <img class="ec" src="couple.webp" alt="" width="509" height="1000" loading="lazy" decoding="async">
+  </div>
 </section>
 </main>
 
@@ -628,60 +666,41 @@ html.js .hero-kolam.in circle{opacity:1}
 
 <script>
 (function(){
-  var root=document.documentElement, NS='http://www.w3.org/2000/svg';
+  var root=document.documentElement;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $=function(s,c){return (c||document).querySelector(s)};
-  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280;};}
 
-  /* ---- the cover kolam: 25 dots, woven loops, stars, scalloped ring, leaves ---- */
-  var S=48, dots=[];
-  for(var y=-3;y<=3;y++)for(var x=-3;x<=3;x++)if(Math.abs(x)+Math.abs(y)<=3)dots.push([x,y]);
-  var gD=$('#k-dots'),gL=$('#k-loops'),gS=$('#k-stars'),gR=$('#k-rings'),gV=$('#k-leaves');
-  function sq(cx,cy,r,k){k=k||.9;return 'M'+cx+' '+(cy-r)+'Q'+(cx+r*k)+' '+(cy-r*k)+' '+(cx+r)+' '+cy+'Q'+(cx+r*k)+' '+(cy+r*k)+' '+cx+' '+(cy+r)+'Q'+(cx-r*k)+' '+(cy+r*k)+' '+(cx-r)+' '+cy+'Q'+(cx-r*k)+' '+(cy-r*k)+' '+cx+' '+(cy-r)+'Z';}
-  if(gD){
-    dots.forEach(function(d,i){
-      var n=Math.abs(d[0])+Math.abs(d[1]);
-      el('circle',{'class':'d',cx:d[0]*S,cy:d[1]*S,r:3.6,style:'animation-delay:'+(.05+n*.09+(i%5)*.02).toFixed(2)+'s'},gD);
-      el('path',{'class':'l',pathLength:1,d:sq(d[0]*S,d[1]*S,S*.66,.88),style:'--d:'+(.3+n*.2+(i%4)*.04).toFixed(2)+'s'},gL);
-    });
-    // curved four-point stars in each cell
-    for(var cy=-3;cy<=2;cy++)for(var cx=-3;cx<=2;cx++){
-      var ok=[[cx,cy],[cx+1,cy],[cx,cy+1],[cx+1,cy+1]].every(function(p){return Math.abs(p[0])+Math.abs(p[1])<=3;});
-      if(!ok)continue;
-      var mx=(cx+.5)*S,my=(cy+.5)*S,h=S*.3,n2=Math.abs(cx+.5)+Math.abs(cy+.5);
-      el('path',{'class':'l t',pathLength:1,d:'M'+mx+' '+(my-h)+'Q'+mx+' '+my+' '+(mx+h)+' '+my+'Q'+mx+' '+my+' '+mx+' '+(my+h)+'Q'+mx+' '+my+' '+(mx-h)+' '+my+'Q'+mx+' '+my+' '+mx+' '+(my-h)+'Z',style:'--d:'+(.85+n2*.12).toFixed(2)+'s'},gS);
+  /* ---- cover: painted layers ---- */
+  var cover=$('#cover');
+  if(cover){
+    /* the entrance plays on the real pictures: wait for the door, lamp and kolam to decode (or 1.5 s at most) */
+    var left=3,done=false;
+    function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){cover.classList.add('ready');});});}
+    ['#doorimg','#lampimg','#klimg'].forEach(function(s){var im=$(s);function ok(){if(--left<=0)go();}
+      if(!im){ok();return;}
+      if(im.complete&&im.naturalWidth){(im.decode?im.decode():Promise.resolve()).then(ok,ok);}else{im.addEventListener('load',ok);im.addEventListener('error',ok);}});
+    setTimeout(go,1500);
+    /* gold dust rising in the lamplight */
+    var r0=rnd(11),d='';
+    for(var i=0;i<14;i++){var sz=(3+r0()*4).toFixed(1);d+='<b style="left:'+(8+r0()*84).toFixed(1)+'%;bottom:'+(6+r0()*30).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(7+r0()*7).toFixed(1)+'s;animation-delay:-'+(r0()*12).toFixed(1)+'s"></b>';}
+    $('.dust',cover).innerHTML=d;
+    if(!reduce){
+      /* touch signature: door, kolam and lamp shift against each other as a finger (or the phone) moves */
+      var L=[[$('.ldoor',cover),-9,-5],[$('.lkolam',cover),8,3],[$('.lampw',cover),14,4],[$('.dust',cover),20,6]];
+      var tx=0,ty=0,cx=0,cy=0,raf=0;
+      function frame(){raf=0;cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;
+        for(var i=0;i<L.length;i++){L[i][0].style.translate=(cx*L[i][1]).toFixed(2)+'px '+(cy*L[i][2]).toFixed(2)+'px';}
+        if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004&&!root.classList.contains('opening'))raf=requestAnimationFrame(frame);}
+      function aim(x,y){if(root.classList.contains('opening'))return;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(frame);}
+      cover.addEventListener('pointermove',function(e){aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);},{passive:true});
+      cover.addEventListener('pointerleave',function(){aim(0,0);});
+      window.addEventListener('deviceorientation',function(e){if(e.gamma==null)return;aim(e.gamma/22,(e.beta-45)/30);},{passive:true});
     }
-    // scalloped ring
-    var R=196,N=24,dd='';
-    for(var i=0;i<N;i++){
-      var a1=i/N*Math.PI*2, a2=(i+1)/N*Math.PI*2, am=(a1+a2)/2;
-      var p1=[Math.cos(a1)*R,Math.sin(a1)*R],p2=[Math.cos(a2)*R,Math.sin(a2)*R],c=[Math.cos(am)*(R+26),Math.sin(am)*(R+26)];
-      if(i===0)dd+='M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1);
-      dd+='Q'+c[0].toFixed(1)+' '+c[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
-      el('circle',{'class':'d m',cx:p1[0].toFixed(1),cy:p1[1].toFixed(1),r:3,style:'animation-delay:'+(1.25+i*.02).toFixed(2)+'s'},gR);
-    }
-    el('path',{'class':'l o',pathLength:1,d:dd+'Z',style:'--d:1.0s'},gR);
-    el('path',{'class':'l',pathLength:1,d:'M'+(R-14)+' 0A'+(R-14)+' '+(R-14)+' 0 1 1 '+(-(R-14))+' 0A'+(R-14)+' '+(R-14)+' 0 1 1 '+(R-14)+' 0Z',style:'--d:1.15s;opacity:.55'},gR);
-    // leaves outside the ring, twelve of them
-    for(var j=0;j<12;j++){
-      var ang=(j*30+15);
-      el('path',{'class':'l g',pathLength:1,d:'M0 -222Q13 -240 0 -262Q-13 -240 0 -222Z',transform:'rotate('+(ang+90)+')',style:'--d:'+(1.3+j*.05).toFixed(2)+'s'},gV);
-    }
-  }
-  // the swept floor: broom arcs and rice-flour specks
-  var fl=$('#floor');
-  if(fl){
-    var r=rnd(7);
-    for(var q=0;q<16;q++){
-      var yy=40+q*48, o=(r()-.5)*60;
-      el('path',{d:'M-20 '+yy+'Q'+(100+o)+' '+(yy-30+r()*20)+' 200 '+yy+'T420 '+(yy+r()*14),fill:'none',stroke:'rgba(247,240,225,'+(.04+r()*.05).toFixed(3)+')','stroke-width':1.4+r()*1.4,'stroke-linecap':'round'},fl);
-    }
-    for(var g=0;g<70;g++)el('circle',{cx:(r()*400).toFixed(0),cy:(r()*800).toFixed(0),r:(.6+r()*1.4).toFixed(1),fill:'rgba(247,240,225,'+(.1+r()*.2).toFixed(2)+')'},fl);
   }
 
-  /* ---- opening ---- */
-  var cover=$('#cover'), btn=$('#open-invite');
+  /* ---- opening: the lamp flares, the kolam blooms open, the door gives way to the courtyard ---- */
+  var btn=$('#open-invite');
   function startScenes(){
     var items=[].slice.call(document.querySelectorAll('.rv'));
     if(!('IntersectionObserver' in window)||reduce){items.forEach(function(e){e.classList.add('in')});return;}
@@ -689,17 +708,21 @@ html.js .hero-kolam.in circle{opacity:1}
     items.forEach(function(e){io.observe(e)});
     setTimeout(function(){items.forEach(function(e){if(!e.classList.contains('in')){var r=e.getBoundingClientRect();if(r.top<innerHeight*1.1&&r.bottom>0)e.classList.add('in');}})},900);
   }
-  var started=false;
+  var opening=false;
   function open(){
-    if(root.classList.contains('opened'))return;
-    root.classList.add('opened');
-    window.scrollTo(0,0);
-    if(cover){cover.classList.add('leaving');setTimeout(function(){cover.style.display='none';},2300);}
+    if(opening)return;opening=true;
+    root.classList.add('opening');
     chime();
-    setTimeout(function(){started=true;startScenes();},reduce?0:650);
+    setTimeout(function(){
+      root.classList.add('opened');
+      window.scrollTo(0,0);
+      if(cover){cover.setAttribute('aria-hidden','true');setTimeout(function(){cover.style.display='none';},900);}
+      startScenes();
+    },reduce?0:2600);
   }
-  if(btn)btn.addEventListener('click',open);
-  if(reduce||!cover){root.classList.add('opened');startScenes();}
+  if(btn)btn.addEventListener('click',function(e){e.stopPropagation();open();});
+  if(cover)cover.addEventListener('click',open);
+  if(reduce||!cover){opening=true;root.classList.add('opening','opened');startScenes();}
 
   var soundOn=false;
   function chime(){ /* a tiny WebAudio bell, only after the guest chose to open; silent if unsupported */
@@ -707,10 +730,26 @@ html.js .hero-kolam.in circle{opacity:1}
       [880,1320,1760].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(.08,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+1.1);o.connect(g);g.connect(c.destination);o.start(t+i*.12);o.stop(t+i*.12+1.2);});}catch(e){}
   }
 
+  /* ---- the courtyard drifts behind the couple as the first screen scrolls away ---- */
+  (function(){
+    if(reduce)return;
+    var hero=$('#hero'),court=$('.court',hero),cp=$('#hcouple'),raf=0;
+    if(!hero||!court)return;
+    function f(){raf=0;var y=window.pageYOffset,h=hero.offsetHeight;if(y>h)return;
+      court.style.transform='translate3d(0,'+(y*.22).toFixed(1)+'px,0)';
+      if(cp)cp.style.translate='0 '+(y*-.05).toFixed(1)+'px';}
+    window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(f);},{passive:true});
+  })();
+
   /* ---- ambient rice-flour specks ---- */
   var sp=$('#specks');
-  if(sp&&!reduce){var r2=rnd(31);for(var k=0;k<14;k++){var i2=document.createElement('i');i2.style.left=(r2()*100).toFixed(1)+'%';i2.style.width=i2.style.height=(3+r2()*4).toFixed(1)+'px';i2.style.setProperty('--dx',((r2()-.5)*60).toFixed(0)+'px');i2.style.animationDuration=(16+r2()*16).toFixed(1)+'s';i2.style.animationDelay=(-r2()*24).toFixed(1)+'s';sp.appendChild(i2);}}
+  if(sp&&!reduce){var r2=rnd(31);for(var k=0;k<6;k++){var i2=document.createElement('i');i2.style.left=(r2()*100).toFixed(1)+'%';i2.style.width=i2.style.height=(3+r2()*4).toFixed(1)+'px';i2.style.setProperty('--dx',((r2()-.5)*60).toFixed(0)+'px');i2.style.animationDuration=(16+r2()*16).toFixed(1)+'s';i2.style.animationDelay=(-r2()*24).toFixed(1)+'s';sp.appendChild(i2);}}
   document.addEventListener('visibilitychange',function(){root.classList.toggle('paused',document.hidden);});
+  /* pause the ambient loops (garlands, lamp glows) of sections that are off screen */
+  if('IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'60px 0px'});
+    [].forEach.call(document.querySelectorAll('main section'),function(e){vo.observe(e);});
+  }
 
   /* ---- countdown to 7 Feb 2027, 7:30 IST = 02:00 UTC ---- */
   var target=Date.UTC(2027,1,7,2,0,0), cd=$('#countdown');
@@ -735,12 +774,12 @@ html.js .hero-kolam.in circle{opacity:1}
   var wa=$('#share-whatsapp');
   if(wa)wa.href='https://wa.me/?text='+encodeURIComponent('Yazhini and Kathir invite you to their wedding on 7 February 2027 in Madurai. '+location.href);
 
-  /* ---- touch extra: tap the story floor to drop a kolam flower ---- */
+  /* ---- touch extra: tap the painted story floor to drop a kolam flower ---- */
   var story=$('#story'), drops=0;
   var flowerSVG='<svg viewBox="-30 -30 60 60"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M0 -17Q15 -15 17 0Q15 15 0 17Q-15 15 -17 0Q-15 -15 0 -17Z"/><path d="M0 -7Q4 -4 7 0Q4 4 0 7Q-4 4 -7 0Q-4 -4 0 -7Z" stroke="#f7f0e1"/></g><g fill="#f7f0e1"><circle cy="-25" r="2.8"/><circle cy="25" r="2.8"/><circle cx="-25" r="2.8"/><circle cx="25" r="2.8"/></g></svg>';
   if(story)story.addEventListener('pointerdown',function(e){
     if(e.target.closest('a,button,input'))return;
-    if(drops>24)return;
+    if(drops>24||reduce)return;
     var b=story.getBoundingClientRect(),d=document.createElement('div');
     d.className='drop';d.style.left=(e.clientX-b.left)+'px';d.style.top=(e.clientY-b.top)+'px';d.innerHTML=flowerSVG;
     story.appendChild(d);drops++;
