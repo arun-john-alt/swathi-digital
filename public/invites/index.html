@@ -29,14 +29,27 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .hero{padding:clamp(20px,5vw,56px) 0 clamp(18px,3vw,32px)}
 h1{font:400 clamp(2.3rem,9vw,5.2rem)/.98 var(--display);margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
 .lede{font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:38em;margin:0 0 10px}
-.note{font-size:.95rem;opacity:.8;margin:0 0 20px;max-width:40em}
-.how{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
+.note{font-size:.95rem;opacity:.8;margin:0;max-width:40em}
+.how{list-style:none;margin:clamp(36px,6vw,64px) 0 0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
 .how li{background:#fff;border:1.5px solid rgba(58,19,6,.14);border-radius:16px;padding:14px 16px}
 .how b{display:block;font:400 1rem/1.2 var(--display);margin-bottom:4px}
-.filters{position:sticky;top:0;z-index:5;background:rgba(255,248,241,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 0;margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.filters[hidden]{display:none}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 .98rem/1 var(--text);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.cats{margin:18px calc(-1*clamp(16px,4vw,48px)) 0}
+.cats[hidden],.count[hidden]{display:none}
+.rail{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px clamp(10px,4vw,48px) 8px}
+.rail::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;width:84px;min-height:44px;padding:4px 2px;border:0;background:none;color:var(--ink);font:500 .82rem/1.2 var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
+.disc{width:66px;height:66px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1.5px rgba(58,19,6,.22);transition:box-shadow .2s,transform .25s var(--ease)}
+.disc img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.disc.all{color:var(--ink)}
+.cat:active .disc{transform:scale(.94)}
+.cat[aria-pressed="true"] .disc{box-shadow:0 0 0 2px var(--cream),0 0 0 5px var(--orange-lo)}
+.cat[aria-pressed="true"] .cl{font-weight:700}
+.cl{text-align:center;text-wrap:balance}
+.cn{font-size:.78rem;opacity:.7;margin-top:-4px}
+.count{margin:6px 0 0;font-weight:700;font-size:.95rem}
+.cat:focus-visible{outline:none}
+.cat:focus-visible .disc{box-shadow:0 0 0 2px var(--cream),0 0 0 5px var(--ink)}
+@media (min-width:960px){.cats{margin-left:0;margin-right:0}.rail{padding-left:4px;padding-right:4px;gap:14px}.cat{width:96px}.disc{width:76px;height:76px}}
 .grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
 .card[hidden]{display:none}
 .card a{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -49,7 +62,7 @@ h1{font:400 clamp(2.3rem,9vw,5.2rem)/.98 var(--display);margin:0 0 16px;letter-s
 .tag{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--orange-lo)}
 .line{display:block;font-size:.95rem;line-height:1.4;margin-top:4px;opacity:.85}
 .go{display:inline-block;margin-top:6px;font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
-.cta{margin:clamp(40px,7vw,80px) 0 0;background:var(--deep);color:var(--cream);border-radius:28px;padding:clamp(24px,5vw,48px)}
+.cta{margin:clamp(20px,3vw,32px) 0 0;background:var(--deep);color:var(--cream);border-radius:28px;padding:clamp(24px,5vw,48px)}
 .cta h2{font:400 clamp(1.6rem,5vw,2.8rem)/1.05 var(--display);margin:0 0 10px;text-wrap:balance}
 .cta p{margin:0 0 18px;max-width:36em;opacity:.9}
 footer{padding:28px 0 40px;font-size:.95rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
@@ -58,7 +71,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 @media (min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1200px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (hover:hover){.card a:hover .phone{transform:translateY(-6px)}.card a:hover .open{opacity:1}.btn:hover{background:#ff8a52}}
-.card a:focus-visible .phone,.btn:focus-visible,.chip:focus-visible,.brand:focus-visible{outline:3px solid var(--orange-lo);outline-offset:3px}
+.card a:focus-visible .phone,.btn:focus-visible,.brand:focus-visible{outline:3px solid var(--orange-lo);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .js .card{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
   .js .card.in{opacity:1;transform:none}
@@ -77,282 +90,291 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   <section class="hero">
     <h1>Wedding invites that open on a phone</h1>
     <p class="lede">A small website for your wedding. You get one link, you send it on WhatsApp, and every guest opens the same invite with the date, the events, the map and a reply form.</p>
-    <p class="note">20 samples below, 4 of them in Tamil. The couples, dates and venues in the samples are made up. Yours would carry your names, your events and your photos.</p>
-    <ul class="how">
-      <li><b>Tap to open</b>Each invite starts closed, like a card in an envelope.</li>
-      <li><b>Everything in one place</b>Countdown, events, map, save to calendar, reply.</li>
-      <li><b>Made to be forwarded</b>One link for family groups. Nothing to download.</li>
-    </ul>
+    <p class="note">20 samples below. Pick your kind of wedding to see the ones that fit. Four are in Tamil and English. The couples, dates and venues in the samples are made up. Yours would carry your names, your events and your photos.</p>
   </section>
 
-  <div class="filters" id="filters" hidden>
-    <button class="chip" type="button" data-f="all" aria-pressed="true">All 20</button>
-    <button class="chip" type="button" data-f="ta" aria-pressed="false">Tamil 4</button>
-    <button class="chip" type="button" data-f="en" aria-pressed="false">English 16</button>
+  <nav class="cats" id="filters" aria-label="Kinds of wedding" hidden>
+  <div class="rail">
+    <button class="cat" type="button" data-f="all" aria-pressed="true"><span class="disc all" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="cl">All</span><span class="cn"></span></button>
+    <button class="cat" type="button" data-f="tamil" aria-pressed="false"><span class="disc"><img src="./thumbs/gopuram.jpg" width="420" height="909" alt="" decoding="async"></span><span class="cl">Tamil wedding</span><span class="cn"></span></button>
+    <button class="cat" type="button" data-f="hindu" aria-pressed="false"><span class="disc"><img src="./thumbs/thamboolam.jpg" width="420" height="909" alt="" decoding="async"></span><span class="cl">Hindu wedding</span><span class="cn"></span></button>
+    <button class="cat" type="button" data-f="rajasthani" aria-pressed="false"><span class="disc"><img src="./thumbs/palace-doors.jpg" width="420" height="909" alt="" decoding="async"></span><span class="cl">Rajasthani wedding</span><span class="cn"></span></button>
+    <button class="cat" type="button" data-f="muslim" aria-pressed="false"><span class="disc"><img src="./thumbs/crescent.jpg" width="420" height="909" alt="" decoding="async"></span><span class="cl">Muslim nikah</span><span class="cn"></span></button>
+    <button class="cat" type="button" data-f="christian" aria-pressed="false"><span class="disc"><img src="./thumbs/stained-glass.jpg" width="420" height="909" alt="" decoding="async"></span><span class="cl">Christian wedding</span><span class="cn"></span></button>
+    <button class="cat" type="button" data-f="destination" aria-pressed="false"><span class="disc"><img src="./thumbs/shoreline.jpg" width="420" height="909" alt="" decoding="async"></span><span class="cl">Destination wedding</span><span class="cn"></span></button>
+    <button class="cat" type="button" data-f="modern" aria-pressed="false"><span class="disc"><img src="./thumbs/polaroid.jpg" width="420" height="909" alt="" decoding="async"></span><span class="cl">Modern</span><span class="cn"></span></button>
   </div>
+  </nav>
+  <p class="count" id="count" aria-live="polite" hidden></p>
 
   <main>
     <ul class="grid" id="grid">
-      <li class="card" data-lang="ta">
+      <li class="card" data-type="web" data-lang="ta" data-cat="tamil hindu">
         <a href="./kolam/" aria-label="Open the Kolam sample invite">
           <span class="phone" data-open="./thumbs/kolam-open.jpg">
             <img src="./thumbs/kolam.jpg" width="420" height="909" alt="Kolam invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Kolam</span>
-            <span class="tag">Tamil + English</span>
+            <span class="tag">Tamil wedding · Tamil + English</span>
           </span>
           <span class="line">Touch the lamp and the kolam blooms open.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="ta">
+      <li class="card" data-type="web" data-lang="ta" data-cat="tamil hindu">
         <a href="./gopuram/" aria-label="Open the Temple doors sample invite">
           <span class="phone" data-open="./thumbs/gopuram-open.jpg">
             <img src="./thumbs/gopuram.jpg" width="420" height="909" alt="Temple doors invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Temple doors</span>
-            <span class="tag">Tamil + English</span>
+            <span class="tag">Tamil wedding · Tamil + English</span>
           </span>
           <span class="line">Lamps light and the temple doors swing open.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="ta">
+      <li class="card" data-type="web" data-lang="ta" data-cat="tamil hindu">
         <a href="./thamboolam/" aria-label="Open the Manjal pathirikai sample invite">
           <span class="phone" data-open="./thumbs/thamboolam-open.jpg">
             <img src="./thumbs/thamboolam.jpg" width="420" height="909" alt="Manjal pathirikai invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Manjal pathirikai</span>
-            <span class="tag">Tamil + English</span>
+            <span class="tag">Tamil wedding · Tamil + English</span>
           </span>
           <span class="line">The yellow card on a banana leaf unfolds with a kumkum dot.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="ta">
+      <li class="card" data-type="web" data-lang="ta" data-cat="tamil hindu">
         <a href="./pattu/" aria-label="Open the Kanchipuram silk sample invite">
           <span class="phone" data-open="./thumbs/pattu-open.jpg">
             <img src="./thumbs/pattu.jpg" width="420" height="909" alt="Kanchipuram silk invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Kanchipuram silk</span>
-            <span class="tag">Tamil + English</span>
+            <span class="tag">Tamil wedding · Tamil + English</span>
           </span>
           <span class="line">Layers of silk slide away to show the names woven in gold.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="hindu rajasthani">
         <a href="./wax-seal/" aria-label="Open the Wax seal sample invite">
           <span class="phone" data-open="./thumbs/wax-seal-open.jpg">
             <img src="./thumbs/wax-seal.jpg" width="420" height="909" alt="Wax seal invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Wax seal</span>
-            <span class="tag">English</span>
+            <span class="tag">Rajasthani wedding</span>
           </span>
           <span class="line">Break the seal and the card rises out of the envelope.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="hindu rajasthani">
         <a href="./curtain/" aria-label="Open the Curtains sample invite">
           <span class="phone" data-open="./thumbs/curtain-open.jpg">
             <img src="./thumbs/curtain.jpg" width="420" height="909" alt="Curtains invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Curtains</span>
-            <span class="tag">English</span>
+            <span class="tag">Rajasthani wedding</span>
           </span>
           <span class="line">Pull the stage curtains apart with your finger.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="destination modern">
         <a href="./scratch/" aria-label="Open the Scratch to reveal sample invite">
           <span class="phone" data-open="./thumbs/scratch-open.jpg">
             <img src="./thumbs/scratch.jpg" width="420" height="909" alt="Scratch to reveal invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Scratch to reveal</span>
-            <span class="tag">English</span>
+            <span class="tag">Destination wedding</span>
           </span>
           <span class="line">Scratch the gold foil to find the date.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="hindu rajasthani">
         <a href="./palace-doors/" aria-label="Open the Palace doors sample invite">
           <span class="phone" data-open="./thumbs/palace-doors-open.jpg">
             <img src="./thumbs/palace-doors.jpg" width="420" height="909" alt="Palace doors invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Palace doors</span>
-            <span class="tag">English</span>
+            <span class="tag">Rajasthani wedding</span>
           </span>
           <span class="line">Carved haveli doors open onto the courtyard.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="hindu destination">
         <a href="./boarding-pass/" aria-label="Open the Boarding pass sample invite">
           <span class="phone" data-open="./thumbs/boarding-pass-open.jpg">
             <img src="./thumbs/boarding-pass.jpg" width="420" height="909" alt="Boarding pass invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Boarding pass</span>
-            <span class="tag">English</span>
+            <span class="tag">Destination wedding</span>
           </span>
           <span class="line">Tear the stub and fly to an island wedding.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="modern">
         <a href="./polaroid/" aria-label="Open the Polaroids sample invite">
           <span class="phone" data-open="./thumbs/polaroid-open.jpg">
             <img src="./thumbs/polaroid.jpg" width="420" height="909" alt="Polaroids invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Polaroids</span>
-            <span class="tag">English</span>
+            <span class="tag">Modern</span>
           </span>
           <span class="line">A pile of instant photos deals itself out.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="hindu modern">
         <a href="./premiere/" aria-label="Open the Film premiere sample invite">
           <span class="phone" data-open="./thumbs/premiere-open.jpg">
             <img src="./thumbs/premiere.jpg" width="420" height="909" alt="Film premiere invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Film premiere</span>
-            <span class="tag">English</span>
+            <span class="tag">Hindu wedding</span>
           </span>
           <span class="line">A film countdown, then the show timings and your seats.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="tamil hindu">
         <a href="./newspaper/" aria-label="Open the Front page sample invite">
           <span class="phone" data-open="./thumbs/newspaper-open.jpg">
             <img src="./thumbs/newspaper.jpg" width="420" height="909" alt="Front page invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Front page</span>
-            <span class="tag">English</span>
+            <span class="tag">Tamil wedding</span>
           </span>
           <span class="line">The morning paper unfolds with the wedding as its headline.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="muslim destination">
         <a href="./passport/" aria-label="Open the Passport sample invite">
           <span class="phone" data-open="./thumbs/passport-open.jpg">
             <img src="./thumbs/passport.jpg" width="420" height="909" alt="Passport invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Passport</span>
-            <span class="tag">English</span>
+            <span class="tag">Muslim nikah</span>
           </span>
           <span class="line">Open the passport to find your entry stamp.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="hindu destination">
         <a href="./constellation/" aria-label="Open the Constellation sample invite">
           <span class="phone" data-open="./thumbs/constellation-open.jpg">
             <img src="./thumbs/constellation.jpg" width="420" height="909" alt="Constellation invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Constellation</span>
-            <span class="tag">English</span>
+            <span class="tag">Destination wedding</span>
           </span>
           <span class="line">Stars join up into the couple&#x27;s initials.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="christian destination">
         <a href="./garden-gate/" aria-label="Open the Garden gate sample invite">
           <span class="phone" data-open="./thumbs/garden-gate-open.jpg">
             <img src="./thumbs/garden-gate.jpg" width="420" height="909" alt="Garden gate invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Garden gate</span>
-            <span class="tag">English</span>
+            <span class="tag">Christian wedding</span>
           </span>
           <span class="line">An iron gate opens into a hill garden.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="muslim">
         <a href="./crescent/" aria-label="Open the Crescent and lanterns sample invite">
           <span class="phone" data-open="./thumbs/crescent-open.jpg">
             <img src="./thumbs/crescent.jpg" width="420" height="909" alt="Crescent and lanterns invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Crescent and lanterns</span>
-            <span class="tag">English</span>
+            <span class="tag">Muslim nikah</span>
           </span>
           <span class="line">A jali screen parts under hanging lanterns.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="christian">
         <a href="./stained-glass/" aria-label="Open the Stained glass sample invite">
           <span class="phone" data-open="./thumbs/stained-glass-open.jpg">
             <img src="./thumbs/stained-glass.jpg" width="420" height="909" alt="Stained glass invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Stained glass</span>
-            <span class="tag">English</span>
+            <span class="tag">Christian wedding</span>
           </span>
           <span class="line">A church window lights up pane by pane.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="hindu modern">
         <a href="./vinyl/" aria-label="Open the Record player sample invite">
           <span class="phone" data-open="./thumbs/vinyl-open.jpg">
             <img src="./thumbs/vinyl.jpg" width="420" height="909" alt="Record player invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Record player</span>
-            <span class="tag">English</span>
+            <span class="tag">Hindu wedding</span>
           </span>
           <span class="line">Drop the needle and the record starts to turn.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="tamil hindu destination">
         <a href="./shoreline/" aria-label="Open the Names in the sand sample invite">
           <span class="phone" data-open="./thumbs/shoreline-open.jpg">
             <img src="./thumbs/shoreline.jpg" width="420" height="909" alt="Names in the sand invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Names in the sand</span>
-            <span class="tag">English</span>
+            <span class="tag">Destination wedding</span>
           </span>
           <span class="line">A wave washes in and leaves the names on the beach.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
-      <li class="card" data-lang="en">
+      <li class="card" data-type="web" data-lang="en" data-cat="modern">
         <a href="./monogram/" aria-label="Open the Monogram sample invite">
           <span class="phone" data-open="./thumbs/monogram-open.jpg">
             <img src="./thumbs/monogram.jpg" width="420" height="909" alt="Monogram invite, cover screen" loading="lazy" decoding="async">
           </span>
           <span class="meta">
             <span class="name">Monogram</span>
-            <span class="tag">English</span>
+            <span class="tag">Modern</span>
           </span>
           <span class="line">A quiet editorial card. Slide to open.</span>
           <span class="go">Open sample<span aria-hidden="true"> &rarr;</span></span>
         </a>
       </li>
+    </ul>
+
+    <ul class="how">
+      <li><b>Tap to open</b>Each invite starts closed, like a card in an envelope.</li>
+      <li><b>Everything in one place</b>Countdown, events, map, save to calendar, reply.</li>
+      <li><b>Made to be forwarded</b>One link for family groups. Nothing to download.</li>
     </ul>
 
     <section class="cta">
@@ -372,11 +394,19 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   var f=document.getElementById('filters'),cards=[].slice.call(document.querySelectorAll('.card'));
   f.hidden=false;
   if(window.matchMedia&&matchMedia('(hover:hover)').matches)[].forEach.call(document.querySelectorAll('.phone[data-open]'),function(p){var i=new Image();i.className='open';i.alt='';i.loading='lazy';i.src=p.dataset.open;p.appendChild(i)});
-  f.addEventListener('click',function(e){
-    var b=e.target.closest('.chip');if(!b)return;
-    [].forEach.call(f.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
-    cards.forEach(function(c){c.hidden=!(b.dataset.f==='all'||c.dataset.lang===b.dataset.f);c.classList.add('in')});
-  });
+  var cnt=document.getElementById('count'),btns=[].slice.call(f.querySelectorAll('.cat'));
+  function has(c,k){return k==='all'||(' '+c.dataset.cat+' ').indexOf(' '+k+' ')>-1}
+  btns=btns.filter(function(b){var n=cards.filter(function(c){return has(c,b.dataset.f)}).length;if(!n){b.remove();return false}b.querySelector('.cn').textContent=n;return true});
+  function pick(k,quiet){
+    var b=btns.filter(function(x){return x.dataset.f===k})[0];if(!b)return;
+    btns.forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+    var n=0;cards.forEach(function(c){var on=has(c,k);c.hidden=!on;if(on)n++;c.classList.add('in')});
+    cnt.hidden=false;cnt.textContent=k==='all'?n+' sample invites':n+' of '+cards.length+' samples · '+b.querySelector('.cl').textContent;
+    if(!quiet){try{history.replaceState(null,'',k==='all'?location.pathname:'#'+k)}catch(e){}
+      if(b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  }
+  f.addEventListener('click',function(e){var b=e.target.closest('.cat');if(b)pick(b.dataset.f)});
+  if(location.hash.length>1)pick(location.hash.slice(1),true);
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
     cards.forEach(function(c,i){c.style.transitionDelay=(i%5)*60+'ms';io.observe(c)});
