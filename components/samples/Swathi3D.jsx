@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { swathi3d as d } from '../../data/swathi3d';
 
-const MODEL = 'girl4.glb'; // the same name as in girl3d.js, kept here so that file is not loaded just to learn it
+const MODEL = 'girl5.glb'; // the same name as in girl3d.js, kept here so that file is not loaded just to learn it
 
 function Prop({ id, base }) {
   if (id === 'web')

@@ -12,10 +12,10 @@
 // She is drawn unlit: her texture is a finished painting with the shading already in it (scripts/3d/bake.py), and
 // lighting it again made the skin dull. Body and head together turn at most about a third of a circle, because
 // the painting is only on her front.
-import { DoubleSide, Group, LinearFilter, NoColorSpace, PerspectiveCamera, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
+import { DoubleSide, Group, LinearFilter, NoColorSpace, PerspectiveCamera, Quaternion, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-export const MODEL = 'girl4.glb'; // a new name whenever the model changes, so no phone keeps an old one
+export const MODEL = 'girl5.glb'; // a new name whenever the model changes, so no phone keeps an old one
 const HOME_Y = -0.75;
 const SCALE = 1.5; // the model is 1 unit tall
 // the box the drawing was laid over when it was baked (rig2.py); the eye positions are measured in it
@@ -80,12 +80,14 @@ export function stepMotion(s, dt, rnd = Math.random) {
   s.walkAmt += (amt0 - s.walkAmt) * ease(amt0 > s.walkAmt ? 6 : 2.6, dt);
   const amt = s.walkAmt;
   s.lean += (Math.tanh(s.vel * 0.8) - s.lean) * ease(5, dt);
-  if (s.hop < 1) s.hop = Math.min(1, s.hop + dt / 0.62);
+  if (s.hop < 1) s.hop = Math.min(1, s.hop + dt / 0.72);
   else if (s.hopAgain) {
     s.hopAgain = false;
     s.hop = 0;
   }
-  const up0 = s.hop < 1 ? Math.sin(Math.PI * s.hop) : 0;
+  // a hop starts with a small crouch (the first sixth), then she leaves the ground
+  const crouch = s.hop < 0.16 ? Math.sin((Math.PI * s.hop) / 0.16) : 0;
+  const up0 = s.hop > 0.16 && s.hop < 1 ? Math.sin((Math.PI * (s.hop - 0.16)) / 0.84) : 0;
   const up = up0 * up0;
   const hopY = up * 0.13;
   const land = s.hop > 0.8 && s.hop < 1 ? Math.sin((Math.PI * (s.hop - 0.8)) / 0.2) : 0;
@@ -96,7 +98,8 @@ export function stepMotion(s, dt, rnd = Math.random) {
     ry: turn,
     rx: s.lean * 0.03,
     rz: step * 0.03 * amt,
-    squash: 1 + breathe * 0.004 - land * 0.035 + hopY * 0.25,
+    squash: 1 + breathe * 0.004 - land * 0.035 - crouch * 0.045 + hopY * 0.25,
+    air: up, // 0 on the ground, 1 at the top of a hop: the page shrinks her shadow by it
     t,
   };
   const b = {};
@@ -134,14 +137,16 @@ export function stepMotion(s, dt, rnd = Math.random) {
     const wav = sgn === 1 ? wave : 0; // she waves with the arm on the visitor's right
     const idle = 0.05 + Math.sin(t * 1.3 + sgn) * 0.025;
     const swing = -sgn * step * 0.42 * amt;
-    const lift = idle + near * 1.05 + wav * 1.2 + cheer * 1.0 + up * 0.25;
+    const lift = idle + near * 0.9 + wav * 1.1 + cheer * 0.85 + up * 0.25;
     const a = 'arm' + side;
     const f = 'fore' + side;
     const hnd = 'hand' + side;
     b[a][2] = sgn * spring(s, a + 'z', lift, 70, 11, dt);
-    b[a][0] = spring(s, a + 'x', swing - near * 0.4 - wav * 0.4 - cheer * 0.35, 70, 11, dt); // forward too, or her hair hides the arm
+    b[a][0] = spring(s, a + 'x', swing - near * 0.6 - wav * 0.45 - cheer * 0.5, 70, 11, dt); // forward too, or her hair hides the arm
     b[f][2] = sgn * spring(s, f + 'z', near * 0.5 + wav * (0.45 + Math.sin(g * 10.5) * 0.35) + cheer * 0.45, 90, 12, dt);
     b[f][0] = spring(s, f + 'x', -0.3 * amt - near * 0.15, 70, 11, dt);
+    // the wrist turns as the arm rises, so her thumb is on top and her palm faces the visitor
+    b[hnd][3] = -sgn * (0.5 + 0.95 * clamp((Math.abs(b[a][2]) - 0.12) / 0.6, 0, 1)); // a little even at rest, or a hanging hand is seen edge-on
     b[hnd][2] = sgn * spring(s, hnd + 'z', near * 0.2 + wav * Math.sin(g * 10.5 + 0.7) * 0.35 + cheer * 0.2, 90, 10, dt);
   }
 
@@ -230,6 +235,7 @@ uniform float uTime;
 varying vec2 vUv;
 varying vec3 vT;
 varying float vHand;
+varying vec3 vN;
 void main() {
   vUv = uv;
   vT = (position - boxMin) / boxSize; // before anything moves, so the eyes stay where they were painted
@@ -241,7 +247,10 @@ void main() {
   float ph = position.y * 9.0 + position.x * 4.0;
   transformed.x += w * (sin(uTime * 1.25 + ph) * 0.005 + sin(uTime * 2.1 + ph * 1.7) * 0.002 + side * sin(uTime * 0.8 + position.y * 5.0) * 0.003);
   transformed.z += w * cos(uTime * 1.05 + ph * 1.3) * 0.0035;
+  vec3 objectNormal = normal;
   #include <skinbase_vertex>
+  #include <skinnormal_vertex>
+  vN = normalMatrix * objectNormal;
   #include <skinning_vertex>
   #include <project_vertex>
 }`;
@@ -258,6 +267,7 @@ uniform float uBlink;
 varying vec2 vUv;
 varying vec3 vT;
 varying float vHand;
+varying vec3 vN;
 const vec3 HAND_LIGHT = vec3(0.925, 0.655, 0.490);
 const vec3 HAND_DARK = vec3(0.640, 0.350, 0.265);
 const float BALL = 2.5; // the eyeball's radius, in iris radii
@@ -310,7 +320,10 @@ void main() {
       col = mix(col, mix(lid, vec3(0.07, 0.05, 0.05), lash), max(shut, lash) * more.b);
     }
   }
-  gl_FragColor = vec4(col, 1.0);
+  // a soft light along her edges, as a studio render has: it lifts her off the background and rounds her shapes
+  float edge = 1.0 - abs(normalize(vN).z);
+  col += vec3(1.0, 0.96, 0.9) * (edge * edge * edge) * 0.16 * (0.35 + 0.65 * smoothstep(0.0, 0.45, dot(col, vec3(0.333))) + 0.25);
+  gl_FragColor = vec4(min(col, 1.0), 1.0);
 }`;
 
 // `opts.still` draws nothing by itself: the caller sets a pose and asks for one frame (used by the checks in
@@ -359,6 +372,7 @@ export async function mountGirl(canvas, base, opts = {}) {
     map.needsUpdate = true;
     uniforms.map.value = map;
     o.material = material;
+    o.geometry.computeVertexNormals(); // for the edge light; the file carries none
     o.frustumCulled = false; // her bones move her, so the stored bounds are not the whole truth
   });
   const bones = {};
@@ -371,6 +385,9 @@ export async function mountGirl(canvas, base, opts = {}) {
   scene.add(pivot);
 
   const s = newMotion();
+  const twist = new Quaternion();
+  const axis = new Vector3();
+  let lastAir = -1;
   let raf = 0;
   let last = 0;
   let running = false;
@@ -395,14 +412,17 @@ export async function mountGirl(canvas, base, opts = {}) {
     pivot.scale.set(wide, p.squash, wide);
     for (const n of BONES) {
       const r = (p.bones && p.bones[n]) || [0, 0, 0];
-      if (bones[n]) bones[n].rotation.set(r[0], r[1], r[2]);
+      if (!bones[n]) continue;
+      bones[n].rotation.set(r[0], r[1], r[2]);
+      if (r[3]) bones[n].quaternion.multiply(twist.setFromAxisAngle(axis.copy(bones[n].position).normalize(), r[3])); // a turn of the wrist
     }
+    if (p.air !== lastAir && canvas.parentElement) canvas.parentElement.style.setProperty('--air', (lastAir = p.air || 0).toFixed(3));
     uniforms.uTime.value = p.t;
     uniforms.uGaze.value.set(p.gx * GAZE_YAW, -p.gy * GAZE_PITCH);
     uniforms.uBlink.value = p.blink;
     renderer.render(scene, camera);
   }
-  const REST = { y: HOME_Y, rx: 0, ry: 0, rz: 0, squash: 1, t: 0, gx: 0, gy: 0, blink: 0, bones: { armL: [0, 0, -0.05], armR: [0, 0, 0.05] } };
+  const REST = { y: HOME_Y, rx: 0, ry: 0, rz: 0, squash: 1, t: 0, gx: 0, gy: 0, blink: 0, bones: { armL: [0, 0, -0.05], armR: [0, 0, 0.05], handL: [0, 0, 0, 0.5], handR: [0, 0, 0, -0.5] } };
 
   function frame(now) {
     raf = requestAnimationFrame(frame);

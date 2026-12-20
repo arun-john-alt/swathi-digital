@@ -154,10 +154,13 @@ for side in "LR":
     down = down * 0.6 + np.array([0, -1.0, 0.05]) * 0.4  # hands hang a little straighter than the sleeve
     down /= np.linalg.norm(down)
     yc = -down
-    zc = np.array([0, 0, 1.0]) - yc * yc[2]
+    # at rest the thumb points forward and the back of the hand outward, as a hanging arm's does (owner, 20 Dec
+    # 2026: with the thumb pointing in at her body it ended up underneath when she lifted her arm). The page
+    # turns the wrist as the arm rises, so the thumb is on top when she shows a scene.
+    zc = np.array([s, 0, 0.0]) - yc * yc[0] * s
     zc /= np.linalg.norm(zc)
     xc = np.cross(yc, zc)
-    v = hv * [s, 1, 1] * HS  # the thumb is modelled on -x, which is inward for the right-hand side of the picture
+    v = hv * [s, 1, 1] * HS  # the thumb is modelled on -x; mirrored for the other hand
     n = hn * [s, 1, 1]
     R = np.array([xc, yc, zc])  # rows: where the hand's own x, y, z point
     pos = wr + down * 0.004 + v @ R
