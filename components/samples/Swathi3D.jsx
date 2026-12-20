@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { swathi3d as d } from '../../data/swathi3d';
 
-const MODEL = 'girl3.glb'; // the same name as in girl3d.js, kept here so that file is not loaded just to learn it
+const MODEL = 'girl4.glb'; // the same name as in girl3d.js, kept here so that file is not loaded just to learn it
 
 function Prop({ id, base }) {
   if (id === 'web')
@@ -126,7 +126,7 @@ export default function Swathi3D({ base = '', contact }) {
         if (dead) return g.dispose();
         girl.current = g;
         const side = d.stops[Number(el.dataset.stop) || 0].side;
-        g.face(side === 'right' ? 1 : side === 'left' ? -1 : 0, false);
+        g.face(side === 'right' ? 1 : side === 'left' ? -1 : 0, false); // no hop on arrival; she waves hello by herself
         el.classList.add('s3--3d');
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('pointerdown', onMove, { passive: true });
@@ -146,10 +146,12 @@ export default function Swathi3D({ base = '', contact }) {
     };
   }, [base]);
 
-  // she turns to the scene beside her, with a hop
+  // she turns to the scene beside her with a hop and shows it with her arm; she waves at the first stop and lifts
+  // both arms at the last
   useEffect(() => {
-    const side = d.stops[idx].side;
-    if (girl.current) girl.current.face(side === 'right' ? 1 : side === 'left' ? -1 : 0);
+    const { side, id } = d.stops[idx];
+    const dir = side === 'right' ? 1 : side === 'left' ? -1 : 0;
+    if (girl.current) girl.current.face(dir, true, dir ? 'present' : id === 'end' ? 'cheer' : 'wave');
   }, [idx]);
 
   const goTo = (i) => {
@@ -168,7 +170,7 @@ export default function Swathi3D({ base = '', contact }) {
 
       <main className="s3-stage" id="top">
         <span className="s3-halo" aria-hidden="true" />
-        <div className="s3-her" onClick={() => girl.current && girl.current.hop()}>
+        <div className="s3-her" onClick={() => girl.current && girl.current.greet()}>
           <span className="s3-her__shadow" aria-hidden="true" />
           <img className="s3-her__still" src={`${base}/samples/swathi-3d/girl.webp`} alt="A cartoon character of Swathi" width="900" height="900" decoding="async" fetchPriority="high" />
           <canvas className="s3-her__3d" ref={canvas} aria-hidden="true" />
