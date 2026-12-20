@@ -16,7 +16,7 @@ try {
   const g = await mountGirl(document.getElementById('c'), '.', { still: true, ratio: f('ratio', 1), ...cam });
   window.girl = g;
   window.show = (p) => g.pose(p);
-  g.pose({ ry: f('turn', 0), gx: f('gx', 0), gy: f('gy', 0), blink: f('blink', 0), smile: f('smile', 0.22), bones: JSON.parse(q.get('b') || '{}') });
+  g.pose({ ry: f('turn', 0), gx: f('gx', 0), gy: f('gy', 0), blink: f('blink', 0), hx: f('hx', 0), hy: f('hy', 0), hz: f('hz', 0), ex: f('ex', 0), t: f('t', 0), bones: JSON.parse(q.get('b') || '{}') });
   document.title = 'ready';
 } catch (e) { document.title = 'error ' + e; console.error(e); }
 </script>
