@@ -6,6 +6,10 @@ import sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+# GPU=1 in the environment draws on the real graphics chip (much faster, and closer to a phone)
+import os
+GPU = ["--use-angle=d3d11", "--ignore-gpu-blocklist"] if os.environ.get("GPU") else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+
 base, out = sys.argv[1].rstrip("/"), sys.argv[2]
 
 
@@ -20,7 +24,7 @@ def strip(frames, path, h=520):
 
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+    b = pw.chromium.launch(args=GPU)
     # phone: scroll from the first stop to the second and watch her turn, hop and settle
     ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, has_touch=True, is_mobile=True)
     p = ctx.new_page()

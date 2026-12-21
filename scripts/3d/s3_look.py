@@ -5,12 +5,16 @@ import sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+# GPU=1 in the environment draws on the real graphics chip (much faster, and closer to a phone)
+import os
+GPU = ["--use-angle=d3d11", "--ignore-gpu-blocklist"] if os.environ.get("GPU") else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+
 base, out = sys.argv[1].rstrip("/"), sys.argv[2]
 SIZES = {"phone": (390, 844), "short": (360, 640), "tiny": (320, 568), "bar": (390, 664), "mid": (412, 780), "narrow": (360, 740), "land": (740, 360), "land2": (844, 390), "tab": (768, 1024),"laptop": (1366, 768)}
 ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else list(SIZES)
 problems = []
 with sync_playwright() as pw:
-    b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+    b = pw.chromium.launch(args=GPU)
     for name, (w, h) in SIZES.items():
         if name not in ONLY:
             continue

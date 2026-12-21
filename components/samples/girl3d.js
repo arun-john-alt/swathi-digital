@@ -1,33 +1,30 @@
 // The 3D character on /samples/swathi-3d/. Loaded only by that page, after first paint (Swathi3D.jsx imports this
 // file with import()), so no other page pays for three.js.
-// She has a skeleton (scripts/3d/rig2.py: head, chest, hips, two-part arms with hands, legs, three chains of hair,
-// two earrings; the hands were modelled in Blender, scripts/3d/bl_hand.py). Nothing is a recorded animation: every
+// She is built from separate clean parts measured off one approved drawing (scripts/3d/girl6/: parts.py makes the
+// shapes, bl_ao.py the soft shade, pack.py the picture and the file), with a skeleton: head, chest, hips, two-part arms
+// with hands, legs, three chains of hair, two earrings. Nothing is a recorded animation: every
 // frame, stepMotion() below works out where each bone should be from what is happening on the page, so she can
 // walk at the speed of the scroll, turn her head to a scene, raise an arm towards it, wave, hop, and let her hair
 // and earrings swing behind all of it.
 //  - her eyes are paint, not shapes, so each eye is treated as a ball behind the face: the shader works out which
 //    point of that ball each pixel of the eye opening shows, turns the ball, and looks the iris up there
-//    (eyes.webp, made by scripts/3d/eyes.py). So the iris rolls, narrows as it turns away and slides under the
+//    (eyes6.webp, made by pack.py). So the iris rolls, narrows as it turns away and slides under the
 //    lids. The lids, lashes and catch-lights stay where they are, which keeps the face looking like her.
-// She is drawn unlit: her texture is a finished painting with the shading already in it (scripts/3d/bake.py), and
-// lighting it again made the skin dull. Body and head together turn at most about a third of a circle, because
-// the painting is only on her front.
+// Her face and the front of her hair are the drawing itself, laid straight on from the front; it has its own shading,
+// so the light only touches it lightly. Clothes, hands, feet and the rest of her hair are lit as she moves.
 import { DoubleSide, Group, LinearFilter, NoColorSpace, PerspectiveCamera, Quaternion, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-export const MODEL = 'girl5.glb'; // a new name whenever the model changes, so no phone keeps an old one
+export const MODEL = 'girl6.glb'; // a new name whenever the model changes, so no phone keeps an old one
 const HOME_Y = -0.75;
-const SCALE = 1.5; // the model is 1 unit tall
-// the box the drawing was laid over when it was baked (rig2.py); the eye positions are measured in it
-const BOX_MIN = [-0.32141, -0.49943, -0.25464];
-const BOX_MAX = [0.32019, 0.49982, 0.27353];
-// from scripts/3d/eyes.json: where each eye's tile sits on the drawing (x right, y down, 0..1), where the iris is
+const SCALE = 1.5 / 0.96; // the model is stored 0.96 units tall, so every position fits in 16 bits
+// printed by pack.py: where each eye's tile sits on her picture (x right, y down, 0..1), where the iris is
 // in that tile and how big, and the lid colour
 const EYES = [
-  { c: [0.349, 0.32113], h: [0.095, 0.061015], iris: [0.56053, 0.51316, 0.28737], lid: [0.89, 0.56, 0.4] },
-  { c: [0.639, 0.31728], h: [0.095, 0.061015], iris: [0.53421, 0.50263, 0.27579], lid: [0.93, 0.59, 0.42] },
+  { c: [0.1826, 0.36188], h: [0.06757, 0.06906], iris: [0.53, 0.53, 0.32125], lid: [0.95, 0.66, 0.485] },
+  { c: [0.41334, 0.36188], h: [0.06757, 0.06906], iris: [0.4668, 0.53, 0.32125], lid: [0.95, 0.66, 0.485] },
 ];
-const GAZE_YAW = 0.3; // how far the eyes turn, in radians: sideways there is white to roll into,
+const GAZE_YAW = 0.25; // how far the eyes turn, in radians: sideways there is white to roll into,
 const GAZE_PITCH = 0.17; // up and down much less
 export const BONES = ['root', 'hips', 'chest', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'legR', 'hairL1', 'hairL2', 'hairR1', 'hairR2', 'hairB1', 'hairB2', 'earL', 'earR'];
 
@@ -137,13 +134,13 @@ export function stepMotion(s, dt, rnd = Math.random) {
     const wav = sgn === 1 ? wave : 0; // she waves with the arm on the visitor's right
     const idle = 0.05 + Math.sin(t * 1.3 + sgn) * 0.025;
     const swing = -sgn * step * 0.42 * amt;
-    const lift = idle + near * 0.9 + wav * 1.1 + cheer * 0.85 + up * 0.25;
+    const lift = idle + near * 0.9 + wav * 1.15 + cheer * 1.1 + up * 0.25;
     const a = 'arm' + side;
     const f = 'fore' + side;
     const hnd = 'hand' + side;
     b[a][2] = sgn * spring(s, a + 'z', lift, 70, 11, dt);
     b[a][0] = spring(s, a + 'x', swing - near * 0.6 - wav * 0.45 - cheer * 0.5, 70, 11, dt); // forward too, or her hair hides the arm
-    b[f][2] = sgn * spring(s, f + 'z', near * 0.5 + wav * (0.45 + Math.sin(g * 10.5) * 0.35) + cheer * 0.45, 90, 12, dt);
+    b[f][2] = sgn * spring(s, f + 'z', near * 0.5 + wav * (0.85 + Math.sin(g * 10.5) * 0.32) + cheer * 0.7, 90, 12, dt);
     b[f][0] = spring(s, f + 'x', -0.3 * amt - near * 0.15, 70, 11, dt);
     // the wrist turns as the arm rises, so her thumb is on top and her palm faces the visitor
     b[hnd][3] = -sgn * (0.5 + 0.95 * clamp((Math.abs(b[a][2]) - 0.12) / 0.6, 0, 1)); // a little even at rest, or a hanging hand is seen edge-on
@@ -228,26 +225,30 @@ export function stepMotion(s, dt, rnd = Math.random) {
 const VERT = /* glsl */ `
 #include <common>
 #include <skinning_pars_vertex>
-attribute vec4 _fx; // x how freely the hair may drift, y hand shade
-uniform vec3 boxMin;
-uniform vec3 boxSize;
+attribute vec4 _fx; // x how freely the hair may drift, y how open to the light, z which material, w shine
+attribute vec4 _nrm;
+attribute vec4 _col;
 uniform float uTime;
 varying vec2 vUv;
-varying vec3 vT;
-varying float vHand;
+varying vec3 vRest;
+varying vec3 vRestN;
+varying vec3 vCol;
+varying vec4 vFx;
 varying vec3 vN;
 void main() {
   vUv = uv;
-  vT = (position - boxMin) / boxSize; // before anything moves, so the eyes stay where they were painted
-  vHand = _fx.y;
+  vRest = position;
+  vCol = _col.rgb;
+  vFx = _fx;
   vec3 transformed = position;
   // a slow drift that travels down the lengths of her hair, the two sides out of step (the bones do the swinging)
   float w = _fx.x;
   float side = position.x < 0.0 ? -1.0 : 1.0;
   float ph = position.y * 9.0 + position.x * 4.0;
-  transformed.x += w * (sin(uTime * 1.25 + ph) * 0.005 + sin(uTime * 2.1 + ph * 1.7) * 0.002 + side * sin(uTime * 0.8 + position.y * 5.0) * 0.003);
-  transformed.z += w * cos(uTime * 1.05 + ph * 1.3) * 0.0035;
-  vec3 objectNormal = normal;
+  transformed.x += w * (sin(uTime * 1.25 + ph) * 0.004 + side * sin(uTime * 0.8 + position.y * 5.0) * 0.003);
+  transformed.z += w * cos(uTime * 1.05 + ph * 1.3) * 0.003;
+  vec3 objectNormal = normalize(_nrm.xyz * 2.0 - 1.0);
+  vRestN = objectNormal;
   #include <skinbase_vertex>
   #include <skinnormal_vertex>
   vN = normalMatrix * objectNormal;
@@ -265,64 +266,95 @@ uniform vec3 eyeLid[2];
 uniform vec2 uGaze; // how far the eyes are turned: x to her left as the visitor sees it (+ is right), y up
 uniform float uBlink;
 varying vec2 vUv;
-varying vec3 vT;
-varying float vHand;
+varying vec3 vRest;
+varying vec3 vRestN;
+varying vec3 vCol;
+varying vec4 vFx;
 varying vec3 vN;
-const vec3 HAND_LIGHT = vec3(0.925, 0.655, 0.490);
-const vec3 HAND_DARK = vec3(0.640, 0.350, 0.265);
 const float BALL = 2.5; // the eyeball's radius, in iris radii
+const vec3 KEY = vec3(-0.36, 0.55, 0.753); // the big soft light, up and to the left, as in the drawing
 vec4 tile(float col, float row, vec2 q) {
   q = clamp(q, 0.004, 0.996);
   return texture2D(eyes, vec2((col + q.x) / 3.0, (row + q.y) / 2.0));
 }
+float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
 void main() {
-  vec3 col = texture2D(map, vUv).rgb;
-  if (vHand > 0.01) col = mix(HAND_DARK, HAND_LIGHT, smoothstep(0.25, 1.0, vHand));
-  else if (vT.y > 0.12 && vT.y < 0.262 && abs(abs(vT.x - 0.5) - 0.3) < 0.1 && col.r > 0.35 && col.r > col.g * 1.15 && col.g > col.b * 1.05) {
-    // beside each hand the drawing's old fingers were painted onto the hair behind them: back to hair colour
-    col = vec3(0.085, 0.08, 0.085);
-  }
-  if (vT.z > 0.6) { // only her face: the same spot seen from behind is hair
-    vec2 at = vec2(vT.x, 1.0 - vT.y);
-    // which way the eyes point
-    vec3 fwd = vec3(sin(uGaze.x) * cos(uGaze.y), sin(uGaze.y), cos(uGaze.x) * cos(uGaze.y));
-    vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), fwd));
-    vec3 upv = cross(fwd, right);
-    for (int i = 0; i < 2; i++) {
-      vec2 q = (at - eyeC[i]) / (2.0 * eyeH[i]) + 0.5;
-      if (q.x <= 0.0 || q.x >= 1.0 || q.y <= 0.0 || q.y >= 1.0) continue;
-      float row = float(i);
-      vec4 plate = tile(0.0, row, q);
-      vec4 more = tile(2.0, row, q);
-      float lidAt = more.g;
-      // the point of the eyeball this pixel shows (the ball sits behind the face, centred on the painted iris)
-      vec2 d = (q - eyeIris[i].xy) / (eyeIris[i].z * BALL);
-      d.y = -d.y;
-      float r2 = dot(d, d);
-      vec3 n = vec3(d, sqrt(max(0.0, 1.0 - r2)));
-      vec3 eye = plate.rgb * (0.9 + 0.1 * n.z); // the white rounds away at its edges
-      eye *= 1.0 - 0.17 * (1.0 - smoothstep(0.0, 0.35, lidAt)); // and the upper lid shades it
-      // the same point on the turned ball: where on the iris it falls, if it falls on it
-      vec3 m = vec3(dot(n, right), dot(n, upv), dot(n, fwd));
-      vec2 qi = eyeIris[i].xy + vec2(m.x, -m.y) * BALL * eyeIris[i].z;
-      if (r2 < 1.0 && m.z > 0.0 && qi.x > 0.0 && qi.x < 1.0 && qi.y > 0.0 && qi.y < 1.0) {
-        vec4 iris = tile(1.0, row, qi);
-        eye = mix(eye, iris.rgb, iris.a);
+  vec3 n = normalize(vN);
+  if (!gl_FrontFacing) n = -n;
+  float mat = floor(vFx.z * 3.0 + 0.5);
+  float key = pow(clamp(dot(n, KEY) * 0.5 + 0.5, 0.0, 1.0), 1.5);
+  float open = smoothstep(0.02, 0.85, vFx.y);
+  vec3 col;
+  vec3 light;
+  float rim = 1.0 - max(n.z, 0.0);
+  if (mat < 0.5) { // face and ears: the drawing already has its own soft shading, so the light only adds roundness
+    col = texture2D(map, vUv).rgb;
+    if (vRestN.z > 0.15) {
+      vec3 fwd = vec3(sin(uGaze.x) * cos(uGaze.y), sin(uGaze.y), cos(uGaze.x) * cos(uGaze.y));
+      vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), fwd));
+      vec3 upv = cross(fwd, right);
+      for (int i = 0; i < 2; i++) {
+        vec2 q = (vUv - eyeC[i]) / (2.0 * eyeH[i]) + 0.5;
+        if (q.x <= 0.0 || q.x >= 1.0 || q.y <= 0.0 || q.y >= 1.0) continue;
+        float row = float(i);
+        vec4 plate = tile(0.0, row, q);
+        vec4 more = tile(2.0, row, q);
+        float lidAt = more.g;
+        // the point of the eyeball this pixel shows (the ball sits behind the face, centred on the painted iris)
+        vec2 d = (q - eyeIris[i].xy) / (eyeIris[i].z * BALL);
+        d.y = -d.y;
+        float r2 = dot(d, d);
+        vec3 b = vec3(d, sqrt(max(0.0, 1.0 - r2)));
+        vec3 eye = plate.rgb;
+        // the same point on the turned ball: where on the iris it falls, if it falls on it
+        vec3 m = vec3(dot(b, right), dot(b, upv), dot(b, fwd));
+        vec2 qi = eyeIris[i].xy + vec2(m.x, -m.y) * BALL * eyeIris[i].z;
+        if (r2 < 1.0 && m.z > 0.0 && qi.x > 0.0 && qi.x < 1.0 && qi.y > 0.0 && qi.y < 1.0) {
+          vec4 iris = tile(1.0, row, qi);
+          eye = mix(eye, iris.rgb, iris.a);
+        }
+        eye = mix(eye, vec3(1.0), more.r * 0.97); // catch-lights do not move with the iris
+        col = mix(col, eye, plate.a);
+        // a blink: the lid comes down with the lashes along its edge
+        float edge = uBlink * 0.9;
+        float shut = (1.0 - smoothstep(edge - 0.03, edge + 0.03, lidAt)) * step(0.001, uBlink);
+        shut = max(shut, smoothstep(0.85, 1.0, uBlink));
+        vec3 lid = eyeLid[i] * (0.86 + 0.14 * smoothstep(0.0, 0.8, lidAt));
+        float lash = (1.0 - smoothstep(0.03, 0.12, abs(lidAt - edge))) * smoothstep(0.05, 0.3, uBlink);
+        col = mix(col, mix(lid, vec3(0.05, 0.04, 0.04), lash), max(shut, lash) * more.b);
       }
-      eye = mix(eye, vec3(1.0), more.r * 0.97); // catch-lights do not move with the iris
-      col = mix(col, eye, plate.a);
-      // a blink: the lid comes down to just above the lower lashes, with the upper lashes along its edge
-      float edge = uBlink * 0.88;
-      float shut = (1.0 - smoothstep(edge - 0.03, edge + 0.03, lidAt)) * step(0.001, uBlink);
-      shut = max(shut, smoothstep(0.85, 1.0, uBlink)); // fully shut: nothing shows under the lashes
-      vec3 lid = eyeLid[i] * (0.86 + 0.14 * smoothstep(0.0, 0.8, lidAt));
-      float lash = (1.0 - smoothstep(0.02, 0.1, abs(lidAt - edge))) * smoothstep(0.05, 0.3, uBlink);
-      col = mix(col, mix(lid, vec3(0.07, 0.05, 0.05), lash), max(shut, lash) * more.b);
     }
+    light = mix(vec3(1.0), vec3(0.66, 0.60, 0.58) + vec3(0.42, 0.485, 0.51) * key, 0.26);
+    light *= mix(vec3(0.80, 0.68, 0.62), vec3(1.0), smoothstep(0.02, 0.62, vFx.y));
+  } else if (mat < 1.5) { // hair: the drawing where it faces the visitor, the same strands carried on round the sides
+    vec3 front = texture2D(map, vUv).rgb;
+    vec2 dir = normalize(vRest.xz - vec2(0.045, 0.0) * smoothstep(0.6, 0.95, vRest.y));
+    float s = noise(dir * 34.0) * 0.55 + noise(dir * 90.0 + 7.0) * 0.45;
+    float band = exp(-pow((n.y - 0.42 + (s - 0.5) * 0.16) / 0.20, 2.0));
+    vec3 round_ = vCol * (0.72 + 0.56 * s) + vec3(0.115, 0.098, 0.090) * band * (0.45 + 0.9 * s);
+    col = mix(round_, front, smoothstep(0.30, 0.72, vRestN.z));
+    light = mix(vec3(1.0), vec3(0.62) + vec3(0.46) * key, 0.7);
+    light *= mix(vec3(0.42), vec3(1.0), open);
+  } else {
+    col = mat < 2.5 ? texture2D(map, vUv).rgb : vCol;
+    // skin glows a little warm in its shade; cloth goes deeper in its own colour
+    float skin = smoothstep(0.03, 0.09, col.r - col.g) * smoothstep(0.02, 0.09, col.g - col.b) * smoothstep(0.45, 0.65, col.r);
+    vec3 lo = mix(vec3(0.50, 0.52, 0.56), vec3(0.66, 0.56, 0.52), skin);
+    light = lo + (1.06 - lo) * key * 1.17;
+    light *= mix(mix(vec3(0.40, 0.42, 0.46), vec3(0.66, 0.50, 0.44), skin), vec3(1.0), open);
+    float shine = pow(max(dot(n, normalize(KEY + vec3(0.0, 0.0, 1.0))), 0.0), 26.0);
+    float warm = vFx.w * (0.5 + 0.5 * sin(n.y * 9.0 + n.x * 5.0));
+    col += vCol * warm * 0.22 * step(0.6, vFx.w);
+    light += vFx.w * shine * 1.1;
   }
+  col *= light;
   // a soft light along her edges, as a studio render has: it lifts her off the background and rounds her shapes
-  float edge = 1.0 - abs(normalize(vN).z);
-  col += vec3(1.0, 0.96, 0.9) * (edge * edge * edge) * 0.16 * (0.35 + 0.65 * smoothstep(0.0, 0.45, dot(col, vec3(0.333))) + 0.25);
+  col += vec3(1.0, 0.95, 0.88) * rim * rim * rim * (mat > 0.5 && mat < 1.5 ? 0.10 : 0.13) * (0.4 + 0.6 * open);
   gl_FragColor = vec4(min(col, 1.0), 1.0);
 }`;
 
@@ -341,7 +373,7 @@ export async function mountGirl(canvas, base, opts = {}) {
   const loader = new GLTFLoader();
   const [gltf, atlas] = await Promise.all([
     opts.glb ? opts.glb.then((buf) => loader.parseAsync(buf, `${base}/`)) : loader.loadAsync(`${base}/${MODEL}`),
-    new TextureLoader().loadAsync(`${base}/eyes.webp`),
+    new TextureLoader().loadAsync(`${base}/eyes6.webp`),
   ]);
   // both pictures are used as they are (their colours are already the finished ones), so neither is converted
   atlas.colorSpace = NoColorSpace;
@@ -352,8 +384,6 @@ export async function mountGirl(canvas, base, opts = {}) {
   const uniforms = {
     map: { value: null },
     eyes: { value: atlas },
-    boxMin: { value: new Vector3(...BOX_MIN) },
-    boxSize: { value: new Vector3(BOX_MAX[0] - BOX_MIN[0], BOX_MAX[1] - BOX_MIN[1], BOX_MAX[2] - BOX_MIN[2]) },
     eyeC: { value: EYES.map((e) => new Vector2(...e.c)) },
     eyeH: { value: EYES.map((e) => new Vector2(...e.h)) },
     eyeIris: { value: EYES.map((e) => new Vector3(...e.iris)) },
@@ -372,13 +402,12 @@ export async function mountGirl(canvas, base, opts = {}) {
     map.needsUpdate = true;
     uniforms.map.value = map;
     o.material = material;
-    o.geometry.computeVertexNormals(); // for the edge light; the file carries none
     o.frustumCulled = false; // her bones move her, so the stored bounds are not the whole truth
   });
   const bones = {};
   for (const n of BONES) bones[n] = model.getObjectByName(n);
   model.scale.setScalar(SCALE);
-  model.position.set((-(BOX_MIN[0] + BOX_MAX[0]) / 2) * SCALE, -BOX_MIN[1] * SCALE, (-(BOX_MIN[2] + BOX_MAX[2]) / 2) * SCALE); // feet on y = 0 of the pivot
+  model.position.set(0, 0, -0.02 * SCALE); // her soles are at y = 0 of the pivot
   const pivot = new Group(); // turns, hops and squashes about her feet
   pivot.position.y = HOME_Y;
   pivot.add(model);

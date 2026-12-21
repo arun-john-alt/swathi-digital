@@ -32,9 +32,16 @@ def read(path):
 
     prim = g["meshes"][0]["primitives"][0]
     out = {"gltf": g, "prim": prim, "pos": acc(prim["attributes"]["POSITION"]).astype(np.float64), "uv": acc(prim["attributes"]["TEXCOORD_0"]).astype(np.float64), "idx": acc(prim["indices"]).reshape(-1, 3).astype(np.int64)}
-    iv = g["bufferViews"][g["images"][0]["bufferView"]]
-    out["image"] = blob[iv.get("byteOffset", 0) : iv.get("byteOffset", 0) + iv["byteLength"]]
-    out["image_mime"] = g["images"][0].get("mimeType")
+    # the colour picture: the one the material names (a file may carry others, such as a roughness map)
+    tex = g["materials"][prim.get("material", 0)].get("pbrMetallicRoughness", {}).get("baseColorTexture", {}).get("index", 0)
+    img = g["images"][g["textures"][tex].get("source", 0)]
+    if "bufferView" in img:
+        iv = g["bufferViews"][img["bufferView"]]
+        out["image"] = blob[iv.get("byteOffset", 0) : iv.get("byteOffset", 0) + iv["byteLength"]]
+    else:  # stored in the file's text part
+        import base64
+        out["image"] = base64.b64decode(img["uri"].split(",", 1)[1])
+    out["image_mime"] = img.get("mimeType") or ("image/png" if out["image"][:4] == b"\x89PNG" else "image/jpeg")
     # world matrix of the mesh node (parents first)
     nodes = g["nodes"]
     parent = {c: i for i, n in enumerate(nodes) for c in n.get("children", [])}
