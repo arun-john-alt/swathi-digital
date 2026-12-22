@@ -62,6 +62,7 @@ skin = np.where(box[s][..., None] & ok[s][..., None], full, feather(im[s], full,
 HX0, HX1, HY0, HY1 = 430, 1392, 100, 1470
 hs = slice(HY0, HY1), slice(HX0, HX1)
 orange = cv2.dilate(((r - b > 34) & (r > 105)).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0  # skin showing between strands
+orange |= cv2.dilate(((im.mean(2) > 125) & (yy > 1000)).astype(np.uint8), np.ones((15, 15), np.uint8)) > 0  # paper showing between the ends
 okh = cv2.erode((hair2d & ~orange).astype(np.uint8), np.ones((13, 13), np.uint8)) > 0
 hair = feather(im[hs], fill(im[hs], okh[hs]), okh[hs], 6)
 hair = cv2.resize(hair, (578, 822), interpolation=cv2.INTER_AREA)
@@ -87,7 +88,6 @@ tex *= (1 + 0.018 * np.sign(np.sin(np.arange(KW) * 2.2))[None, :, None] * np.sig
 t_ = -np.pi / 2 + 2 * np.pi * u
 side = np.abs(np.abs(np.cos(t_)) - 1) < 0.0005
 line = (np.abs(np.abs(np.cos(t_)) - 0.955) < 0.006)[None] & (yv < 0.33) & ((np.arange(KH)[:, None] // 3) % 2 == 0)
-tex = np.where(line[..., None], tex * 0.84, tex)
 tex = np.where((side[None] & (yv < 0.33))[..., None], tex * 0.80, tex)
 tex = tex * (0.88 + 0.09 * st(0.22, 0.42, yv))
 band = 1 - st(0.1865, 0.1880, yv)

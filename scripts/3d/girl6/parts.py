@@ -8,8 +8,8 @@ import numpy as np
 import glb
 
 W = os.path.dirname(os.path.abspath(__file__))
-HAND = "C:/Users/aj/Downloads/swathi-digital/scripts/3d/hand.npz"
-BN = ["root", "hips", "chest", "head", "armL", "foreL", "handL", "armR", "foreR", "handR", "legL", "legR", "hairL1", "hairL2", "hairR1", "hairR2", "hairB1", "hairB2", "earL", "earR"]
+HAND = W + "/hand_new.npz"
+BN = ["root", "hips", "chest", "head", "armL", "foreL", "handL", "armR", "foreR", "handR", "legL", "legR", "hairL1", "hairL2", "hairR1", "hairR2", "hairB1", "hairB2", "earL", "earR", "fingL", "fingR"]
 B = {n: i for i, n in enumerate(BN)}
 SKINLAYER, HAIR, KURTA, PLAIN = 0, 1, 2, 3
 SKIN = np.array([246, 180, 133]) / 255
@@ -174,7 +174,7 @@ def bodyw(y):
 add("kurta", v, f, KURTA, TEAL, bodyw(v[:, 1]), uv=uv)
 
 # ---------------------------------------------------------------- sleeves and hands. The arms hang at rest.
-SH, EL, WR = {}, {}, {}
+SH, EL, WR, FG = {}, {}, {}, {}
 hand = np.load(HAND)
 for s, sd in ((-1, "L"), (1, "R")):
     sh = np.array([s * 0.079, 0.4985, 0.022])
@@ -195,12 +195,14 @@ for s, sd in ((-1, "L"), (1, "R")):
     fo = ss(0.36, 0.64, uu)
     add("sleeve" + sd, v, f, PLAIN, np.where((uu > 0.83505)[:, None], PINK, TEAL), {"arm" + sd: 1 - fo, "fore" + sd: fo})
     # the hand: thumb forward, back of the hand outward, as a hanging hand is
-    yc = -d
-    zc = np.array([s, 0, 0.0]) - yc * yc[0] * s; zc /= np.linalg.norm(zc)
-    xc = np.cross(yc, zc)
-    hv, hf = hand["v"] * [s, 1, 1] * 1.02, hand["t"]
-    pos = wr + d * 0.004 + hv @ np.array([xc, yc, zc])
-    add("hand" + sd, pos, hf, PLAIN, SKIN, {"hand" + sd: 1.0}, nrm=(hand["n"] * [s, 1, 1]) @ np.array([xc, yc, zc]), flip=s < 0)
+    # hanging, the palm faces her body and the thumb points forward; the page turns the wrist and the fingers from there
+    palm = -np.array([s, 0, 0.0]) + d * d[0] * s; palm /= np.linalg.norm(palm)
+    thumb = s * np.cross(palm, d)
+    M = np.array([d, thumb, palm])
+    base_ = wr - d * 0.007
+    hf = hand["f"] if np.linalg.det(M) > 0 else hand["f"][:, ::-1]
+    FG[sd] = base_ + hand["knuckle"] @ M
+    add("hand" + sd, base_ + hand["v"] @ M, hf, PLAIN, SKIN, {"hand" + sd: 1 - hand["fw"], "fing" + sd: hand["fw"]}, nrm=hand["n"] @ M)
 
 # ---------------------------------------------------------------- dupatta: over the shoulder on the visitor's right
 def outer(x, phi):
@@ -419,7 +421,7 @@ rad = rad + gro[None] * (0.15 + sag)[:, None]
 tuck = np.concatenate([np.zeros(len(el)), ss(0.405, 0.335, yd)])  # the ends turn in a little
 rad = rad - 0.018 * tuck[:, None]
 fro = np.minimum(th - th[0], th[-1] - th)  # 0 at the two front edges
-endy = 0.332 + 0.011 * np.abs(np.sin(th * 5.5 + 0.5)) + 0.045 * ss(0.5, 0.0, fro)
+endy = 0.332 + 0.011 * np.abs(np.sin(th * 5.5 + 0.5)) + 0.022 * ss(0.7, 0.0, fro)
 yy_ = np.concatenate([np.full(len(el), HC[1]), yd]); rows_o, rows_i = [], []
 for i, y_ in enumerate(yy_):
     if i < len(el):
@@ -467,10 +469,10 @@ bones = {"root": (0, 0, 0.02), "hips": (0, 0.19, 0.02), "chest": (0, 0.36, 0.02)
          "hairL1": (-0.15, 0.60, 0.0), "hairL2": (-0.18, 0.45, 0.0), "hairR1": (0.15, 0.60, 0.0), "hairR2": (0.18, 0.45, 0.0), "hairB1": (0, 0.60, -0.12), "hairB2": (0, 0.45, -0.15),
          "earL": (-0.1575, 0.655, 0.06), "earR": (0.1575, 0.655, 0.06)}
 for sd in "LR":
-    bones["arm" + sd], bones["fore" + sd], bones["hand" + sd] = SH[sd], EL[sd], WR[sd]
+    bones["arm" + sd], bones["fore" + sd], bones["hand" + sd], bones["fing" + sd] = SH[sd], EL[sd], WR[sd], FG[sd]
 par = {"root": "", "hips": "root", "chest": "hips", "head": "chest", "legL": "hips", "legR": "hips", "earL": "head", "earR": "head", "hairB1": "chest", "hairB2": "hairB1"}
 for sd in "LR":
-    par.update({"arm" + sd: "chest", "fore" + sd: "arm" + sd, "hand" + sd: "fore" + sd, "hair" + sd + "1": "chest", "hair" + sd + "2": "hair" + sd + "1"})
+    par.update({"arm" + sd: "chest", "fore" + sd: "arm" + sd, "hand" + sd: "fore" + sd, "fing" + sd: "hand" + sd, "hair" + sd + "1": "chest", "hair" + sd + "2": "hair" + sd + "1"})
 off = np.cumsum([0] + [len(p["v"]) for p in parts])
 grp = np.concatenate([np.full(len(p["f"]), 1 if p["name"][:-1] in ("sleeve", "hand") else 0) for p in parts])
 np.savez(W + "/parts.npz", v=np.concatenate([p["v"] for p in parts]), f=np.concatenate([p["f"] + o for p, o in zip(parts, off)]), g=grp,

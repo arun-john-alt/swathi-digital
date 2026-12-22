@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-g = Image.open("C:/Users/aj/Downloads/swathi-digital/public/samples/swathi-3d/girl6.webp").convert("RGBA")
+g = Image.open("C:/Users/aj/Downloads/swathi-digital/public/samples/swathi-3d/girl7.webp").convert("RGBA")
 a = np.asarray(g).astype(float)
 d = np.asarray(Image.open(root + "/girl-churidar-full.png").convert("RGB")).astype(float)
 f = 450 / np.tan(np.radians(12))

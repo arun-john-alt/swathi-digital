@@ -15,7 +15,7 @@
 import { DoubleSide, Group, LinearFilter, NoColorSpace, PerspectiveCamera, Quaternion, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-export const MODEL = 'girl6.glb'; // a new name whenever the model changes, so no phone keeps an old one
+export const MODEL = 'girl7.glb'; // a new name whenever the model changes, so no phone keeps an old one
 const HOME_Y = -0.75;
 const SCALE = 1.5 / 0.96; // the model is stored 0.96 units tall, so every position fits in 16 bits
 // printed by pack.py: where each eye's tile sits on her picture (x right, y down, 0..1), where the iris is
@@ -26,7 +26,7 @@ const EYES = [
 ];
 const GAZE_YAW = 0.25; // how far the eyes turn, in radians: sideways there is white to roll into,
 const GAZE_PITCH = 0.17; // up and down much less
-export const BONES = ['root', 'hips', 'chest', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'legR', 'hairL1', 'hairL2', 'hairR1', 'hairR2', 'hairB1', 'hairB2', 'earL', 'earR'];
+export const BONES = ['root', 'hips', 'chest', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'legR', 'hairL1', 'hairL2', 'hairR1', 'hairR2', 'hairB1', 'hairB2', 'earL', 'earR', 'fingL', 'fingR'];
 
 const ease = (rate, dt) => 1 - Math.exp(-rate * dt); // the same glide at 30, 60 or 120 frames a second
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -134,16 +134,19 @@ export function stepMotion(s, dt, rnd = Math.random) {
     const wav = sgn === 1 ? wave : 0; // she waves with the arm on the visitor's right
     const idle = 0.05 + Math.sin(t * 1.3 + sgn) * 0.025;
     const swing = -sgn * step * 0.42 * amt;
-    const lift = idle + near * 0.9 + wav * 1.15 + cheer * 1.1 + up * 0.25;
+    const lift = idle + near * 0.9 + wav * 1.1 + cheer * 1.1 + up * 0.25;
     const a = 'arm' + side;
     const f = 'fore' + side;
     const hnd = 'hand' + side;
     b[a][2] = sgn * spring(s, a + 'z', lift, 70, 11, dt);
-    b[a][0] = spring(s, a + 'x', swing - near * 0.6 - wav * 0.45 - cheer * 0.5, 70, 11, dt); // forward too, or her hair hides the arm
-    b[f][2] = sgn * spring(s, f + 'z', near * 0.5 + wav * (0.85 + Math.sin(g * 10.5) * 0.32) + cheer * 0.7, 90, 12, dt);
-    b[f][0] = spring(s, f + 'x', -0.3 * amt - near * 0.15, 70, 11, dt);
-    // the wrist turns as the arm rises, so her thumb is on top and her palm faces the visitor
-    b[hnd][3] = -sgn * (0.5 + 0.95 * clamp((Math.abs(b[a][2]) - 0.12) / 0.6, 0, 1)); // a little even at rest, or a hanging hand is seen edge-on
+    b[a][0] = spring(s, a + 'x', swing - near * 0.6 - wav * 0.8 - cheer * 0.5, 70, 11, dt); // forward too, or her hair hides the arm
+    b[a][1] = -sgn * spring(s, a + 'y', wav * 0.6 + cheer * 0.25, 70, 11, dt); // a raised arm comes round in front of her hair
+    b[f][2] = sgn * spring(s, f + 'z', near * 0.5 + wav * (0.42 + Math.sin(g * 10.5) * 0.24) + cheer * 0.7, 90, 12, dt);
+    b[f][0] = spring(s, f + 'x', -0.16 * amt - near * 0.15, 70, 11, dt);
+    // 0 hanging by her side, 1 raised: draw() turns the wrist from the one to the other, and her fingers open
+    const up1 = ss(0.14, 0.62, Math.abs(b[a][2]));
+    b[hnd][3] = up1;
+    b['fing' + side][3] = 0.24 - 0.16 * up1 + Math.sin(t * 0.9 + sgn) * 0.03;
     b[hnd][2] = sgn * spring(s, hnd + 'z', near * 0.2 + wav * Math.sin(g * 10.5 + 0.7) * 0.35 + cheer * 0.2, 90, 10, dt);
   }
 
@@ -415,7 +418,17 @@ export async function mountGirl(canvas, base, opts = {}) {
 
   const s = newMotion();
   const twist = new Quaternion();
-  const axis = new Vector3();
+  const back = new Quaternion();
+  const chain = [];
+  const toVisitor = new Vector3();
+  const side = new Vector3();
+  // each hand's own directions as she hangs them: along the arm, out of the palm, and across the knuckles
+  const hands = ['L', 'R'].map((c) => {
+    const s = c === 'L' ? -1 : 1;
+    const along = bones['hand' + c].position.clone().normalize();
+    const palm = new Vector3(-s, 0, 0).addScaledVector(along, along.x * s).normalize();
+    return { s, along, palm, across: new Vector3().crossVectors(along, palm), arm: 'arm' + c, fore: 'fore' + c, hand: 'hand' + c, fing: 'fing' + c };
+  });
   let lastAir = -1;
   let raf = 0;
   let last = 0;
@@ -443,7 +456,20 @@ export async function mountGirl(canvas, base, opts = {}) {
       const r = (p.bones && p.bones[n]) || [0, 0, 0];
       if (!bones[n]) continue;
       bones[n].rotation.set(r[0], r[1], r[2]);
-      if (r[3]) bones[n].quaternion.multiply(twist.setFromAxisAngle(axis.copy(bones[n].position).normalize(), r[3])); // a turn of the wrist
+    }
+    for (const h of hands) {
+      const r = (p.bones && p.bones[h.hand]) || [0, 0, 0, 0];
+      const f = (p.bones && p.bones[h.fing]) || [0, 0, 0, 0.5];
+      // the turn that would show the visitor her palm, wherever her arm has got to: the way to the visitor, seen from
+      // her forearm, measured round the arm
+      toVisitor.set(0, 0, 1);
+      for (const n of [h.fore, h.arm, 'chest', 'hips']) chain.push(bones[n].quaternion);
+      while (chain.length) toVisitor.applyQuaternion(back.copy(chain.pop()).invert());
+      const face = Math.atan2(side.crossVectors(h.along, h.palm).dot(toVisitor), h.palm.dot(toVisitor));
+      const open = -h.s * clamp(-h.s * face, 0.8, 2.3);
+      const hang = h.s * 0.95; // by her side: the back of the hand half turned to the visitor, thumb to the front
+      bones[h.hand].quaternion.multiply(twist.setFromAxisAngle(h.along, hang + (open - hang) * (r[3] || 0)));
+      bones[h.fing].quaternion.setFromAxisAngle(h.across, f[3] || 0);
     }
     if (p.air !== lastAir && canvas.parentElement) canvas.parentElement.style.setProperty('--air', (lastAir = p.air || 0).toFixed(3));
     uniforms.uTime.value = p.t;
@@ -451,7 +477,7 @@ export async function mountGirl(canvas, base, opts = {}) {
     uniforms.uBlink.value = p.blink;
     renderer.render(scene, camera);
   }
-  const REST = { y: HOME_Y, rx: 0, ry: 0, rz: 0, squash: 1, t: 0, gx: 0, gy: 0, blink: 0, bones: { armL: [0, 0, -0.05], armR: [0, 0, 0.05], handL: [0, 0, 0, 0.5], handR: [0, 0, 0, -0.5] } };
+  const REST = { y: HOME_Y, rx: 0, ry: 0, rz: 0, squash: 1, t: 0, gx: 0, gy: 0, blink: 0, bones: { armL: [0, 0, -0.05], armR: [0, 0, 0.05], handL: [0, 0, 0, 0], handR: [0, 0, 0, 0] } };
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
@@ -513,6 +539,11 @@ export async function mountGirl(canvas, base, opts = {}) {
         s.gKind = 'wave';
         s.gAge = 0;
       }
+    },
+    // where a bone is on the canvas (-1..1 each way), for the checks
+    at(name) {
+      const v = bones[name].getWorldPosition(new Vector3()).project(camera);
+      return [v.x, v.y];
     },
     // one frame of a given pose, for the checks
     pose(p) {
