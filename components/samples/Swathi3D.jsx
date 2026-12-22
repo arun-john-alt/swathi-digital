@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { swathi3d as d } from '../../data/swathi3d';
 
-const MODEL = 'girl8.glb'; // the same name as in girl3d.js, kept here so that file is not loaded just to learn it
+const MODEL = 'girl9.glb'; // the same name as in girl3d.js, kept here so that file is not loaded just to learn it
 
 function Prop({ id, base }) {
   if (id === 'web')
@@ -172,7 +172,7 @@ export default function Swathi3D({ base = '', contact }) {
         <span className="s3-halo" aria-hidden="true" />
         <div className="s3-her" onClick={() => girl.current && girl.current.greet()}>
           <span className="s3-her__shadow" aria-hidden="true" />
-          <img className="s3-her__still" src={`${base}/samples/swathi-3d/girl8.webp`} alt="A cartoon character of Swathi" width="900" height="900" decoding="async" fetchPriority="high" />
+          <img className="s3-her__still" src={`${base}/samples/swathi-3d/girl9.webp`} alt="A cartoon character of Swathi" width="900" height="900" decoding="async" fetchPriority="high" />
           <canvas className="s3-her__3d" ref={canvas} aria-hidden="true" />
         </div>
 

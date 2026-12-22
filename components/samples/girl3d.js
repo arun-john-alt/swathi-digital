@@ -17,7 +17,7 @@
 import { DoubleSide, Group, LinearFilter, NoColorSpace, PerspectiveCamera, Quaternion, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-export const MODEL = 'girl8.glb'; // a new name whenever the model changes, so no phone keeps an old one
+export const MODEL = 'girl9.glb'; // a new name whenever the model changes, so no phone keeps an old one
 const HOME_Y = -0.75;
 const SCALE = 1.5 / 0.96; // the model is stored 0.96 units tall, so every position fits in 16 bits
 // printed by pack.py: where each eye's tile sits on her picture (x right, y down, 0..1), where the iris is
@@ -310,7 +310,7 @@ void main() {
   float rim = 1.0 - max(n.z, 0.0);
   if (mat < 0.5) { // face and ears: the drawing already has its own soft shading, so the light only adds roundness
     // her smile and brows: the drawing is read a little to the side of where it lies, so the lines themselves move
-    vec2 at = vRest.xy / 0.96, by = vec2(0.0);
+    vec2 at = vec2(vUv.x * 1480.0 - 441.0, 2034.0 - vUv.y * 1448.0) / 2066.0, by = vec2(0.0); // where on the drawing this point is
     vec2 m2 = vec2(at.x / 0.062, (at.y - 0.650) / 0.022);
     float mouth = exp(-pow(dot(m2, m2), 2.0)) * uMood.x;
     by += mouth * vec2(-0.17 * at.x, 0.0012 - 3.2 * at.x * at.x);

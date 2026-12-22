@@ -3,6 +3,7 @@ Takes ../build/parts.npz (her clothes, hands, feet, as they are live), swaps hea
 Writes parts.npz here for bl_ao.py and pack8.py. Axes: x to the visitor's right, y up (soles 0, hair top 1), z to the visitor.
 For hair, `col` holds which way the strands run and `gloss` the lock's own tone. For face and ears, `gloss` is how much
 of the drawing shows (1 on the face, 0 round the sides, where `col` carries its colours on)."""
+import json
 import os
 import sys
 
@@ -61,17 +62,33 @@ def head_r(d):
 def sphere(la, lo): return np.stack(np.broadcast_arrays(np.cos(la) * np.cos(lo), np.sin(la), np.cos(la) * np.sin(lo)), -1)
 
 
-def head(la, lo):
+# Her face shape: widest just under her eyes, then one round curve down to a small chin. curve, tip: how early the cheeks
+# start to draw in, and how small the chin is; puff: a little fullness of cheek; small: how much smaller her whole head
+# is; frame: how far the locks by her ears come in over her cheeks.
+SHAPE = {"curve": 1.70, "tip": 0.58, "puff": 0.02, "low": 0.02, "small": 0.07, "frame": 0.008, **json.loads(os.environ.get("FACE", "{}"))}; OUT = os.environ.get("OUTDIR", W)
+
+
+def jaw(x, y):
+    """her features keep their places; only the outer cheeks and jaw come in"""
+    y0, y1 = 0.722, HC[1] - HDN; half = HX * np.clip(1 - (np.abs(y - HC[1]) / np.where(y < HC[1], HDN, HUP)) ** 2.25, 1e-9, 1) ** (1 / 2.25)
+    u = np.clip((y0 - y) / (y0 - y1), 0, 1 - 1e-6); want = HX * (1 - u ** SHAPE["curve"]) ** SHAPE["tip"] if SHAPE["curve"] else half
+    k = np.where(y < y0, np.minimum(want / half, 1), 1) + SHAPE["puff"] * np.exp(-((y - 0.684) / 0.026) ** 2) + SHAPE["low"] * np.exp(-((y - 0.630) / 0.022) ** 2); w = ss(0.12, 0.92, np.abs(x) / np.maximum(half, 1e-3))
+    return x * (1 + (k - 1) * w)
+
+
+def head(la, lo, shaped=False):
     D = sphere(la, lo); H = HC + D * head_r(D)[..., None]; x, y = H[..., 0], H[..., 1]; dz = 0 * x
     for s in (-1, 1): dz = dz + 0.0110 * G2(x, y, s * 0.086, 0.660, 0.044, 0.036) - 0.0035 * G2(x, y, s * 0.074, 0.745, 0.040, 0.030)
     dz += 0.0050 * G2(x, y, 0, 0.690, 0.10, 0.075) + 0.0085 * G2(x, y, 0, 0.646, 0.040, 0.022) + 0.0105 * G2(x, y, 0, 0.608, 0.036, 0.020)
     dz += 0.0145 * np.exp(-((x / 0.0190) ** 2 + ((y - 0.6865) / 0.0150) ** 2) ** 1.5)
-    H[..., 2] += ss(0.0, 0.07, H[..., 2] - HC[2]) * dz; return H
+    H[..., 2] += ss(0.0, 0.07, H[..., 2] - HC[2]) * dz
+    if shaped: H[..., 0] = jaw(H[..., 0], H[..., 1])
+    return H
 
 
 la = np.r_[np.linspace(-np.pi / 2, -0.75, 8)[:-1], np.linspace(-0.75, 0.30, 34)[:-1], np.linspace(0.30, np.pi / 2, 14)][:, None]
 lo = np.r_[np.linspace(0, np.pi, 65)[:-1], np.linspace(np.pi, 2 * np.pi, 17)][None]
-H = head(la, lo); e = 1e-3; dn = np.cross(head(la, lo + e) - head(la, lo - e), head(np.clip(la + e, -1.5707, 1.5707), lo) - head(np.clip(la - e, -1.5707, 1.5707), lo))
+H = head(la, lo); S1 = head(la, lo, True); e = 1e-3; dn = np.cross(head(la, lo + e, True) - head(la, lo - e, True), head(np.clip(la + e, -1.5707, 1.5707), lo, True) - head(np.clip(la - e, -1.5707, 1.5707), lo, True))
 dn /= np.linalg.norm(dn, axis=2, keepdims=True) + 1e-15; dn *= np.sign((dn * (H - HC)).sum(2, keepdims=True)); dn[0], dn[-1] = [0, -1, 0], [0, 1, 0]
 v, n = H.reshape(-1, 3), dn.reshape(-1, 3); f = tri(*H.shape[:2]); q = v[f].mean(1); f = f[~((q[:, 2] < -0.02) & (q[:, 1] > 0.63)) & (q[:, 1] < 0.93)]
 at = cv2.imread(W + "/face-layer.png")[..., ::-1].astype(np.float32)  # the drawing's face, her hair taken out (882 x 860)
@@ -83,15 +100,16 @@ soft = (wb(at * keep[..., None], 24) + 1e-3 * wb(at * keep[..., None], 90)) / (w
 xs = np.sign(v[:, 0]) * np.minimum(r_, 0.80) * half
 side = soft[np.clip(2184 - 2066 * v[:, 1] - 150, 0, 859).astype(int), np.clip(911 + 2066 * xs - 470, 0, 881).astype(int)] / 255
 SKIN = np.array([250, 180, 132]) / 255; t = 0.85 * ss(0.105, 0.030, v[:, 2])[:, None]
-shy = ss(0.030, 0.008, v[:, 2]) * ss(0.705, 0.665, v[:, 1]); shy = shy[:, None]  # behind her ears, under the hair, it is dim
-add("head", v, f, 0, (side * (1 - t) + SKIN * t) * (1 - shy * np.array([0.50, 0.60, 0.64])), {"head": 1.0}, n, gloss=ss(0.93, 0.80, r_) * ss(0.045, 0.075, v[:, 2]))
+shy = ss(0.018, -0.004, v[:, 2]) * ss(0.705, 0.665, v[:, 1]); shy = shy[:, None]  # behind her ears, under the hair, it is dim
+add("head", S1.reshape(-1, 3), f, 0, (side * (1 - t) + SKIN * t) * (1 - shy * np.array([0.50, 0.60, 0.64])), {"head": 1.0}, n, uv=v[:, :2], gloss=ss(0.93, 0.80, r_) * ss(0.045, 0.075, v[:, 2]))
+EARX = float(jaw(np.array(0.152), np.array(0.672))) - 0.152  # her ears and earrings go with her cheeks
 for s, sd in ((-1, "L"), (1, "R")):  # ears: a rolled rim and a bowl
     a, b = np.linspace(-np.pi / 2, np.pi / 2, 19)[:, None], np.linspace(0, 2 * np.pi, 27)[None]; E = sphere(a, b)[..., [0, 2, 1]]
     rho = np.hypot(E[..., 0] + s * 0.10, E[..., 1] - 0.03); up = E[..., 2]; fr = (up > 0) * ss(0, 0.3, up); E = E * [0.029, 0.043, 0.0135]
     E[..., 2] += fr * (0.0042 * np.exp(-((rho - 0.74) / 0.15) ** 2) - 0.0135 * np.exp(-((rho / 0.50) ** 3))); k = s * 0.78  # turned to the side as well as the front, so it reads as an ear from both
-    E = np.stack([E[..., 0] * np.cos(k) + E[..., 2] * np.sin(k), E[..., 1], -E[..., 0] * np.sin(k) + E[..., 2] * np.cos(k)], -1) + [s * 0.1665, 0.694, 0.032]
+    E = np.stack([E[..., 0] * np.cos(k) + E[..., 2] * np.sin(k), E[..., 1], -E[..., 0] * np.sin(k) + E[..., 2] * np.cos(k)], -1) + [s * (0.1665 + EARX), 0.694, 0.033]
     v = E.reshape(-1, 3); f = tri(*E.shape[:2]); n = normals(v, f); n *= np.sign(((v - v.mean(0)) * n).sum()); inn = (np.exp(-(rho / 0.55) ** 2) * fr).reshape(-1, 1)
-    add("ear" + sd, v, f, 0, SKIN * (1 - 0.35 * inn) + np.array([232, 120, 92]) / 255 * 0.35 * inn, {"head": 1.0}, n, gloss=0.0)
+    add("ear" + sd, v, f, 0, SKIN * (1 - 0.35 * inn) + np.array([232, 120, 92]) / 255 * 0.35 * inn, {"head": 1.0}, n, uv=v[:, :2], gloss=0.0)
 
 # ------------------------------------------------------------------ hair: flow curves first, then thick locks laid along them
 SLIM = 0.0085  # the locks stand this far off the flow curves, so the curves sit that much nearer her head
@@ -189,7 +207,7 @@ g = lambda pts, gap: [on_head(*p, gap=q) for p, q in zip(pts, gap)]
 # the loose lock across her forehead, close to her skin, and one soft lock in front of each ear
 lock("fore", [(0.0735, 0.908, 0.128)] + g([(0.058, 0.872), (0.034, 0.850), (0.003, 0.834), (-0.026, 0.8245), (-0.050, 0.8195)], (0.0075, 0.0060, 0.0050, 0.0042, 0.0034)), [0.006, 0.0140, 0.0165, 0.0135, 0.0075, 0.0002], 0.36, 0.52, (2, 1.2, 0.5), still)
 for s, sd in ((-1, "L"), (1, "R")):
-    lock("side" + sd, [(s * 0.1500, 0.830, 0.066), (s * 0.1580, 0.790, 0.078), (s * 0.1655, 0.740, 0.082), (s * 0.1655, 0.702, 0.083), (s * 0.1600, 0.678, 0.086), (s * 0.1520, 0.660, 0.089)], [0.006, 0.0150, 0.0180, 0.0145, 0.0080, 0.0002], 0.36, 0.5, (3, 0, 0.55), still, m=20)
+    fr = SHAPE["frame"]; lock("side" + sd, [(s * 0.1500, 0.830, 0.066), (s * (0.1580 - fr * 0.5), 0.790, 0.078 + fr * 0.4), (s * (0.1655 - fr), 0.740, 0.082 + fr), (s * (0.1655 - fr), 0.702, 0.083 + fr), (s * (0.1600 - fr + EARX * 0.5), 0.678, 0.086 + fr), (s * (0.1520 - fr + EARX), 0.660, 0.089 + fr)], [0.006, 0.0150, 0.0180, 0.0145, 0.0080, 0.0002], 0.36, 0.5, (3, 0, 0.55), still, m=20)
 
 
 def shoulder(v):
@@ -210,9 +228,16 @@ for i, nm in enumerate(names):
     if nm in GONE: continue
     s = slice(off[i], off[i + 1]); f = o["f"]; f = f[(f[:, 0] >= off[i]) & (f[:, 0] < off[i + 1])] - off[i]; p = {k: o[k][s].copy() for k in ("v", "n", "mat", "col", "w", "uv", "gloss", "free")}
     if nm[:4] in ("stud", "wire", "drop"):
-        p["col"][:] = np.array([255, 198, 66]) / 255; p["v"] += [np.sign(p["v"][0, 0]) * 0.006, 0, 0.003]; m = p["v"].mean(0); p["v"] = m + (p["v"] - m) * (1.12 if nm[:4] != "wire" else 1)
+        p["col"][:] = np.array([255, 198, 66]) / 255; p["v"] += [np.sign(p["v"][0, 0]) * (0.006 + EARX), 0, -0.007]; m = p["v"].mean(0); p["v"] = m + (p["v"] - m) * (1.12 if nm[:4] != "wire" else 1)
     parts.append(dict(name=nm, f=f, **p))
-for sd, s in (("L", -1), ("R", 1)): bx[B["ear" + sd]] += [s * 0.006, 0, 0.003]
+for sd, s in (("L", -1), ("R", 1)): bx[B["ear" + sd]] += [s * (0.006 + EARX), 0, -0.007]
+def smaller(v):
+    piv = np.array([0, 0.585, 0.0]); return piv + (v - piv) * (1 - SHAPE["small"] * ss(0.44, 0.63, v[:, 1:2]))
+
+
+for p in parts:
+    if p["name"] in ("head", "cap", "foreL_") or p["name"][:3] in ("ear", "wir", "stu", "dro") or p["mat"][0] == 1: p["v"] = smaller(p["v"])
+for sd in "LR": bx[B["ear" + sd]] = smaller(bx[B["ear" + sd]][None])[0]
 off = np.cumsum([0] + [len(p["v"]) for p in parts]); grp = np.concatenate([np.full(len(p["f"]), 1 if p["name"][:-1] in ("sleeve", "hand") else 0) for p in parts])
-np.savez(W + "/parts.npz", v=np.concatenate([p["v"] for p in parts]), f=np.concatenate([p["f"] + q for p, q in zip(parts, off)]), g=grp, **{k: np.concatenate([p[k] for p in parts]) for k in ("n", "mat", "col", "w", "uv", "gloss", "free")}, names=[p["name"] for p in parts], off=off, bn=o["bn"], bp=o["bp"], bx=bx)
+np.savez(OUT + "/parts.npz", v=np.concatenate([p["v"] for p in parts]), f=np.concatenate([p["f"] + q for p, q in zip(parts, off)]), g=grp, **{k: np.concatenate([p[k] for p in parts]) for k in ("n", "mat", "col", "w", "uv", "gloss", "free")}, names=[p["name"] for p in parts], off=off, bn=o["bn"], bp=o["bp"], bx=bx)
 hr = [p for p in parts if p["mat"][0] == 1]; print("points", off[-1], "triangles", len(grp), "| hair", sum(len(p["v"]) for p in hr), sum(len(p["f"]) for p in hr), "| head", len(parts[0]["v"]), len(parts[0]["f"]))

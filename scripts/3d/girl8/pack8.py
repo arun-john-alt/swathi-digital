@@ -111,13 +111,13 @@ img.save(W + "/atlas.png")
 buf = io.BytesIO(); img.save(buf, "WEBP", quality=88, method=6)
 
 # ---------------- where each point finds its colour
-d = np.load(W + "/parts.npz", allow_pickle=True)
+d = np.load(os.environ.get("OUTDIR", W) + "/parts.npz", allow_pickle=True)
 V, F, N, mat, col, wt, uv, gloss, free = [d[k] for k in ("v", "f", "n", "mat", "col", "w", "uv", "gloss", "free")]
-ao = np.load(W + "/ao.npy")
+ao = np.load(os.environ.get("OUTDIR", W) + "/ao.npy")
 UV = np.zeros((len(V), 2))
 names, off = list(d["names"]), d["off"]
 q = mat == 0
-UV[q] = np.c_[np.clip(911 + 2066 * V[:, 0] - SX0, 4, 878) / AW, np.clip(2184 - 2066 * V[:, 1] - SY0, 4, 856) / AH][q]
+UV[q] = np.c_[np.clip(911 + 2066 * uv[:, 0] - SX0, 4, 878) / AW, np.clip(2184 - 2066 * uv[:, 1] - SY0, 4, 856) / AH][q]
 q = mat == 1
 UV[q] = np.c_[896 + 4 + np.clip(uv[:, 0], 0, 1) * 570, 4 + np.clip(uv[:, 1], 0, 1) * 814][q] / [AW, AH]
 q = mat == 2
