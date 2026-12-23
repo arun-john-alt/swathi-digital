@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     b.close()
 H = 900
 d = Image.open(w + "/../girl-churidar-full.png").convert("RGB"); d = d.resize((int(d.width * H / d.height), H))
-g = Image.open("C:/Users/aj/Downloads/swathi-digital/public/samples/swathi-3d/girl9.webp").convert("RGBA"); bg = Image.new("RGBA", g.size, "white"); bg.alpha_composite(g)
+g = Image.open("C:/Users/aj/Downloads/swathi-digital/public/samples/swathi-3d/girl10.webp").convert("RGBA"); bg = Image.new("RGBA", g.size, "white"); bg.alpha_composite(g)
 k = 900 * 0.90 / 622; g = bg.convert("RGB").crop((250, 90, 650, 830)); g = g.resize((int(400 * H / 740), H), Image.LANCZOS)
 s = Image.new("RGB", (d.width + g.width + 20, H), "white"); s.paste(d, (0, 0)); s.paste(g, (d.width + 20, 0)); s.save(w + "/compare.jpg", quality=90)
 

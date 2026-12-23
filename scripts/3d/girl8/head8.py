@@ -65,7 +65,7 @@ def sphere(la, lo): return np.stack(np.broadcast_arrays(np.cos(la) * np.cos(lo),
 # Her face shape: widest just under her eyes, then one round curve down to a small chin. curve, tip: how early the cheeks
 # start to draw in, and how small the chin is; puff: a little fullness of cheek; small: how much smaller her whole head
 # is; frame: how far the locks by her ears come in over her cheeks.
-SHAPE = {"curve": 1.70, "tip": 0.58, "puff": 0.02, "low": 0.02, "small": 0.07, "frame": 0.008, **json.loads(os.environ.get("FACE", "{}"))}; OUT = os.environ.get("OUTDIR", W)
+SHAPE = {"curve": 1.70, "tip": 0.58, "puff": 0.02, "low": 0.02, "small": 0.07, "frame": 0.008, "back": 0.065, "crown": 0.065, "brow": 0.012, "corner": 0.09, **json.loads(os.environ.get("FACE", "{}"))}; OUT = os.environ.get("OUTDIR", W)
 
 
 def jaw(x, y):
@@ -231,12 +231,34 @@ for i, nm in enumerate(names):
         p["col"][:] = np.array([255, 198, 66]) / 255; p["v"] += [np.sign(p["v"][0, 0]) * (0.006 + EARX), 0, -0.007]; m = p["v"].mean(0); p["v"] = m + (p["v"] - m) * (1.12 if nm[:4] != "wire" else 1)
     parts.append(dict(name=nm, f=f, **p))
 for sd, s in (("L", -1), ("R", 1)): bx[B["ear" + sd]] += [s * (0.006 + EARX), 0, -0.007]
+def rounder(v):
+    """a real skull under it all: the back of her head swells out behind the ears and tucks in at the neck (back), the
+    crown is fuller between top and sides (crown), and the forehead curves instead of standing flat (brow)"""
+    d = v - HC; x, y, z = d.T; hor = np.hypot(x, z) + 1e-9; el = np.arctan2(np.maximum(y, 0), hor); b = ss(0.25, -0.55, z / hor)
+    d = d * (1 + SHAPE["crown"] * np.sin(2 * el) ** 2 * (0.30 + 0.70 * b))[:, None]; Y = v[:, 1]
+    c = np.maximum(-z / hor, 0) * np.abs(x) / hor * 2  # 1 half way between her side and her back: the outline she shows when she turns
+    d[:, [0, 2]] *= (1 + SHAPE["corner"] * c ** 0.8 * np.exp(-((Y - 0.815) / np.where(Y > 0.815, 0.13, 0.13)) ** 2))[:, None]
+    q = np.maximum(-z, 0) / 0.2; d[:, 2] -= SHAPE["back"] * q * q / (q + 0.25) * np.exp(-((Y - 0.79) / np.where(Y > 0.79, 0.17, 0.155)) ** 2)
+    d[:, 2] += SHAPE["brow"] * ss(0.0, 0.10, z) * np.exp(-((Y - 0.805) / 0.075) ** 2 - (x / 0.13) ** 2)
+    return HC + d
+
+
+def bend(p, fn):
+    """move a part and turn its shading with it"""
+    v, n, e = p["v"], p["n"], 1e-4; J = np.stack([(fn(v + e * a) - fn(v - e * a)) / (2 * e) for a in np.eye(3)], -1)
+    m = np.einsum("nji,nj->ni", np.linalg.inv(J), n); p["n"] = m / (np.linalg.norm(m, axis=1, keepdims=True) + 1e-12)
+    if p["mat"][0] == 1: t = np.einsum("nij,nj->ni", J, p["col"] * 2 - 1); p["col"] = t / (np.linalg.norm(t, axis=1, keepdims=True) + 1e-12) * 0.5 + 0.5  # the way the strands run
+    p["v"] = fn(v)
+
+
 def smaller(v):
     piv = np.array([0, 0.585, 0.0]); return piv + (v - piv) * (1 - SHAPE["small"] * ss(0.44, 0.63, v[:, 1:2]))
 
 
 for p in parts:
-    if p["name"] in ("head", "cap", "foreL_") or p["name"][:3] in ("ear", "wir", "stu", "dro") or p["mat"][0] == 1: p["v"] = smaller(p["v"])
+    if p["name"] in ("head", "cap", "foreL_") or p["name"][:3] in ("ear", "wir", "stu", "dro") or p["mat"][0] == 1:
+        if p["name"] == "head" or p["mat"][0] == 1: bend(p, rounder)
+        p["v"] = smaller(p["v"])
 for sd in "LR": bx[B["ear" + sd]] = smaller(bx[B["ear" + sd]][None])[0]
 off = np.cumsum([0] + [len(p["v"]) for p in parts]); grp = np.concatenate([np.full(len(p["f"]), 1 if p["name"][:-1] in ("sleeve", "hand") else 0) for p in parts])
 np.savez(OUT + "/parts.npz", v=np.concatenate([p["v"] for p in parts]), f=np.concatenate([p["f"] + q for p, q in zip(parts, off)]), g=grp, **{k: np.concatenate([p[k] for p in parts]) for k in ("n", "mat", "col", "w", "uv", "gloss", "free")}, names=[p["name"] for p in parts], off=off, bn=o["bn"], bp=o["bp"], bx=bx)

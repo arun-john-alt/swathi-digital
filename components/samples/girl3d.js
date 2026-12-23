@@ -17,7 +17,7 @@
 import { DoubleSide, Group, LinearFilter, NoColorSpace, PerspectiveCamera, Quaternion, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-export const MODEL = 'girl9.glb'; // a new name whenever the model changes, so no phone keeps an old one
+export const MODEL = 'girl10.glb'; // a new name whenever the model changes, so no phone keeps an old one
 const HOME_Y = -0.75;
 const SCALE = 1.5 / 0.96; // the model is stored 0.96 units tall, so every position fits in 16 bits
 // printed by pack.py: where each eye's tile sits on her picture (x right, y down, 0..1), where the iris is
@@ -114,7 +114,7 @@ export function stepMotion(s, dt, rnd = Math.random) {
   b.legR[0] = -step * 0.42 * amt - up * 0.25;
 
   // ----- head: turns further than the body towards the scene, tilts, nods on landing -----
-  const headYaw = spring(s, 'headYaw', s.side * 0.24, 26, 8, dt);
+  const headYaw = spring(s, 'headYaw', s.side * 0.17, 26, 8, dt);
   s.gAge += dt;
   const g = Math.max(0, s.gAge);
   const kind = s.gKind;
@@ -124,7 +124,7 @@ export function stepMotion(s, dt, rnd = Math.random) {
   if (kind === 'present') present = ss(0.1, 0.55, g) * (1 - 0.8 * ss(2.6, 3.6, g));
   if (kind === 'wave') wave = ss(0, 0.4, g) * (1 - ss(1.9, 2.5, g));
   if (kind === 'cheer') cheer = ss(0.1, 0.5, g) * (1 - 0.72 * ss(1.7, 2.6, g));
-  const headTilt = spring(s, 'headTilt', -s.side * 0.07 * present + wave * -0.06 + step * 0.025 * amt, 30, 8, dt) + Math.sin(t * 0.63) * 0.022;
+  const headTilt = spring(s, 'headTilt', s.side * 0.015 * present + wave * -0.06 + step * 0.025 * amt, 30, 8, dt) + Math.sin(t * 0.63) * 0.022;
   b.head[0] = Math.sin(t * 0.47 + 1) * 0.018 + land * 0.07 - cheer * 0.05;
   b.head[1] = headYaw - step * 0.03 * amt;
   b.head[2] = headTilt;
