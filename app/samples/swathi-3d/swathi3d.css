@@ -360,6 +360,94 @@
   body:has(.s3--on) .sample-tag { top: 50%; bottom: auto; translate: 0 -50%; }
 }
 
+/* the word "Meet" is the small line above her name on a laptop, and part of the big title on a phone */
+.s3-stop:first-child .s3-line:first-child { display: none; }
+
+/* ---------- phones held upright: a poster ----------
+   Each title fills the width of the screen, line by line, and stands behind her, so her head comes out in front of the
+   letters. She takes all the height that is left, and slides away from the scene she is showing to make room for it.
+   The small words and the buttons are at the bottom, near the thumb. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .s3 {
+    --fs: min(24vw, 11.5svh); /* the largest a line of the title may be */
+    --foot: calc(102px + env(safe-area-inset-bottom, 0px));
+    --her: calc((100svh - 74px - var(--foot) - var(--fs) * 1.72) * 1.35); /* she fills 74% of her square */
+    --her-b: calc(var(--foot) - var(--her) * 0.085);
+    --slide: 0px;
+    --bg: #ffd9a0; --halo: #fff0d4;
+  }
+  .s3[data-id='web'] { --bg: #9fdfd5; --halo: #dbf5f0; }
+  .s3[data-id='ads'] { --bg: #f9b3cf; --halo: #fee3ed; }
+  .s3[data-id='support'] { --bg: #b9c4f6; --halo: #e4e8fd; }
+  .s3[data-id='social'] { --bg: #ffc872; --halo: #ffebc7; }
+  .s3[data-id='pnl'] { --bg: #aee0a0; --halo: #e0f5d9; }
+  .s3[data-side='right'] { --slide: calc(var(--her) * -0.1); }
+  .s3[data-side='left'] { --slide: calc(var(--her) * 0.1); }
+
+  .s3--on .s3-her, .s3--on .s3-halo { transition: translate 0.9s cubic-bezier(0.3, 1.25, 0.5, 1), background-color 0.7s ease; }
+  .s3--on .s3-her { translate: var(--slide) 0; }
+  .s3--on .s3-halo { width: min(112vw, 62svh); bottom: calc(var(--her-b) + var(--her) * 0.24); translate: calc(var(--slide) * -0.35) 0; }
+
+  .s3--on .s3-words { inset: 0; z-index: auto; opacity: 1; transform: none !important; transition: none; pointer-events: none !important; }
+  .s3--on .s3-head { position: absolute; z-index: 1; left: 18px; right: 18px; top: 62px; }
+  .s3--on .s3-kicker { padding-left: 2px; color: rgba(27, 23, 20, 0.72); transition: opacity 0.3s ease; opacity: 0; }
+  .s3--on .is-on .s3-kicker { opacity: 1; }
+  .s3--on .s3-stop:first-child .s3-kicker { visibility: hidden; }
+  .s3--on .s3-title { margin-top: 4px !important; font-size: var(--fs); line-height: 0.86; letter-spacing: -0.045em; text-wrap: nowrap; white-space: nowrap; }
+  .s3--on .s3-stop .s3-line, .s3--on .s3-stop:first-child .s3-line:first-child { display: block; height: 0.86em; font-size: min((100vw - 38px) / var(--em), var(--fs)); }
+  .s3--on .s3-line > span { display: inline-block; opacity: 0; transform: translateY(46%) scale(0.94); transform-origin: 0 100%; transition: opacity 0.22s ease, transform 0.3s ease; }
+  .s3--on .is-on .s3-line > span { opacity: 1; transform: none; transition: opacity 0.3s ease calc(0.12s + var(--k) * 0.08s), transform 0.65s cubic-bezier(0.2, 1.3, 0.4, 1) calc(0.12s + var(--k) * 0.08s); }
+
+  .s3--on .s3-text, .s3--on .s3-end {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+    margin: 0 !important;
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    transition: opacity 0.3s ease, transform 0.45s ease;
+  }
+  .s3--on .is-on .s3-text, .s3--on .is-on .s3-end { opacity: 1; transform: translate(-50%, 0); transition-delay: 0.18s; }
+  .s3--on .s3-text { width: min(300px, 100vw - 104px); max-width: none; text-align: center; text-wrap: balance; font-size: 15px; line-height: 1.38; font-weight: 600; color: var(--ink); }
+  .s3--on .s3-end { flex-wrap: nowrap; justify-content: center; gap: 18px; width: max-content; }
+  .s3--on .is-on .s3-end { pointer-events: auto; }
+  .s3--on .s3-hint { display: none; }
+  .s3--on .s3-stop:first-child .s3-text::after { content: '↓'; display: inline-block; margin-left: 6px; font-weight: 800; animation: s3-nudge 1.4s ease-in-out infinite; }
+
+  .s3--on .s3-prop { width: min(31vw, 168px); scale: 1; bottom: calc(var(--her-b) + var(--her) * 0.565); }
+  .s3--on .s3-chat { width: min(34vw, 190px); }
+  .s3--on .s3-stop--right .s3-prop { right: 12px; }
+  .s3--on .s3-stop--left .s3-prop { left: 12px; }
+  body:has(.s3--on) .sample-tag { bottom: calc(50px + env(safe-area-inset-bottom, 0px)); transition: translate 0.4s ease; }
+  body:has(.s3[data-id='end']) .sample-tag { translate: 0 -62px; } /* clear of the link beside the last button */
+
+  /* the opening: the title rises and she springs up in front of it, from the first paint (no script needed) */
+  .s3--on .s3-her { animation: s3-enter 0.95s cubic-bezier(0.2, 1.35, 0.4, 1) backwards; transform-origin: 50% 90%; }
+  .s3--on .s3-halo { animation: s3-sun 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+  .s3--on .s3-stop:first-child .s3-line > span { animation: s3-rise 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) calc(0.05s + var(--k) * 0.1s) backwards; }
+}
+@keyframes s3-enter { from { transform: translateY(16%) scale(0.8); } to { transform: none; } }
+@keyframes s3-sun { from { transform: translateX(-50%) scale(0.5); } to { transform: translateX(-50%); } }
+@keyframes s3-rise { from { transform: translateY(60%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 340px) and (orientation: portrait) {
+  .s3--on .s3-stop .s3-text { width: calc(100vw - 92px); font-size: 12.5px; }
+  .s3--on .s3-prop, .s3--on .s3-chat { width: 118px; scale: 0.82; }
+  .s3--on .s3-ads { padding: 12px; gap: 6px 8px; }
+  .s3--on .s3-ads__horn { width: 36px; }
+  .s3--on .s3-ads__bars { gap: 4px; }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .s3--on .s3-end { gap: 12px; font-size: 14.5px; }
+  .s3--on .s3-end .s3-btn { padding: 0 20px; font-size: 15px; }
+}
+/* the smallest phones: one size down for the words at the bottom */
+@media (max-width: 899px) and (orientation: portrait) and (max-height: 700px) {
+  .s3 { --foot: calc(94px + env(safe-area-inset-bottom, 0px)); }
+  .s3--on .s3-text { font-size: 14px; }
+  .s3--on .s3-end .s3-btn { min-height: 44px; } /* clear of her feet */
+}
+
 /* less motion: stops still change, nothing slides, pops or loops */
 @media (prefers-reduced-motion: reduce) {
   .s3, .s3 * { transition: none !important; animation: none !important; }

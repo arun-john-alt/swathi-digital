@@ -9,14 +9,15 @@ export const swathi3d = {
   cta: 'Work with me',
   hint: 'Scroll',
   // `side`: where the little scene sits, and so which way she turns to look at it
+  // `lines`: the title as a phone shows it, each line filling the screen's width: [words, how wide they are at a size of 1]
   stops: [
-    { id: 'hello', kicker: 'Meet', title: 'Swathi', text: 'Scroll, and she will walk you through her week.', side: 'none' },
-    { id: 'web', kicker: 'She is', title: 'Building websites', text: 'Shops, studios, resorts. Designed, built and kept running.', side: 'right' },
-    { id: 'ads', kicker: 'She is', title: 'Running the ads', text: 'The right people see the business, and the spend stays watched.', side: 'left' },
-    { id: 'support', kicker: 'She is', title: 'Doing support', text: 'Something needs changing? Tell her. It gets done.', side: 'right' },
-    { id: 'social', kicker: 'She is', title: 'Handling social media', text: 'Posts planned, made and out on time.', side: 'left' },
-    { id: 'pnl', kicker: 'She is', title: 'Minding profit and loss', text: 'What came in, what went out, and what is left.', side: 'right' },
-    { id: 'end', kicker: '8 years · 100+ websites', title: 'Need her on your side?', text: '', side: 'none' },
+    { id: 'hello', kicker: 'Meet', title: 'Swathi', lines: [['Meet', 2.36], ['Swathi', 3.19]], text: 'Scroll, and she will walk you through her week.', side: 'none' },
+    { id: 'web', kicker: 'She is', title: 'Building websites', lines: [['Building', 3.72], ['websites', 4.14]], text: 'Shops, studios, resorts. Designed, built and kept running.', side: 'right' },
+    { id: 'ads', kicker: 'She is', title: 'Running the ads', lines: [['Running', 3.83], ['the ads', 3.34]], text: 'The right people see the business, and the spend stays watched.', side: 'left' },
+    { id: 'support', kicker: 'She is', title: 'Doing support', lines: [['Doing', 2.63], ['support', 3.65]], text: 'Something needs changing? Tell her. It gets done.', side: 'right' },
+    { id: 'social', kicker: 'She is', title: 'Handling social media', lines: [['Handling', 4.07], ['social media', 5.68]], text: 'Posts planned, made and out on time.', side: 'left' },
+    { id: 'pnl', kicker: 'She is', title: 'Minding profit and loss', lines: [['Minding', 3.75], ['profit and loss', 6.47]], text: 'What came in, what went out, and what is left.', side: 'right' },
+    { id: 'end', kicker: '8 years · 100+ websites', title: 'Need her on your side?', lines: [['Need her', 4.17], ['on your side?', 5.9]], text: '', side: 'none' },
   ],
   support: { ask: 'Can we change the banner?', reply: 'Done.' },
   other: 'See her other page',

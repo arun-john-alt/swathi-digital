@@ -488,7 +488,7 @@ export async function mountGirl(canvas, base, opts = {}) {
     if (!r.width || (r.width === w && r.height === h)) return;
     w = r.width;
     h = r.height;
-    renderer.setPixelRatio(opts.ratio || Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(opts.ratio || Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 1280 / w))); // on phones she is drawn large, so the sharpness is capped to keep her smooth
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

@@ -162,7 +162,9 @@ export default function Swathi3D({ base = '', contact }) {
   };
 
   return (
-    <div className="s3" ref={root} data-stop={idx} data-id={d.stops[idx].id}>
+    <div className="s3" ref={root} data-stop={idx} data-id={d.stops[idx].id} data-side={d.stops[idx].side} suppressHydrationWarning>
+      {/* the pinned layout from the very first paint, so she does not jump to another size when the script arrives */}
+      <script dangerouslySetInnerHTML={{ __html: "document.currentScript.parentElement.classList.add('s3--on')" }} />
       <header className="s3-top">
         <a className="s3-top__name" href="#top" onClick={(e) => { e.preventDefault(); goTo(0); }}>{d.name}</a>
         <a className="s3-btn s3-btn--small" {...ig}>{d.cta}</a>
@@ -182,8 +184,14 @@ export default function Swathi3D({ base = '', contact }) {
             return (
               <li key={s.id} className={`s3-stop s3-stop--${s.side}${i === idx ? ' is-on' : ''}`}>
                 <div className="s3-words">
-                  <p className="s3-kicker">{s.kicker}</p>
-                  <T className="s3-title">{s.title}</T>
+                  <div className="s3-head">
+                    <p className="s3-kicker">{s.kicker}</p>
+                    <T className="s3-title" aria-label={s.title}>
+                      {s.lines.map(([words, em], k) => (
+                        <span key={words} className="s3-line" style={{ '--em': em, '--k': k }}><span>{words}</span> </span>
+                      ))}
+                    </T>
+                  </div>
                   {s.text ? <p className="s3-text">{s.text}</p> : null}
                   {s.id === 'end' ? (
                     <p className="s3-end">

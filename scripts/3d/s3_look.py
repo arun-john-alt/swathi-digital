@@ -39,20 +39,26 @@ with sync_playwright() as pw:
             if p.evaluate("document.documentElement.scrollWidth > innerWidth + 1"):
                 problems.append(f"{name}: sideways scroll at stop {i}")
             # the words must not sit on top of her face: compare the words box with the head area of her square
-            r = p.evaluate("""() => { const a = document.querySelector('.s3-stop.is-on .s3-words').getBoundingClientRect(), h = document.querySelector('.s3-her').getBoundingClientRect();
+            poster = h > w  # phones held upright: the title stands behind her
+            r = p.evaluate("""() => { const a = document.querySelector('.s3-stop.is-on .s3-head').getBoundingClientRect(), h = document.querySelector('.s3-her').getBoundingClientRect();
                 return { wb: a.bottom, wl: a.left, wr: a.right, headTop: h.top + h.height * 0.12, headL: h.left + h.width * 0.27, headR: h.right - h.width * 0.27 }; }""")
-            if r["wb"] > r["headTop"] + 4 and r["wr"] > r["headL"] and r["wl"] < r["headR"]:
+            if poster:
+                c = p.evaluate("""() => { const L = [...document.querySelectorAll('.s3-stop.is-on .s3-line')].pop().getBoundingClientRect(), h = document.querySelector('.s3-her').getBoundingClientRect(); return (L.bottom - (h.top + h.height * 0.165)) / L.height; }""")
+                f = p.evaluate("() => { const e = document.querySelector('.s3-stop.is-on .s3-text, .s3-stop.is-on .s3-end').getBoundingClientRect(), h = document.querySelector('.s3-her').getBoundingClientRect(); return Math.round(h.top + h.height * 0.915 - e.top); }")
+                if f > 3: problems.append(f"{name}: the words at the bottom cover her feet by {f}px at stop {i}")
+                if c > 0.34: problems.append(f"{name}: her head covers {round(c * 100)}% of the title's last line at stop {i}")
+            elif r["wb"] > r["headTop"] + 4 and r["wr"] > r["headL"] and r["wl"] < r["headR"]:
                 problems.append(f"{name}: words overlap her head at stop {i} by {round(r['wb'] - r['headTop'])}px")
             # nothing may sit on anything else: the scene, the words, her face, the side tag, the dots, the hint
             over = p.evaluate("""() => {
                 const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return r.width && getComputedStyle(e).opacity !== '0' && getComputedStyle(e).display !== 'none' ? { n: e.className.toString().split(' ')[0], l: r.left, t: r.top, r: r.right, b: r.bottom } : null; };
                 const on = document.querySelector('.s3-stop.is-on'), h = document.querySelector('.s3-her').getBoundingClientRect();
                 const face = { n: 'face', l: h.left + h.width * 0.33, r: h.right - h.width * 0.33, t: h.top + h.height * 0.2, b: h.top + h.height * 0.5 };
-                const prop = box(on.querySelector('.s3-prop')), words = box(on.querySelector('.s3-words')), tag = box(document.querySelector('.sample-tag')), dots = box(document.querySelector('.s3-dots')), hint = box(document.querySelector('.s3-hint')), top = box(document.querySelector('.s3-top'));
+                const prop = box(on.querySelector('.s3-prop')), up = innerHeight > innerWidth, words = box(on.querySelector(up ? '.s3-text, .s3-end' : '.s3-words')), title = up ? box(on.querySelector('.s3-line:last-child > span')) : null, tag = box(document.querySelector('.sample-tag')), dots = box(document.querySelector('.s3-dots')), hint = box(document.querySelector('.s3-hint')), top = box(document.querySelector('.s3-top'));
                 const hit = (a, b, pad = 0) => a && b && a.l < b.r - pad && a.r > b.l + pad && a.t < b.b - pad && a.b > b.t + pad;
                 const out = [];
-                for (const [a, b] of [[prop, tag], [prop, words], [prop, face], [prop, dots], [prop, top], [tag, words], [tag, dots], [tag, face], [hint, words], [words, top], [words, dots]]) if (hit(a, b, 1)) out.push(a.n + ' on ' + b.n);
-                const cut = [...on.querySelectorAll('.s3-prop, .s3-prop svg, .s3-words')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); });
+                for (const [a, b] of [[prop, tag], [prop, words], [prop, face], [prop, dots], [prop, top], [tag, words], [tag, dots], [tag, face], [hint, words], [words, top], [words, dots], [prop, title], [title, top]]) if (hit(a, b, 1)) out.push(a.n + ' on ' + b.n);
+                const cut = [...on.querySelectorAll('.s3-prop, .s3-prop svg, .s3-words, .s3-line > span, .s3-text, .s3-end')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); });
                 if (cut.length) out.push('cut off at the edge: ' + cut[0].className.baseVal || cut[0].className);
                 return out; }""")
             for o in over:
