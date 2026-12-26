@@ -1,21 +1,26 @@
 /* "Swathi in 3D" (/samples/swathi-3d/). Component: components/samples/Swathi3D.jsx.
    Two states. Plain (no JavaScript): a still picture of her, then the stops stacked as ordinary sections.
    .s3--on (set by the script): the stage is pinned to the screen and only the current stop shows. */
+:root { color-scheme: only light; } /* her page keeps its own colours when a phone darkens websites by itself */
 .s3 {
+  --svh: 1vh; /* one hundredth of the screen with the address bar showing; older browsers only know vh */
+  --grow: 1; /* set by the script: how much taller she may be once the address bar has gone */
+  --tz: 1; /* set by the script: how much the phone's text setting enlarges words */
   --ink: #1b1714;
   --teal: #0f8a83;
   --pink: #d6337f;
   --bg: #f6f0e6;
   --halo: #ffe2b8;
-  --her: min(118vw, 56svh); /* her square may run past the screen edges: she only fills its middle half */
+  --her: min(118vw, var(--svh) * 56); /* her square may run past the screen edges: she only fills its middle half */
   --her-b: 34px;
   position: relative;
-  min-height: 100svh;
+  min-height: calc(var(--svh) * 100);
   background: var(--bg);
   color: var(--ink);
   font-family: 'Inter', system-ui, sans-serif;
   transition: background-color 0.7s ease;
 }
+@supports (height: 1svh) { .s3 { --svh: 1svh; } }
 .s3[data-id='web'] { --bg: #e3f3f0; --halo: #b9e6df; }
 .s3[data-id='ads'] { --bg: #fde8f0; --halo: #f9c3d9; }
 .s3[data-id='support'] { --bg: #ebeefb; --halo: #cdd5f7; }
@@ -157,8 +162,8 @@
 .s3-pnl__row--left { padding-top: 10px; border-top: 1px dashed rgba(27, 23, 20, 0.25); }
 
 /* ---------- pinned state ---------- */
-.s3--on .s3-stage { position: fixed; inset: 0; padding: 0; overflow: hidden; }
-.s3--on .s3-track { display: block; height: calc(var(--n) * 100svh); }
+.s3--on .s3-stage { position: fixed; inset: 0; padding: 0; overflow: hidden; background: var(--bg); transition: background-color 0.7s ease; }
+.s3--on .s3-track { display: block; height: calc(var(--n) * var(--svh) * 100); }
 .s3--on .s3-made { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 6px; font-size: 11px; pointer-events: none; opacity: 0; }
 .s3--on .s3-halo {
   display: block;
@@ -294,12 +299,12 @@
   .s3--on .s3-title { font-size: clamp(30px, 8.6vw, 38px); }
   .s3--on .s3-text { font-size: 14.5px; margin-top: 8px !important; }
   .s3--on .s3-words { top: 68px; }
-  .s3 { --her: min(116vw, 54svh); }
+  .s3 { --her: min(116vw, var(--svh) * 54); }
   .s3--on .s3-prop { scale: 0.86; }
 }
 /* very short phones */
 @media (max-height: 600px) {
-  .s3 { --her: min(112vw, 50svh); }
+  .s3 { --her: min(112vw, var(--svh) * 50); }
   .s3--on .s3-title { font-size: 28px; }
   .s3--on .s3-prop { scale: 0.74; }
 }
@@ -312,7 +317,7 @@
 
 /* ---------- laptops and up: words on one side of her, the scene on the other ---------- */
 @media (min-width: 900px) {
-  .s3 { --her: min(46vw, 78svh); --her-b: 5svh; }
+  .s3 { --her: min(46vw, var(--svh) * 78); --her-b: calc(var(--svh) * 5); }
   .s3--on .s3-words { right: auto; }
   .s3--on .s3-prop { scale: 1; }
   .s3--on .s3-phone { padding: 16px 9px 12px; border-radius: 22px; }
@@ -328,10 +333,10 @@
   .s3--on .s3-prop, .s3--on .s3-chat { width: clamp(200px, 19vw, 280px); }
   .s3--on .s3-phone { width: clamp(150px, 13vw, 190px); }
   .s3--on .s3-chat span { font-size: 16px; padding: 13px 17px; }
-  .s3--on .s3-prop { bottom: 46svh; }
+  .s3--on .s3-prop { bottom: calc(var(--svh) * 46); }
   .s3--on .s3-stop--right .s3-prop { right: 9vw; transform-origin: 50% 100%; }
   .s3--on .s3-stop--left .s3-prop { left: 9vw; transform-origin: 50% 100%; }
-  .s3--on .s3-hint { bottom: 1.6svh; }
+  .s3--on .s3-hint { bottom: calc(var(--svh) * 1.6); }
   .s3--on .s3-dots { left: auto; right: 18px; bottom: 50%; flex-direction: column; transform: translateY(50%); }
   .s3--on .s3-ads__horn { width: 84px; }
   .s3--on .s3-ads__bars { height: 92px; }
@@ -341,7 +346,7 @@
    The upright arrangement needs height that is not there, so she stands in the middle with the words on one side
    and the scene on the other, as on a laptop, with everything smaller. */
 @media (orientation: landscape) and (max-height: 540px) and (min-width: 540px) {
-  .s3 { --her: min(44vw, 96svh); --her-b: 0px; }
+  .s3 { --her: min(44vw, var(--svh) * 96); --her-b: 0px; }
   .s3-top { padding: 6px 16px; }
   .s3--on .s3-words { top: 54%; left: 20px; right: auto; width: 31vw; transform: translateY(calc(-50% + 18px)); }
   .s3--on .s3-stop.is-on .s3-words { transform: translateY(-50%); }
@@ -369,9 +374,9 @@
    The small words and the buttons are at the bottom, near the thumb. */
 @media (max-width: 899px) and (orientation: portrait) {
   .s3 {
-    --fs: min(24vw, 11.5svh); /* the largest a line of the title may be */
+    --fs: min(24vw, var(--svh) * 11.5); /* the largest a line of the title may be */
     --foot: calc(102px + env(safe-area-inset-bottom, 0px));
-    --her: calc((100svh - 74px - var(--foot) - var(--fs) * 1.72) * 1.35); /* she fills 74% of her square */
+    --her: calc((var(--svh) * 100 - 74px - var(--foot) - var(--fs) * 1.72) * 1.35); /* she fills 74% of her square */
     --her-b: calc(var(--foot) - var(--her) * 0.085);
     --slide: 0px;
     --bg: #ffd9a0; --halo: #fff0d4;
@@ -381,20 +386,20 @@
   .s3[data-id='support'] { --bg: #b9c4f6; --halo: #e4e8fd; }
   .s3[data-id='social'] { --bg: #ffc872; --halo: #ffebc7; }
   .s3[data-id='pnl'] { --bg: #aee0a0; --halo: #e0f5d9; }
-  .s3[data-side='right'] { --slide: calc(var(--her) * -0.1); }
-  .s3[data-side='left'] { --slide: calc(var(--her) * 0.1); }
+  .s3[data-side='right'] { --slide: calc(var(--her) * var(--grow) * -0.1); }
+  .s3[data-side='left'] { --slide: calc(var(--her) * var(--grow) * 0.1); }
 
-  .s3--on .s3-her, .s3--on .s3-halo { transition: translate 0.9s cubic-bezier(0.3, 1.25, 0.5, 1), background-color 0.7s ease; }
-  .s3--on .s3-her { translate: var(--slide) 0; }
-  .s3--on .s3-halo { width: min(112vw, 62svh); bottom: calc(var(--her-b) + var(--her) * 0.24); translate: calc(var(--slide) * -0.35) 0; }
+  .s3--on .s3-her, .s3--on .s3-halo { transition: translate 0.9s cubic-bezier(0.3, 1.25, 0.5, 1), scale 0.5s ease, bottom 0.5s ease, background-color 0.7s ease; }
+  .s3--on .s3-her { translate: var(--slide) 0; scale: var(--grow); }
+  .s3--on .s3-halo { width: min(112vw, var(--svh) * 62); bottom: calc(var(--foot) + var(--her) * var(--grow) * 0.155); translate: calc(var(--slide) * -0.35) 0; }
 
   .s3--on .s3-words { inset: 0; z-index: auto; opacity: 1; transform: none !important; transition: none; pointer-events: none !important; }
   .s3--on .s3-head { position: absolute; z-index: 1; left: 18px; right: 18px; top: 62px; }
   .s3--on .s3-kicker { padding-left: 2px; color: rgba(27, 23, 20, 0.72); transition: opacity 0.3s ease; opacity: 0; }
   .s3--on .is-on .s3-kicker { opacity: 1; }
   .s3--on .s3-stop:first-child .s3-kicker { visibility: hidden; }
-  .s3--on .s3-title { margin-top: 4px !important; font-size: var(--fs); line-height: 0.86; letter-spacing: -0.045em; text-wrap: nowrap; white-space: nowrap; }
-  .s3--on .s3-stop .s3-line, .s3--on .s3-stop:first-child .s3-line:first-child { display: block; height: 0.86em; font-size: min((100vw - 38px) / var(--em), var(--fs)); }
+  .s3--on .s3-title { margin-top: 4px !important; font-size: calc(var(--fs) / var(--tz)); line-height: 0.86; letter-spacing: -0.045em; text-wrap: nowrap; white-space: nowrap; }
+  .s3--on .s3-stop .s3-line, .s3--on .s3-stop:first-child .s3-line:first-child { display: block; height: 0.86em; font-size: calc(min((100vw - 38px) / var(--em), var(--fs)) / var(--tz)); }
   .s3--on .s3-line > span { display: inline-block; opacity: 0; transform: translateY(46%) scale(0.94); transform-origin: 0 100%; transition: opacity 0.22s ease, transform 0.3s ease; }
   .s3--on .is-on .s3-line > span { opacity: 1; transform: none; transition: opacity 0.3s ease calc(0.12s + var(--k) * 0.08s), transform 0.65s cubic-bezier(0.2, 1.3, 0.4, 1) calc(0.12s + var(--k) * 0.08s); }
 
@@ -409,13 +414,13 @@
     transition: opacity 0.3s ease, transform 0.45s ease;
   }
   .s3--on .is-on .s3-text, .s3--on .is-on .s3-end { opacity: 1; transform: translate(-50%, 0); transition-delay: 0.18s; }
-  .s3--on .s3-text { width: min(300px, 100vw - 104px); max-width: none; text-align: center; text-wrap: balance; font-size: 15px; line-height: 1.38; font-weight: 600; color: var(--ink); }
+  .s3--on .s3-text { width: min(300px, 100vw - 104px); max-width: none; text-align: center; text-wrap: balance; font-size: calc(15px * min(1, 1.08 / var(--tz))); line-height: 1.38; font-weight: 600; color: var(--ink); }
   .s3--on .s3-end { flex-wrap: nowrap; justify-content: center; gap: 18px; width: max-content; }
   .s3--on .is-on .s3-end { pointer-events: auto; }
   .s3--on .s3-hint { display: none; }
   .s3--on .s3-stop:first-child .s3-text::after { content: '↓'; display: inline-block; margin-left: 6px; font-weight: 800; animation: s3-nudge 1.4s ease-in-out infinite; }
 
-  .s3--on .s3-prop { width: min(31vw, 168px); scale: 1; bottom: calc(var(--her-b) + var(--her) * 0.565); }
+  .s3--on .s3-prop { width: min(31vw, 168px); scale: 1; bottom: calc(var(--foot) + var(--her) * var(--grow) * 0.48); }
   .s3--on .s3-chat { width: min(34vw, 190px); }
   .s3--on .s3-stop--right .s3-prop { right: 12px; }
   .s3--on .s3-stop--left .s3-prop { left: 12px; }
@@ -423,7 +428,7 @@
   body:has(.s3[data-id='end']) .sample-tag { translate: 0 -62px; } /* clear of the link beside the last button */
 
   /* the opening: the title rises and she springs up in front of it, from the first paint (no script needed) */
-  .s3--on .s3-her { animation: s3-enter 0.95s cubic-bezier(0.2, 1.35, 0.4, 1) backwards; transform-origin: 50% 90%; }
+  .s3--on .s3-her { animation: s3-enter 0.95s cubic-bezier(0.2, 1.35, 0.4, 1) backwards; transform-origin: 50% 91.5%; } /* her soles: they stay put when she grows */
   .s3--on .s3-halo { animation: s3-sun 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
   .s3--on .s3-stop:first-child .s3-line > span { animation: s3-rise 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) calc(0.05s + var(--k) * 0.1s) backwards; }
 }
@@ -441,10 +446,16 @@
   .s3--on .s3-end { gap: 12px; font-size: 14.5px; }
   .s3--on .s3-end .s3-btn { padding: 0 20px; font-size: 15px; }
 }
+/* browsers from before 2022 cannot use `translate` by itself: she steps aside with a margin instead */
+@supports not (translate: 0 0) {
+  @media (max-width: 899px) and (orientation: portrait) {
+    .s3--on .s3-her { margin-left: calc(var(--her) / -2 + var(--slide)); }
+  }
+}
 /* the smallest phones: one size down for the words at the bottom */
 @media (max-width: 899px) and (orientation: portrait) and (max-height: 700px) {
   .s3 { --foot: calc(94px + env(safe-area-inset-bottom, 0px)); }
-  .s3--on .s3-text { font-size: 14px; }
+  .s3--on .s3-text { font-size: calc(14px * min(1, 1.08 / var(--tz))); }
   .s3--on .s3-end .s3-btn { min-height: 44px; } /* clear of her feet */
 }
 

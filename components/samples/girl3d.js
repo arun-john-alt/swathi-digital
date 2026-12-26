@@ -299,6 +299,9 @@ float noise(vec2 p) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 }
+// Never pow() of something that can be below zero: phone graphics chips answer with rubbish (a grey patch on her face,
+// 26 Dec 2026), while a computer hides the mistake.
+float sq(float a) { return a * a; }
 void main() {
   vec3 n = normalize(vN);
   if (!gl_FrontFacing) n = -n;
@@ -312,9 +315,9 @@ void main() {
     // her smile and brows: the drawing is read a little to the side of where it lies, so the lines themselves move
     vec2 at = vec2(vUv.x * 1480.0 - 441.0, 2034.0 - vUv.y * 1448.0) / 2066.0, by = vec2(0.0); // where on the drawing this point is
     vec2 m2 = vec2(at.x / 0.062, (at.y - 0.650) / 0.022);
-    float mouth = exp(-pow(dot(m2, m2), 2.0)) * uMood.x;
+    float mouth = exp(-min(sq(dot(m2, m2)), 40.0)) * uMood.x;
     by += mouth * vec2(-0.17 * at.x, 0.0012 - 3.2 * at.x * at.x);
-    float brow = exp(-pow((abs(at.x) - 0.088) / 0.062, 6.0)) * smoothstep(0.772, 0.784, at.y) * (1.0 - smoothstep(0.815, 0.832, at.y));
+    float brow = exp(-min(sq(sq((abs(at.x) - 0.088) / 0.062)) * sq((abs(at.x) - 0.088) / 0.062), 40.0)) * smoothstep(0.772, 0.784, at.y) * (1.0 - smoothstep(0.815, 0.832, at.y));
     by.y -= brow * 0.0045 * uMood.y;
     col = mix(vCol, texture2D(map, vUv + by * vec2(2066.0 / 1480.0, -2066.0 / 1448.0)).rgb, vFx.w);
     if (vRestN.z > 0.15) {
@@ -327,7 +330,7 @@ void main() {
         float row = float(i);
         vec4 plate = tile(0.0, row, q);
         vec4 more = tile(2.0, row, q);
-        float lidAt = more.g + 1.5 * uBlink * pow(q.x - eyeIris[i].x, 2.0); // closed, her lashes make a soft smile-shaped curve
+        float lidAt = more.g + 1.5 * uBlink * sq(q.x - eyeIris[i].x); // closed, her lashes make a soft smile-shaped curve
         // the point of the eyeball this pixel shows (the ball sits behind the face, centred on the painted iris)
         vec2 d = (q - eyeIris[i].xy) / (eyeIris[i].z * BALL);
         d.y = -d.y;
@@ -484,10 +487,11 @@ export async function mountGirl(canvas, base, opts = {}) {
   let h = 0;
 
   function fit() {
-    const r = canvas.getBoundingClientRect();
-    if (!r.width || (r.width === w && r.height === h)) return;
-    w = r.width;
-    h = r.height;
+    const cw = canvas.clientWidth; // as laid out: the page may scale her up a little when the address bar slides away
+    const ch = canvas.clientHeight;
+    if (!cw || (cw === w && ch === h)) return;
+    w = cw;
+    h = ch;
     renderer.setPixelRatio(opts.ratio || Math.min(window.devicePixelRatio || 1, 2, Math.max(1, 1280 / w))); // on phones she is drawn large, so the sharpness is capped to keep her smooth
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -546,6 +550,18 @@ export async function mountGirl(canvas, base, opts = {}) {
   }
   const onVis = () => (document.hidden ? stop() : start());
   document.addEventListener('visibilitychange', onVis);
+  // a phone short of memory can take the 3D away: the page then shows the still picture until it is given back
+  const onLost = (e) => {
+    e.preventDefault();
+    stop();
+    if (opts.onLost) opts.onLost(true);
+  };
+  const onBack = () => {
+    start();
+    if (opts.onLost) opts.onLost(false);
+  };
+  canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onBack);
   const ro = new ResizeObserver(fit);
   ro.observe(canvas);
   fit();
@@ -601,6 +617,8 @@ export async function mountGirl(canvas, base, opts = {}) {
     dispose() {
       stop();
       ro.disconnect();
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onBack);
       document.removeEventListener('visibilitychange', onVis);
       atlas.dispose();
       material.dispose();

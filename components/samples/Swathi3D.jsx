@@ -103,6 +103,48 @@ export default function Swathi3D({ base = '', contact }) {
     };
   }, [n]);
 
+  // Two things only the phone itself knows. --grow: once the address bar slides away the screen is taller than the layout
+  // was made for, so she grows into the new room (scaled, which costs the phone nothing). --tz: how much the phone's own
+  // text setting enlarges words, so a title that must fit the width still does.
+  useEffect(() => {
+    const el = root.current;
+    const stage = el.querySelector('.s3-stage');
+    const her = el.querySelector('.s3-her');
+    const track = el.querySelector('.s3-track');
+    let on = true;
+    const measure = () => {
+      if (!on) return;
+      const small = track.offsetHeight / n; // the height with the address bar showing
+      const size = her.offsetWidth;
+      const extra = Math.max(0, stage.clientHeight - small);
+      el.style.setProperty('--grow', size ? (1 + Math.min(0.5, (extra * 1.35) / size)).toFixed(4) : '1');
+      const face = '800 20px "Bricolage Grotesque"';
+      if (!document.fonts || !document.fonts.check(face)) return; // the stand-in letters are wider: wait for the real ones
+      const line = el.querySelector('.s3-line > span');
+      const probe = [...el.querySelectorAll('.s3-line > span')].find((s) => s.offsetWidth) || line;
+      const em = parseFloat(getComputedStyle(probe.parentElement).getPropertyValue('--em'));
+      const now = parseFloat(el.style.getPropertyValue('--tz')) || 1;
+      const meant = Math.min((window.innerWidth - 38) / em, Math.min(window.innerWidth * 0.24, small * 0.115)) / now;
+      const big = probe.offsetWidth / (em * meant);
+      if (window.matchMedia('(max-width: 899px) and (orientation: portrait)').matches && big < 3) el.style.setProperty('--tz', big > 1.04 ? big.toFixed(3) : '1');
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(stage);
+    if (document.fonts) document.fonts.load('800 20px "Bricolage Grotesque"').then(measure, () => {});
+    return () => {
+      on = false;
+      ro.disconnect();
+    };
+  }, [n]);
+
+  // the strip a phone can show above or below the page while it is pulled takes the page's colour
+  useEffect(() => {
+    const colour = getComputedStyle(root.current).getPropertyValue('--bg');
+    const both = [document.documentElement, document.body];
+    both.forEach((e) => { e.style.backgroundColor = colour; });
+    return () => both.forEach((e) => { e.style.backgroundColor = ''; });
+  }, [idx]);
+
   // the 3D character, after first paint
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -122,7 +164,7 @@ export default function Swathi3D({ base = '', contact }) {
         const glb = fetch(`${dir}/${MODEL}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('no model'))));
         glb.catch(() => {});
         const { mountGirl } = await import('./girl3d');
-        const g = await mountGirl(canvas.current, dir, { glb });
+        const g = await mountGirl(canvas.current, dir, { glb, onLost: (gone) => el.classList.toggle('s3--3d', !gone) });
         if (dead) return g.dispose();
         girl.current = g;
         const side = d.stops[Number(el.dataset.stop) || 0].side;
