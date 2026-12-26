@@ -47,10 +47,10 @@ html.opened #cover{opacity:0;visibility:hidden;pointer-events:none}
 #cover.ready .frame picture{opacity:1;transform:none}
 .frame video{opacity:0}
 .frame video.on{opacity:1}
-.fire{position:absolute;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,96,.62),rgba(255,150,50,.2) 38%,rgba(255,140,40,0) 68%);opacity:0;pointer-events:none}
+.fire{position:absolute;width:18%;aspect-ratio:1;margin:-9% 0 0 -9%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,96,.62),rgba(255,150,50,.2) 38%,rgba(255,140,40,0) 68%);opacity:0;pointer-events:none}
 #cover.ready .fire{animation:fire 1.7s ease-in-out .9s infinite alternate}
-.fire.l{left:37.6%;top:85.3%}.fire.r{left:62.4%;top:85.3%;animation-duration:2.1s!important}
-@media (min-aspect-ratio:5/8){.fire{width:8%;margin:-4% 0 0 -4%}.fire.l{left:46.2%;top:87.7%}.fire.r{left:53.8%;top:87.7%}}
+.fire.l{left:39.9%;top:86.4%}.fire.r{left:60.5%;top:86.4%;animation-duration:2.1s!important}
+@media (min-aspect-ratio:5/8){.fire{width:7%;margin:-3.5% 0 0 -3.5%}.fire.l{left:46.35%;top:88.8%}.fire.r{left:53.6%;top:88.8%}}
 @keyframes fire{0%{opacity:.5}40%{opacity:.85}65%{opacity:.6}100%{opacity:1}}
 html.opening #cover .fire{animation:none;opacity:0;transition:opacity .3s}
 /* if the film cannot play, the picture itself walks up to the doors */
@@ -83,7 +83,9 @@ html.zoom .veil{opacity:1;transition:opacity .9s ease 1.3s}
 /* short phones and upright tablets: show a little less ground, so the names keep clear sky */
 @media (max-aspect-ratio:5/8) and (min-aspect-ratio:53/100){.frame{width:max(107vw,calc(107vh*608/1080));top:52.6%}}
 @media (max-height:700px) and (max-aspect-ratio:5/8){.ctext{padding-top:12px}.ctop{font-size:13px}.cnames{margin-top:2px}.cnames .ta{font-size:clamp(28px,8.4vw,34px)}.cen{margin-top:0;font-size:18px}.cdate{margin-top:0;font-size:14px;letter-spacing:.1em}}
-@media (min-width:700px) and (max-aspect-ratio:1/1){.ctop{font-size:20px}.cnames .ta{font-size:62px}.cen{font-size:32px}.cdate{font-size:23px}}
+/* squarish screens: the names fit in the sky above the gold pots; wide screens: they stand in the open sky beside the tower */
+@media (min-aspect-ratio:5/8) and (max-aspect-ratio:5/4){.ctext{padding-top:1.7vh}.ctop{font-size:max(12px,1.6vh)}.cnames{margin-top:.5vh}.cnames .ta{font-size:4.5vh}.cen{margin-top:.2vh;font-size:2.4vh;line-height:1.35}.cdate{margin-top:.2vh;font-size:max(12px,1.7vh);line-height:1.35}}
+@media (min-aspect-ratio:5/4){.ctext{--n:min(calc((50vw - 20vh)*.093),9.5vh);right:auto;width:calc(50vw - 20vh);padding:19vh 0 0}.ctop{font-size:max(13px,calc(var(--n)*.36))}.cnames .ta{font-size:var(--n)}.cen{font-size:max(17px,calc(var(--n)*.52));margin-top:1vh}.cdate{font-size:max(13px,calc(var(--n)*.36));letter-spacing:.12em;margin-top:1vh}#cover::before{height:76%;right:auto;width:52vw;background:radial-gradient(62% 56% at 42% 44%,rgba(22,44,80,.58),rgba(22,44,80,.3) 55%,rgba(22,44,80,0) 100%)}}
 .btn,#open-invite{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:6px 26px;border-radius:99px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:16px;color:var(--deep);background:linear-gradient(#f7dc8c,#d29a32);box-shadow:0 2px 0 #8a5a12,0 8px 20px rgba(0,0,0,.35);position:relative;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .btn:active,#open-invite:active{transform:scale(.96)}
 #open-invite::after{content:"";position:absolute;inset:-5px;border-radius:99px;border:2px solid var(--gold2);opacity:0;animation:ping 2.2s ease-out infinite}
@@ -405,7 +407,7 @@ textarea{min-height:92px;resize:vertical}
 <!-- ======================== COVER ======================== -->
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
  <div class="pan"><div class="frame">
-  <picture><source media="(min-aspect-ratio:5/8)" srcset="cover-wide.webp"><img id="coverimg" src="cover.webp" alt="A temple gateway in early sunlight, six painted storeys over a carved stone base with tall wooden doors" decoding="async"></picture>
+  <picture><source media="(min-aspect-ratio:5/8)" srcset="cover-wide.webp"><img id="coverimg" src="cover.webp" alt="A temple gateway in early sunlight, nine painted storeys crowded with carved gods, dancers and animals, over a stone base with tall wooden doors" decoding="async"></picture>
   <video id="walk" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   <i class="fire l" aria-hidden="true"></i><i class="fire r" aria-hidden="true"></i>
  </div></div>
@@ -432,7 +434,7 @@ textarea{min-height:92px;resize:vertical}
 <!-- HERO -->
 <header class="sec hero" id="hero">
  <div class="hstage">
- <div class="hall" aria-hidden="true"><img id="hallimg" src="hall.webp" alt="" width="1012" height="1800" decoding="async"></div>
+ <div class="hall" aria-hidden="true"><img id="hallimg" src="hall.webp" alt="" width="1216" height="2160" decoding="async"></div>
  <img class="htho" src="thoranam.webp" alt="" width="1100" height="329" decoding="async">
  <div class="htop">
   <p class="kick ta rise" lang="ta" style="--i:0">திருமண அழைப்பிதழ்</p>
