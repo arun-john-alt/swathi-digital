@@ -74,6 +74,10 @@ export default function Swathi3D({ base = '', contact }) {
   const n = d.stops.length;
   const ig = { href: contact.href, target: '_blank', rel: 'noopener' };
 
+  // The scroll distance of one stop: a screen with the address bar showing. Taken from the track, not from the window,
+  // so a stop begins at the same place whether the bar is there or not.
+  const step = () => Math.max(1, root.current.querySelector('.s3-track').offsetHeight / n);
+
   // pin the stage and follow the scroll
   useEffect(() => {
     const el = root.current;
@@ -84,8 +88,7 @@ export default function Swathi3D({ base = '', contact }) {
       raf = 0;
       const vh = window.innerHeight || 1;
       const y = window.scrollY;
-      const span = Math.max(1, document.documentElement.scrollHeight - vh) / (n - 1);
-      setIdx(Math.max(0, Math.min(n - 1, Math.round(y / span))));
+      setIdx(Math.max(0, Math.min(n - 1, Math.round(y / step()))));
       if (girl.current) girl.current.walk((y - lastY) / vh);
       lastY = y;
     };
@@ -103,21 +106,15 @@ export default function Swathi3D({ base = '', contact }) {
     };
   }, [n]);
 
-  // Two things only the phone itself knows. --grow: once the address bar slides away the screen is taller than the layout
-  // was made for, so she grows into the new room (scaled, which costs the phone nothing). --tz: how much the phone's own
-  // text setting enlarges words, so a title that must fit the width still does.
+  // --tz: how much the phone's own text setting enlarges words, so a title that must fit the width still does.
   useEffect(() => {
     const el = root.current;
     const stage = el.querySelector('.s3-stage');
-    const her = el.querySelector('.s3-her');
     const track = el.querySelector('.s3-track');
     let on = true;
     const measure = () => {
       if (!on) return;
       const small = track.offsetHeight / n; // the height with the address bar showing
-      const size = her.offsetWidth;
-      const extra = Math.max(0, stage.clientHeight - small);
-      el.style.setProperty('--grow', size ? (1 + Math.min(0.5, (extra * 1.35) / size)).toFixed(4) : '1');
       const face = '800 20px "Bricolage Grotesque"';
       if (!document.fonts || !document.fonts.check(face)) return; // the stand-in letters are wider: wait for the real ones
       const line = el.querySelector('.s3-line > span');
@@ -197,10 +194,8 @@ export default function Swathi3D({ base = '', contact }) {
   }, [idx]);
 
   const goTo = (i) => {
-    const vh = window.innerHeight;
-    const span = Math.max(1, document.documentElement.scrollHeight - vh) / (n - 1);
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: i * span, behavior: calm ? 'auto' : 'smooth' });
+    window.scrollTo({ top: i * step(), behavior: calm ? 'auto' : 'smooth' });
   };
 
   return (

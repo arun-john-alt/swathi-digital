@@ -487,7 +487,7 @@ export async function mountGirl(canvas, base, opts = {}) {
   let h = 0;
 
   function fit() {
-    const cw = canvas.clientWidth; // as laid out: the page may scale her up a little when the address bar slides away
+    const cw = canvas.clientWidth; // as laid out, without the opening's scaling
     const ch = canvas.clientHeight;
     if (!cw || (cw === w && ch === h)) return;
     w = cw;
