@@ -808,7 +808,7 @@ function open(){
  film.addEventListener('ended',finish);film.addEventListener('error',plainB);
  /* the line dried up halfway: do not leave the guest on a frozen picture, go in */
  var stall=0,stops=0;film.addEventListener('waiting',function(){if(!playing||ended)return;if(++stops>3)return finish();var at=film.currentTime;clearTimeout(stall);stall=setTimeout(function(){if(film.currentTime-at<.05)finish();},1200);});
- setTimeout(plainB,film.readyState>=3?1600:2600);setTimeout(function(){if(playing)finish();},14000);
+ setTimeout(plainB,film.readyState>=3?1600:2600);setTimeout(function(){if(playing)finish();},34000);
  $('#skip').addEventListener('click',function(e){e.stopPropagation();finish();});
  var p=film.play();if(p&&p.catch)p.catch(plainB);
 }
