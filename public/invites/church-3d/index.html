@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<title>Rose Maria &amp; Jerin | Sample wedding invitation, Thrissur</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rose Maria &amp; Jerin | Sample wedding invitation, Thrissur">
+<meta property="og:description" content="Sample wedding invitation: the church doors open and you walk up the aisle to the altar. Rose Maria and Jerin, Thrissur, 8 May 2027.">
+<meta property="og:image" content="https://theextrahands.github.io/invites/thumbs/church-3d.jpg">
+<meta property="og:url" content="https://theextrahands.github.io/invites/church-3d/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7fa3c4">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="cover.webp" media="(max-aspect-ratio:5/8)">
+<link rel="preload" as="image" href="cover-wide.webp" media="(min-aspect-ratio:5/8)">
+<meta name="description" content="Sample wedding invitation: the church doors open and you walk up the aisle to the altar. Rose Maria and Jerin, Thrissur, 8 May 2027.">
+<link href="fonts/fonts.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="fonts/fonts.css" rel="stylesheet"></noscript>
+<style>
+:root{--stone:#f5eee2;--stone2:#eadfcd;--white:#fffaf1;--wine:#5c0f1a;--wine2:#3d0810;--ink:#33201c;--soft:#6d594e;--gold:#b98a3a;--gold2:#e2bf78;--granite:#a85f58;
+ --head:'Marcellus','Palatino Linotype',Georgia,serif;--text:'Switzer','Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+ --vh:1vh;--fw:max(103vw,calc(var(--vh)*57.985));--fh:calc(var(--fw)*1.7763)}
+@supports(height:1svh){:root{--vh:1svh}}
+@media (min-aspect-ratio:5/8){:root{--fw:max(102vw,calc(var(--vh)*181.333));--fh:calc(var(--fw)*.5625)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--stone)}
+body{font:400 17px/1.6 var(--text);color:var(--ink);background:var(--stone);position:relative;overflow-x:clip}
+html.js:not(.opened),html.js:not(.opened) body{overflow:hidden;height:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block}
+:focus-visible{outline:3px solid var(--granite);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.12}
+
+#sample-tag{position:fixed;z-index:80;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:600 12px/1 var(--text);color:var(--wine);background:rgba(255,250,241,.93);border:1px solid rgba(185,138,58,.6);padding:6px 12px;border-radius:4px;pointer-events:none;white-space:nowrap}
+
+/* ---------- COVER: the church. Picture, film and words share one box, so nothing shifts when the film starts
+   and the words keep their place between the spires on every screen ---------- */
+#cover{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;touch-action:none;overscroll-behavior:none;cursor:pointer;background:linear-gradient(#6f97bd 0,#a9bccd 60%,#cdbfae 80%,#8a7565);transition:opacity .9s ease,visibility 0s linear .9s}
+.js #cover{display:block}
+html.opened #cover{opacity:0;visibility:hidden;pointer-events:none}
+.pan{position:absolute;inset:0;will-change:transform}
+.frame{position:absolute;left:50%;top:50%;width:var(--fw);height:var(--fh);transform:translate(-50%,-50%)}
+/* a phone on its side: keep the crosses, lose the ground */
+@media (min-aspect-ratio:16/9){.frame{top:0;transform:translate(-50%,0)}}
+.frame img,.frame video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill}
+#cover picture{position:absolute;inset:0;opacity:0;transform:scale(1.06);transform-origin:50% 76%;transition:opacity .9s ease,transform 3.2s cubic-bezier(.16,.8,.3,1)}
+#cover.ready picture{opacity:1;transform:none}
+.frame video{opacity:0}
+.frame video.on{opacity:1}
+/* if the film cannot play, the picture itself walks up to the doors */
+html.zoom #cover picture{transform:scale(8);transition:transform 2.2s cubic-bezier(.7,0,.5,1)}
+@media (min-aspect-ratio:5/8){#cover picture{transform-origin:50% 86%}}
+/* morning light behind the words */
+.sky{position:absolute;inset:0 0 52%;background:radial-gradient(46% 62% at 50% 48%,rgba(255,247,232,.5),rgba(255,247,232,.32) 52%,rgba(255,247,232,0) 100%),linear-gradient(rgba(255,247,232,.32),rgba(255,247,232,.06) 70%,rgba(255,247,232,0));transition:opacity .5s;pointer-events:none;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+html.opening .sky{opacity:0}
+.ctext{position:absolute;inset:0;color:var(--wine2);text-align:center;transition:opacity .45s;pointer-events:none}
+.ctext>*{position:absolute;left:0;right:0;opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1.1s var(--ease)}
+#cover.ready .ctext>*{opacity:1;transform:none}
+#cover.ready .ctext>:nth-child(2){transition-delay:.25s}
+#cover.ready .ctext>:nth-child(3){transition-delay:.55s}
+.ctop{top:7.2%;font:600 max(14px,calc(var(--fh)*.0185))/1.3 var(--text)}
+.cnames{top:15.6%;font:400 calc(var(--fh)*.0475)/1.06 var(--head)}
+.cnames span{display:block;white-space:nowrap}
+.cnames .amp{font-size:.68em;line-height:1.05}
+.cdate{top:29.9%;font:600 max(13px,calc(var(--fh)*.0175))/1.35 var(--text)}
+.cdate span{display:block}
+.cbot{position:absolute;z-index:4;left:0;right:0;bottom:max(40px,calc(env(safe-area-inset-bottom) + 34px));display:flex;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity .9s ease 1.1s,transform .9s ease 1.1s}
+#cover.ready .cbot{opacity:1;transform:none}
+html.opening .ctext,html.opening #cover .cbot{opacity:0;transition:opacity .4s}
+.veil{position:absolute;z-index:6;inset:0;pointer-events:none;opacity:0;background:#fff3da}
+html.zoom .veil{opacity:1;transition:opacity .9s ease 1.3s}
+#skip{position:absolute;z-index:7;right:max(12px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 36px);min-width:64px;min-height:46px;padding:4px 18px;border-radius:4px;border:1px solid var(--gold);background:rgba(255,250,241,.92);color:var(--wine);font:600 16px/1.2 var(--text);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+html.skippable:not(.opened) #skip{opacity:1;visibility:visible;transition:opacity .4s}
+#skip:active{transform:scale(.96)}
+/* tablets: the church fills the width, so the words stay between the spires */
+@media (min-aspect-ratio:5/8){.ctop{top:2.4%;font-size:max(14px,calc(var(--fh)*.0175))}.cnames{top:9%;font-size:calc(var(--fh)*.063)}.cdate{top:28%;font-size:max(14px,calc(var(--fh)*.0185))}.sky{inset:0 0 50%;background:radial-gradient(24% 66% at 50% 44%,rgba(255,247,232,.5),rgba(255,247,232,.32) 50%,rgba(255,247,232,0) 100%)}}
+/* wide screens: one name in the open sky on each side of the church */
+@media (min-aspect-ratio:4/3){
+ .ctext{--side:calc(50vw - var(--fw)*.182);--n:min(calc(var(--side)*.168),calc(var(--fh)*.115))}
+ .ctop{top:9%;font-size:max(13px,calc(var(--fh)*.021))}
+ .ctop span{display:block}
+ .cnames{top:0;bottom:0;font-size:var(--n)}
+ .cnames span{position:absolute;top:18.5%;line-height:1;width:var(--side);text-align:center}
+ .cnames .a{right:68.2%}.cnames .b{left:68.2%}
+ .cnames .amp{left:0;right:0;width:auto;top:19.5%;font-size:min(calc(var(--n)*1.1),calc(var(--fh)*.085))}
+ .cdate{top:30%;font-size:max(13px,calc(var(--fh)*.021))}
+ .sky{inset:0 0 40%;background:linear-gradient(rgba(255,247,232,.32),rgba(255,247,232,.28) 60%,rgba(255,247,232,0)),radial-gradient(12% 50% at 50% 40%,rgba(255,247,232,.32),rgba(255,247,232,0) 100%)}
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border-radius:4px;border:1px solid var(--wine2);background:var(--wine);color:#fff6e8;font:600 17px/1.2 var(--text);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s;box-shadow:0 6px 18px rgba(61,8,16,.22)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:#741725}}
+.btn.pale{background:var(--white);color:var(--wine);border-color:var(--gold)}
+@media (hover:hover){.btn.pale:hover{background:#fff}}
+#open-invite{background:var(--white);color:var(--wine);border-color:var(--gold);box-shadow:0 8px 26px rgba(40,10,8,.4)}
+
+/* wide screens: the button sits low so the open door shows, and the sample tag moves to the corner */
+@media (min-aspect-ratio:4/3){.cbot{bottom:max(12px,env(safe-area-inset-bottom))}#sample-tag{left:12px;transform:none}#skip{bottom:max(12px,env(safe-area-inset-bottom))}}
+
+/* loops only run where they can be seen */
+html.away *,html.js:not(.opened) main *,html.js:not(.opened) .glow i,.sec.off *{animation-play-state:paused!important}
+
+/* ---------- PAGE: light stone, laid in blocks, with window light drifting over it ---------- */
+.glow{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.5;animation:drift 46s ease-in-out infinite alternate}
+.glow i:nth-child(1){left:-34vmax;top:4%;background:radial-gradient(circle,rgba(206,84,96,.5),rgba(206,84,96,0) 62%)}
+.glow i:nth-child(2){right:-36vmax;top:26%;background:radial-gradient(circle,rgba(66,112,190,.46),rgba(66,112,190,0) 62%);animation-duration:58s;animation-direction:alternate-reverse}
+.glow i:nth-child(3){left:-8vmax;top:62%;background:radial-gradient(circle,rgba(232,172,58,.5),rgba(232,172,58,0) 62%);animation-duration:52s}
+@keyframes drift{from{transform:translate3d(-6vmax,-5vmax,0)}to{transform:translate3d(14vmax,9vmax,0)}}
+main{position:relative;z-index:1;outline:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M0 .5H240M0 60.5H240M60.5 0V60M180.5 0V60M.5 60V120M120.5 60V120' stroke='%237a5a3c' stroke-opacity='.075' fill='none'/%3E%3C/svg%3E")}
+.sec{position:relative;padding:84px 20px}
+.in-w{max-width:1040px;margin:0 auto;position:relative}
+.sec h2{font-size:clamp(35px,9.6vw,58px);color:var(--wine);text-wrap:balance}
+.lede{max-width:35ch;margin:14px auto 0;font-size:18px;color:var(--ink);text-wrap:balance}
+.mid{text-align:center}
+
+/* first screen inside: the film's last picture, and the floor rises into the page */
+#hero{padding:0;overflow:hidden}
+.stage{position:relative;height:calc(var(--vh)*100);min-height:520px;overflow:hidden;background:#d9bd8c}
+#hero .frame{will-change:transform}
+.floor{position:absolute;left:0;right:0;bottom:0;padding:clamp(56px,10vh,110px) 16px 44px;text-align:center;background:linear-gradient(rgba(245,238,226,0),rgba(245,238,226,.9) 34%,var(--stone) 62%)}
+.floor .k{font-weight:600;font-size:15px;color:var(--wine)}
+h1 .amp{margin:0 .05em}
+h1{font-size:clamp(33px,9.8vw,66px);color:var(--wine);white-space:nowrap;margin:2px 0 6px}
+.floor .d{font-size:17px;line-height:1.4}.floor .d span{display:block}
+.js .rise{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s var(--ease);transition-delay:calc(var(--i,0)*.14s + .5s)}
+html.opened .rise{opacity:1;transform:none}
+.js .floor{opacity:0;transform:translateY(60px);transition:opacity 1s ease .25s,transform 1.2s var(--ease) .25s}
+html.opened .floor{opacity:1;transform:none}
+@media (max-height:700px) and (max-aspect-ratio:5/8){.floor{padding:52px 14px 38px}.floor .k{font-size:14px}.floor .d{font-size:15px}.floor .d span{display:inline}.floor .d span+span::before{content:"\00b7";margin:0 .4em 0 .15em}}
+@media (min-aspect-ratio:5/8) and (max-aspect-ratio:4/3){.floor{padding-bottom:40px}h1{font-size:clamp(33px,7.4vw,66px)}}
+/* wide screens: a stone tablet stands at the left, and the altar stays clear */
+@media (min-aspect-ratio:4/3){
+ .floor{left:max(28px,3.4vw);right:auto;bottom:auto;top:50%;width:clamp(230px,23vw,370px);padding:clamp(92px,17vh,150px) 18px clamp(34px,7vh,60px);background:none;filter:drop-shadow(0 18px 34px rgba(60,20,10,.34));margin-top:calc(var(--vh)*-37)}
+ .floor::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--white),var(--stone));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V150A236 236 0 0 1 160 0A236 236 0 0 1 320 150V400Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V150A236 236 0 0 1 160 0A236 236 0 0 1 320 150V400Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+ h1{white-space:normal;font-size:clamp(34px,3.75vw,58px);line-height:1.04;margin:8px 0 14px}h1 span{display:block}h1 .amp{font-size:.62em}
+}
+@media (min-aspect-ratio:4/3) and (max-height:560px){.stage{min-height:0}.floor{margin-top:calc(var(--vh)*-46);padding:62px 12px 22px;width:230px}h1{font-size:28px;margin:2px 0 4px}.floor .d{font-size:14px}.floor .k{font-size:13px}}
+
+/* families: two niches */
+.niches{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:44px auto 0;text-align:center}
+.niche{position:relative;width:min(100%,210px);margin:0 auto;aspect-ratio:160/262}
+.niche svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.niche img{position:absolute;left:50%;bottom:4.5%;height:80%;width:auto;translate:-50% 0;filter:drop-shadow(0 8px 8px rgba(70,34,12,.36))}
+.js .niche img{opacity:0;transform:translateY(46px);transition:opacity 1s ease .35s,transform 1.4s var(--ease) .35s}
+.js .niche .ar{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s ease}
+.js .in .niche img{opacity:1;transform:none}
+.js .in .niche .ar{stroke-dashoffset:0}
+.who h3{font-size:clamp(25px,7vw,38px);color:var(--wine);margin-top:18px}
+.who p{font-size:16px;line-height:1.5;margin-top:6px;color:var(--ink)}
+
+/* the bells */
+.belfry{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-items:end;max-width:680px;margin:34px auto 0;padding:26px 12px 0;background:linear-gradient(#fffdf8,#efe5d5);border-top:7px solid #fffdf8;border-bottom:12px solid #e2d5bf;box-shadow:0 -1px 0 #d8c7aa,0 1px 0 #cdb994,0 26px 44px rgba(90,56,24,.18)}
+.bell{position:relative;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;aspect-ratio:60/168;touch-action:manipulation}
+.bell:nth-child(2),.bell:nth-child(4){aspect-ratio:60/190}
+.bell:nth-child(3){aspect-ratio:60/212}
+.bell svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bell .sw{transform-origin:30px 58px}
+.bell .cl{transform-origin:30px 62px}
+.bell.ring .sw{animation:sw 2.6s cubic-bezier(.36,0,.3,1)}
+.bell.ring .cl{animation:cl 2.6s cubic-bezier(.36,0,.3,1)}
+@keyframes sw{0%{transform:rotate(0)}10%{transform:rotate(20deg)}28%{transform:rotate(-17deg)}46%{transform:rotate(12deg)}63%{transform:rotate(-8deg)}79%{transform:rotate(4deg)}91%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes cl{0%{transform:rotate(0)}14%{transform:rotate(-22deg)}32%{transform:rotate(20deg)}50%{transform:rotate(-14deg)}66%{transform:rotate(9deg)}82%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.bell .dawn{opacity:0;transition:opacity .9s ease}
+.bell.rung .dawn{opacity:1}
+.verse{margin:34px auto 0;font:400 clamp(23px,6.4vw,34px)/1.42 var(--head)}
+.verse span{display:block;color:#7b685c;transition:color .8s ease}
+.verse span.on,html:not(.js) .verse span{color:var(--wine)}
+.cite{margin-top:16px;font-size:15px;color:var(--soft)}
+.hint{margin-top:12px;font-size:16px;color:var(--soft)}
+
+/* the aisle and the hymn board */
+.aisle{display:grid;gap:0;justify-items:center;text-align:center}.aisle h2{margin-bottom:34px}.aisle>.mid{width:100%}
+.arch{position:relative;width:min(100%,420px);aspect-ratio:320/430;overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 430' preserveAspectRatio='none'%3E%3Cpath d='M0 430V250A320 320 0 0 1 160 0A320 320 0 0 1 320 250V430Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 430' preserveAspectRatio='none'%3E%3Cpath d='M0 430V250A320 320 0 0 1 160 0A320 320 0 0 1 320 250V430Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.arch img{position:absolute;left:0;top:-15%;width:100%;height:auto;transform-origin:50% 53%;will-change:transform}
+.board{position:relative;width:min(100%,420px);margin:-104px auto 0;padding:58px 20px 20px;color:#fbeed6;background:linear-gradient(100deg,#4d2016,#6a3020 40%,#4a1d14);clip-path:polygon(0 100%,0 46px,50% 0,100% 46px,100% 100%)}
+.board::before{content:"";position:absolute;inset:5px;background:linear-gradient(var(--gold2),var(--gold));clip-path:polygon(0 100%,0 44px,50% 0,100% 44px,100% 100%,calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 45px,50% 2px,2px 45px,2px calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),100% 100%);opacity:.8}
+.board>*{position:relative}
+.board .row{display:flex;align-items:center;justify-content:space-between;padding:7px 4px;border-bottom:3px solid #35110b;box-shadow:0 1px 0 rgba(255,214,150,.22)}
+.board .row:last-child{border-bottom:0;box-shadow:none}
+.board .row span{font:400 23px/1 var(--head)}
+.board b{display:flex;gap:4px;font:400 33px/1 var(--head)}
+.board b i{font-style:normal;display:grid;place-items:center;width:35px;height:47px;color:var(--wine2);background:linear-gradient(#fffaf0,#efe1c6);border-radius:2px;box-shadow:0 2px 4px rgba(20,4,2,.5)}
+.board b i.new{animation:card .45s var(--ease)}
+@keyframes card{from{transform:translateY(-9px);opacity:.25}to{transform:none;opacity:1}}
+.js .board .row{opacity:0;transform:translateY(-16px);transition:opacity .6s ease,transform .7s var(--ease);transition-delay:calc(var(--i)*.13s + .2s)}
+.js .in .board .row,.js .board.in .row{opacity:1;transform:none}
+#countdown.done{display:none}
+.married{display:none;font:400 26px/1.35 var(--head);color:var(--wine);margin-top:26px}
+#countdown.done+.married{display:block}
+html:not(.js) #countdown,html:not(.js) #add-to-calendar,html:not(.js) #belfry,html:not(.js) #bellhint,html:not(.js) #rsvp{display:none}
+.when{margin-top:26px;font-size:18px}
+.aisle .btn{margin-top:18px}
+@media (min-width:860px){
+ .aisle{grid-template-columns:1.05fr 1fr;column-gap:70px;align-items:center;justify-items:start}
+ .aisle .arch{grid-column:1;grid-row:1/span 5;width:100%;max-width:470px}
+ .aisle .board{width:360px}
+ .aisle{grid-template-rows:1fr auto auto auto 1fr}.aisle h2{grid-row:2;margin-bottom:30px!important}.aisle>.mid{grid-row:3}.aisle>.mid~.mid{grid-row:4}
+ .aisle h2,.aisle>.mid{grid-column:2;text-align:left}.aisle h2{margin:0}.aisle .board{margin:0}
+}
+
+/* order of the day: the carpet unrolls beside it */
+.order{position:relative;max-width:660px;margin:44px auto 0;padding-left:74px;list-style:none}
+.carpet{position:absolute;left:14px;top:0;bottom:0;width:34px;transform-origin:50% 0;background:linear-gradient(90deg,var(--gold) 0 3px,#8d1722 3px,#a01d2a 50%,#8d1722 calc(100% - 3px),var(--gold) calc(100% - 3px));box-shadow:0 5px 14px rgba(61,8,16,.25)}
+.order li{padding:0 0 38px}
+.order li:last-child{padding-bottom:6px}
+.order time{font:400 21px/1.2 var(--head);color:var(--soft)}
+.order h3{font-size:clamp(27px,7.4vw,36px);color:var(--wine);margin-top:3px}
+.order p{margin-top:5px;max-width:34ch;text-wrap:pretty}
+@media (min-width:860px){.order{padding-left:0}.carpet{left:calc(38% - 17px)}.order li{display:grid;grid-template-columns:38% 1fr;padding-bottom:46px}.order time{text-align:right;padding:6px 52px 0 0;font-size:25px}.order li div{padding-left:52px}}
+
+/* the church */
+#venue{background:linear-gradient(#64121e,#430a13);color:#fdeedb;padding-top:0}
+#venue .in-w{display:grid}
+.doors{position:relative;margin:0 -20px;width:calc(100% + 40px);overflow:hidden;aspect-ratio:3/4;max-height:84vh}
+.doors img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.doors::before,.doors::after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,rgba(255,214,150,.12),transparent 8% 92%,rgba(20,2,4,.4)),repeating-linear-gradient(90deg,#571019 0 38px,#4a0c14 38px 41px);transition:transform 1.7s cubic-bezier(.6,0,.2,1) .15s;transform:scaleX(0)}
+.doors::before{left:0;transform-origin:0 50%}.doors::after{right:0;transform-origin:100% 50%}
+.js .doors:not(.in)::before,.js .doors:not(.in)::after{transform:none}
+#venue h2{color:#fff3df}
+.vt{padding-top:40px}
+.vt p{margin-top:12px;font-size:18px}
+.vt .pl{margin-top:26px;padding-top:22px;border-top:1px solid rgba(226,191,120,.5)}
+.vt .pl b{display:block;font:400 25px/1.2 var(--head);color:#fff3df}
+.vt .btn{margin-top:28px}
+.vt .fine{color:#f0d3bb}
+.fine{font-size:14px;line-height:1.5;color:var(--soft)}
+.vt .fine{font-size:14px;margin-top:22px;max-width:46ch}
+@media (min-width:860px){#venue{padding:90px 20px}#venue .in-w{grid-template-columns:1fr 1fr;gap:70px;align-items:center}.doors{margin:0;width:100%;max-height:none}.vt{padding:0}}
+
+/* reply */
+form,.thanks{max-width:460px;margin:34px auto 0;padding:26px 20px 22px;text-align:left;background:var(--white);border:1px solid #d9c49c;border-top:5px solid var(--wine);box-shadow:0 22px 44px rgba(90,56,24,.14)}
+form{display:grid;gap:18px}
+label,.q{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+input[type=text],select,textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 14px;font:400 17px/1.4 var(--text);color:var(--ink);background:#fff;border:1px solid #a58d6e;border-radius:4px;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%235c0f1a' stroke-width='2' fill='none'/%3E%3C/svg%3E") calc(100% - 16px) 50% no-repeat}
+textarea{min-height:92px;resize:vertical}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.choice label{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 8px;border:1px solid #a58d6e;border-radius:4px;background:#fff;transition:background .2s,color .2s}
+.choice input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff6e8}
+.choice input:focus-visible+span{outline:3px solid var(--granite);outline-offset:2px}
+.err{font-size:16px;font-weight:600;color:#a3201e}
+.err:empty{display:none}
+form .fine,.thanks .fine{text-align:center}
+.thanks{display:none;text-align:center;padding:40px 22px}
+.thanks p:first-child{font:400 26px/1.35 var(--head);color:var(--wine);margin-bottom:14px;overflow-wrap:anywhere}
+#rsvp.sent form,#guests-row[hidden]{display:none}
+#rsvp.sent .thanks{display:block}
+
+/* closing: the painted ceiling */
+#closing{overflow:hidden;padding:120px 20px 0;color:var(--wine2)}
+.heaven{position:absolute;inset:0;overflow:hidden}
+.heaven img{width:100%;height:100%;object-fit:cover;animation:lift 40s ease-in-out infinite alternate}
+@keyframes lift{from{transform:scale(1.04)}to{transform:scale(1.16) translateY(-2%)}}
+.heaven::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--stone),rgba(250,240,222,.3) 24%,rgba(255,246,230,.62) 42%,rgba(255,246,230,.7) 70%,rgba(255,246,230,.94))}
+#closing h2{font-size:clamp(42px,12vw,78px)}
+#closing .btn{margin-top:28px}
+#made-by{position:relative;margin-top:120px;padding:14px 8px max(60px,calc(env(safe-area-inset-bottom) + 52px));font-size:16px;line-height:1.4}
+#made-by a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600;color:var(--wine)}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv,.js .rise,.js .floor,.js .niche img,.js .board .row{opacity:1!important;transform:none!important}
+ .js .niche .ar{stroke-dashoffset:0!important}
+ .js .doors::before,.js .doors::after{transform:scaleX(0)!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="bz" x1="0" x2="1"><stop offset="0" stop-color="#6b4218"/><stop offset=".28" stop-color="#e6bd6c"/><stop offset=".5" stop-color="#b98536"/><stop offset=".8" stop-color="#7d4f1c"/><stop offset="1" stop-color="#54300e"/></linearGradient>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8fae"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
+<linearGradient id="dn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7db0dc"/><stop offset=".55" stop-color="#fbe3b4"/><stop offset="1" stop-color="#ffc98c"/></linearGradient>
+<radialGradient id="nc" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#fff0c9"/><stop offset=".55" stop-color="#eccb8d"/><stop offset="1" stop-color="#b98f52"/></radialGradient>
+<g id="bellart">
+ <path d="M12 52H48V57H12Z" fill="#5a3a20"/><path d="M12 52H48V53.4H12Z" fill="#8a6038"/>
+ <g class="sw"><g class="cl"><path d="M29 62H31V104H29Z" fill="#4c2c0e"/><circle cx="30" cy="105" r="4.2" fill="#5c3812"/></g>
+ <path d="M26 57H34V64H26Z" fill="#8a5a20"/>
+ <path d="M30 61C21 61 18.6 68 18 77C17.4 88 14.5 93 9.5 99Q30 104 50.5 99C45.5 93 42.6 88 42 77C41.4 68 39 61 30 61Z" fill="url(#bz)"/>
+ <path d="M18.6 74Q30 77.4 41.4 74M17 86Q30 90 43 86" fill="none" stroke="#5e3a12" stroke-opacity=".6"/>
+ <path d="M9.5 99Q30 104 50.5 99L51 101.6Q30 107 9 101.6Z" fill="#d6a850"/></g>
+</g>
+</defs></svg>
+
+<!-- ======================== COVER ======================== -->
+<div id="cover" role="dialog" aria-label="Wedding invitation cover">
+ <div class="pan"><div class="frame">
+  <picture><source media="(min-aspect-ratio:5/8)" srcset="cover-wide.webp"><img id="coverimg" src="cover.webp" alt="A white church with two tall spires in morning light, a red carpet leading between flowers to its open porch" decoding="async"></picture>
+  <video id="walk" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="ctext">
+   <p class="ctop"><span>Together with </span><span>their families</span></p>
+   <p class="cnames"><span class="a">Rose Maria</span> <span class="amp">&amp;</span> <span class="b">Jerin</span></p>
+   <p class="cdate"><span>8 May 2027</span> <span>Thrissur</span></p>
+  </div>
+ </div></div>
+ <button id="skip" type="button" aria-label="Skip the film and go inside">Skip</button>
+ <div class="cbot"><button id="open-invite" class="btn" type="button">Tap to open the doors</button></div>
+ <div class="veil" aria-hidden="true"></div>
+</div>
+
+<div id="sample-tag">Sample invite · made-up couple</div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main id="invite" tabindex="-1">
+
+<header class="sec" id="hero">
+ <div class="stage">
+  <div class="frame" id="altar"><picture><source media="(min-aspect-ratio:5/8)" srcset="altar-wide.webp"><img src="altar.webp" alt="The altar, with candles, roses and carved golden niches under a painted vault" decoding="async" fetchpriority="low"></picture></div>
+  <div class="floor">
+   <p class="k rise" style="--i:0">The wedding of</p>
+   <h1 class="rise" style="--i:1"><span>Rose Maria</span> <span class="amp">&amp;</span> <span>Jerin</span></h1>
+   <p class="d rise" style="--i:2"><span>Saturday, 8 May 2027</span> <span>Thrissur, Kerala</span></p>
+  </div>
+ </div>
+</header>
+
+<section class="sec mid" id="families">
+ <div class="in-w">
+  <h2 class="rv">With grateful hearts</h2>
+  <p class="lede rv" style="--d:.1s">Our two families invite you to the wedding of our children. Come and pray with us as they make their promises before God.</p>
+  <div class="niches scene">
+   <div class="who">
+    <div class="niche"><svg viewBox="0 0 160 262" aria-hidden="true"><path d="M8 258V132A144 144 0 0 1 80 7.3A144 144 0 0 1 152 132V258Z" fill="url(#nc)"/><path class="ar" pathLength="1" d="M8 258V132A144 144 0 0 1 80 7.3A144 144 0 0 1 152 132V258" fill="none" stroke="#fffdf8" stroke-width="11"/><path class="ar" pathLength="1" d="M2 258V132A150 150 0 0 1 80 0A150 150 0 0 1 158 132V258" fill="none" stroke="#b98a3a" stroke-width="1.6"/><path d="M-3 256H163V263H-3Z" fill="#fffdf8"/><path d="M-3 263H163" stroke="#b98a3a" stroke-width="1.4"/></svg><img src="mary.webp" alt="Painted statue of Mary with a gold crown and a blue cloak" width="249" height="760" loading="lazy" decoding="async"></div>
+    <h3>Rose Maria</h3>
+    <p>Daughter of Paul and Mercy Kunnel, Irinjalakuda</p>
+   </div>
+   <div class="who">
+    <div class="niche"><svg viewBox="0 0 160 262" aria-hidden="true"><path d="M8 258V132A144 144 0 0 1 80 7.3A144 144 0 0 1 152 132V258Z" fill="url(#nc)"/><path class="ar" pathLength="1" d="M8 258V132A144 144 0 0 1 80 7.3A144 144 0 0 1 152 132V258" fill="none" stroke="#fffdf8" stroke-width="11"/><path class="ar" pathLength="1" d="M2 258V132A150 150 0 0 1 80 0A150 150 0 0 1 158 132V258" fill="none" stroke="#b98a3a" stroke-width="1.6"/><path d="M-3 256H163V263H-3Z" fill="#fffdf8"/><path d="M-3 263H163" stroke="#b98a3a" stroke-width="1.4"/></svg><img src="joseph.webp" alt="Painted statue of Joseph holding white lilies" width="274" height="760" loading="lazy" decoding="async"></div>
+    <h3>Jerin</h3>
+    <p>Son of Varghese and Lissy Thottan, Kochi</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec mid" id="bells">
+ <div class="in-w">
+  <h2 class="rv">Love</h2>
+  <p class="hint rv" id="bellhint" style="--d:.1s">Tap the bells. Each one rings out a line.</p>
+  <div class="belfry rv" id="belfry" style="--d:.15s" role="group" aria-label="Five church bells to ring">
+   <button class="bell" type="button" aria-label="Ring the first bell"></button><button class="bell" type="button" aria-label="Ring the second bell"></button><button class="bell" type="button" aria-label="Ring the third bell"></button><button class="bell" type="button" aria-label="Ring the fourth bell"></button><button class="bell" type="button" aria-label="Ring the fifth bell"></button>
+  </div>
+  <p class="verse rv"><span>bears all things,</span> <span>believes all things,</span> <span>hopes all things,</span> <span>and endures all things.</span> <span>Love never fails.</span></p>
+  <p class="cite rv">1 Corinthians 13:7-8, World English Bible</p>
+ </div>
+</section>
+
+<section class="sec" id="when">
+ <div class="in-w aisle">
+  <h2 class="rv">Until we walk the aisle</h2>
+  <div class="arch rv"><img id="aisleimg" src="aisle.webp" alt="The nave seen from the doors, a red carpet running between dark pews and candles to the altar" width="900" height="1600" loading="lazy" decoding="async"></div>
+  <div class="mid" style="order:0">
+   <div id="countdown" class="board rv" aria-live="off" role="timer" aria-label="Time left until the wedding">
+    <p class="row" style="--i:0"><span>Days</span><b data-unit="days"></b></p>
+    <p class="row" style="--i:1"><span>Hours</span><b data-unit="hours"></b></p>
+    <p class="row" style="--i:2"><span>Minutes</span><b data-unit="minutes"></b></p>
+    <p class="row" style="--i:3"><span>Seconds</span><b data-unit="seconds"></b></p>
+   </div>
+   <p class="married">We are married. Thank you for your prayers.</p>
+  </div>
+  <div class="mid">
+   <p class="when rv">Saturday, 8 May 2027, 10:30 am</p>
+   <a id="add-to-calendar" class="btn rv" href="#" download="rose-maria-jerin-wedding.ics">Add to calendar</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="events">
+ <div class="in-w">
+  <h2 class="mid rv">Order of the day</h2>
+  <ol class="order">
+   <li class="carpet" id="carpet" aria-hidden="true" style="padding:0"></li>
+   <li class="rv"><time datetime="2027-05-08T10:00+05:30">10:00 am</time><div><h3>Guests are seated</h3><p>Please be in your pew before the bells.</p></div></li>
+   <li class="rv"><time datetime="2027-05-08T10:30+05:30">10:30 am</time><div><h3>Holy matrimony</h3><p>The wedding Mass, at the main altar.</p></div></li>
+   <li class="rv"><time datetime="2027-05-08T12:00+05:30">12:00 noon</time><div><h3>Photographs</h3><p>On the front steps, everyone together.</p></div></li>
+   <li class="rv"><time datetime="2027-05-08T12:30+05:30">12:30 pm</time><div><h3>Reception</h3><p>Cake, a toast and lunch at the Parish Hall.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec" id="venue">
+ <div class="in-w">
+  <div class="doors scene"><img src="front.webp" alt="The white front of the church with its two spires, flowers and a red carpet at the door" width="900" height="1200" loading="lazy" decoding="async"></div>
+  <div class="vt">
+   <h2 class="rv">Basilica of Our Lady of Dolours</h2>
+   <p class="rv">Thrissur, Kerala<br>Holy matrimony, 10:30 am</p>
+   <p class="pl rv"><b>Parish Hall</b>Reception, 12:30 pm</p>
+   <a id="map-link" class="btn pale rv" href="https://www.google.com/maps/search/?api=1&amp;query=Our+Lady+of+Dolours+Basilica+Thrissur" target="_blank" rel="noopener">Find the church on Google Maps</a>
+   <p class="fine rv">The church pictures are our own 3D drawing, made for this sample. The basilica has no part in it.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec mid" id="rsvp">
+ <div class="in-w">
+  <h2 class="rv">Will you be there?</h2>
+  <form class="rv" novalidate>
+   <label for="r-name">Your name<input id="r-name" name="name" type="text" autocomplete="name" required></label>
+   <div role="radiogroup" aria-labelledby="r-q"><p class="q" id="r-q">Will you attend?</p>
+    <div class="choice"><label><input type="radio" name="att" value="yes"><span>Yes, with joy</span></label><label><input type="radio" name="att" value="no"><span>Sorry, I can't</span></label></div></div>
+   <label for="r-guests" id="guests-row">Number of guests<select id="r-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+   <label for="r-msg">A message (optional)<textarea id="r-msg" name="msg" rows="3"></textarea></label>
+   <p class="err" id="r-err" role="alert"></p>
+   <button class="btn" type="submit">Send reply</button>
+   <p class="fine">Sample invite: replies are not sent.</p>
+  </form>
+  <div class="thanks" role="status"><p id="thanks-text"></p><p class="fine">Sample invite: replies are not sent.</p></div>
+ </div>
+</section>
+
+<section class="sec mid" id="closing">
+ <div class="heaven" aria-hidden="true"><img src="heaven.webp" alt="" loading="lazy" decoding="async"></div>
+ <div class="in-w">
+  <h2 class="rv">See you in church</h2>
+  <p class="lede rv" style="--d:.1s">Your prayers and your company are all we ask for.</p>
+  <a id="share-whatsapp" class="btn rv" style="--d:.2s" href="https://wa.me/?text=Sample%20invite%3A%20Rose%20Maria%20%26%20Jerin%20wedding%20invitation" target="_blank" rel="noopener">Share on WhatsApp</a>
+  <footer id="made-by">Made by <a href="../../">The Extra Hands</a><br><a href="https://www.instagram.com/swathi_krithvi/" rel="noopener" target="_blank">Get an invite like this</a></footer>
+ </div>
+</section>
+</main>
+
+<script>
+(function(){
+var H=document.documentElement,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,main=$('#invite');
+
+/* ---- cover ---- */
+var film=$('#walk');
+(function(){
+ var c=$('#cover'),im=$('#coverimg'),done=false;
+ function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('ready');});});
+  /* fetch the film only once the picture is up, so it never slows the first screen */
+  if(!reduce&&!(navigator.connection&&navigator.connection.saveData))setTimeout(function(){/* a slow line gets the lighter film, judged by how fast the cover picture came down */
+   var lite='',r=(performance.getEntriesByName&&performance.getEntriesByName(im.currentSrc)[0])||null,ms=r?r.responseEnd-r.responseStart:0;
+   if(!im.complete||!r||r.encodedBodySize&&r.transferSize&&ms>0&&r.encodedBodySize*8/ms/1000<3.2)lite='-lite';
+   film.src=(matchMedia('(min-aspect-ratio:5/8)').matches?'walk-wide':'walk')+lite+'.mp4';film.preload='auto';film.load();},300);}
+ function ok(){(im.decode?im.decode():Promise.resolve()).then(go,go);}
+ if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',go);}
+ setTimeout(go,2500);
+ if(reduce)return;
+ var pan=$('.pan',c),tx=0,ty=0,cx=0,cy=0,raf=0;
+ function frame(){raf=0;if(H.classList.contains('opening')){tx=ty=0;}cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;pan.style.transform='translate3d('+(cx*-4).toFixed(2)+'px,'+(cy*-4).toFixed(2)+'px,0)';
+  if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004&&!H.classList.contains('opened'))raf=requestAnimationFrame(frame);}
+ function aim(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(frame);}
+ c.addEventListener('pointermove',function(e){aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);},{passive:true});
+ c.addEventListener('pointerleave',function(){aim(0,0);});
+})();
+
+/* ---- opening ---- */
+var cover=$('#cover'),opening=false;
+if(!reduce)main.inert=true;
+function open(){
+ if(opening)return;opening=true;
+ H.classList.add('opening');
+ var ended=false,playing=false;
+ function finish(){if(ended)return;ended=true;
+  main.inert=false;H.classList.add('opened');cover.setAttribute('aria-hidden','true');
+  try{main.focus({preventScroll:true});}catch(e){}
+  setTimeout(function(){film.removeAttribute('src');film.load();},1300);
+ }
+ /* no film (slow line, data saver, old browser): walk up to the doors on the picture instead */
+ function plainB(){if(playing||ended)return;ended='z';film.pause();H.classList.add('zoom');setTimeout(function(){ended=false;finish();},2300);}
+ if(!film.src){plainB();return;}
+ function cap(){setTimeout(finish,((film.duration||28)-film.currentTime)*1000+9000);}/* whatever happens, go in soon after the film should have ended */
+ film.addEventListener('timeupdate',function(){
+  if(!playing&&film.currentTime>0&&!ended){playing=true;film.classList.add('on');cap();setTimeout(function(){if(!ended)H.classList.add('skippable');},900);}
+  if(playing&&film.duration&&film.currentTime>film.duration-.3)finish();});
+ film.addEventListener('ended',finish);film.addEventListener('error',function(){playing?finish():plainB();});
+ /* the line dried up halfway: do not leave the guest on a frozen picture, go in */
+ var stall=0,stops=0;film.addEventListener('waiting',function(){if(!playing||ended)return;if(++stops>3)return finish();var at=film.currentTime;clearTimeout(stall);stall=setTimeout(function(){if(film.currentTime-at<.05)finish();},1200);});
+ setTimeout(plainB,film.readyState>=3?1600:2600);
+ $('#skip').addEventListener('click',function(e){e.stopPropagation();finish();});
+ var p=film.play();if(p&&p.catch)p.catch(plainB);
+}
+$('#open-invite').addEventListener('click',function(e){e.stopPropagation();open();});
+cover.addEventListener('click',open);
+if(reduce)H.classList.add('opened','opening');
+
+/* ---- scroll scenes ---- */
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+ $$('.rv,.scene').forEach(function(e){io.observe(e);});
+ var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'60px 0px'});
+ $$('.sec').forEach(function(e){vo.observe(e);});
+}else $$('.rv,.scene').forEach(function(e){e.classList.add('in');});
+
+/* the altar drifts, the aisle comes closer, the carpet unrolls */
+(function(){
+ if(reduce)return;
+ var altar=$('#altar img'),stage=$('.stage'),aisle=$('#aisleimg'),arch=$('.arch'),carpet=$('#carpet'),order=$('.order'),raf=0;
+ function c01(v){return v<0?0:v>1?1:v;}
+ function f(){raf=0;var y=window.pageYOffset,h=innerHeight;
+  if(y<stage.offsetHeight)altar.style.transform='translate3d(0,'+(y*.2).toFixed(1)+'px,0)';
+  var a=arch.getBoundingClientRect(),o=order.getBoundingClientRect();
+  if(a.top<h&&a.bottom>0)aisle.style.transform='scale('+(1+.75*c01((h-a.top)/(h+a.height))).toFixed(4)+')';
+  if(o.top<h*1.1&&o.bottom>-h)carpet.style.transform='scaleY('+Math.max(.03,c01((h*.8-o.top)/o.height)).toFixed(4)+')';}
+ window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(f);},{passive:true});window.addEventListener('resize',f);f();
+})();
+
+/* ---- the bells: tap one and it swings, sounds, and its line of the verse darkens ---- */
+(function(){
+ var bells=$$('.bell'),lines=$$('.verse span'),ac=null,notes=[523.25,440,392,349.23,261.63],HT=[168,190,212,190,168];
+ bells.forEach(function(b,i){var h=HT[i];
+  b.innerHTML='<svg viewBox="0 0 60 '+h+'" aria-hidden="true"><path d="M3 '+h+'V48A54 54 0 0 1 30 1.3A54 54 0 0 1 57 48V'+h+'Z" fill="url(#sk)"/><path class="dawn" d="M3 '+h+'V48A54 54 0 0 1 30 1.3A54 54 0 0 1 57 48V'+h+'Z" fill="url(#dn)"/><clipPath id="arch'+i+'"><path d="M3 '+h+'V48A54 54 0 0 1 30 1.3A54 54 0 0 1 57 48V'+h+'Z"/></clipPath><g clip-path="url(#arch'+i+')"><g transform="translate(0 '+(h-168)*.35+')"><use href="#x"/></g></g><path d="M3 '+h+'V48A54 54 0 0 1 30 1.3A54 54 0 0 1 57 48V'+h+'" fill="none" stroke="#fff" stroke-width="3"/><path d="M1 '+h+'V48A56 56 0 0 1 30 -1A56 56 0 0 1 59 48V'+h+'" fill="none" stroke="#cdb48a" stroke-width=".8"/><path d="M3 '+(h-26)+'H57V'+h+'H3Z" fill="#f7efe1"/><path d="M3 '+(h-26)+'H57" stroke="#cdb48a"/><path d="M12 '+h+'V'+(h-15)+'M21 '+h+'V'+(h-15)+'M30 '+h+'V'+(h-15)+'M39 '+h+'V'+(h-15)+'M48 '+h+'V'+(h-15)+'" stroke="#cdb48a" stroke-width="3.4" stroke-linecap="round"/></svg>';
+  /* a real copy, not <use>, so each bell can swing on its own */
+  var u=$('use',b),g=$('#bellart').cloneNode(true);g.removeAttribute('id');u.parentNode.replaceChild(g,u);
+  b.addEventListener('click',function(){ring(i,true);
+   if(bells.every(function(x){return x.classList.contains('rung');})&&!bells.peal){bells.peal=1;$('#bellhint').textContent='All five are ringing for Rose Maria and Jerin.';[0,1,2,3,4].forEach(function(k){setTimeout(function(){ring(k,true);},1100+k*330);});}});});
+ function ring(i,sound){var b=bells[i];if(!reduce){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');}
+  if(sound){b.classList.add('rung');lines[i].classList.add('on');toll(notes[i]);}}
+ function toll(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  var t=ac.currentTime+.02,out=ac.createGain();out.gain.value=.16;out.connect(ac.destination);
+  [[.5,.5,3.4],[1,.8,2.8],[1.2,.34,2],[1.5,.22,1.6],[2,.4,1.3],[2.74,.14,.8],[4.1,.07,.4]].forEach(function(p){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*p[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p[1],t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+p[2]);o.connect(g);g.connect(out);o.start(t);o.stop(t+p[2]+.05);});}catch(e){}}
+ /* they stir once, silently, as they come into view */
+ if(!reduce&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();bells.forEach(function(b,i){setTimeout(function(){if(!b.classList.contains('rung'))ring(i);},700+i*170);});}},{threshold:.5});o.observe($('#belfry'));}
+})();
+
+/* ---- countdown on the hymn board ---- */
+var T=Date.UTC(2027,4,8,5,0,0);/* 10:30 am IST */
+var cd=$('#countdown');
+function put(k,n){var b=$('[data-unit="'+k+'"]',cd),s=(n<10?'0':'')+n,old=b.children;
+ if(old.length!==s.length){b.innerHTML=s.split('').map(function(c){return '<i>'+c+'</i>';}).join('');return;}
+ for(var i=0;i<s.length;i++)if(old[i].textContent!==s[i]){var e=document.createElement('i');e.textContent=s[i];e.className='new';b.replaceChild(e,old[i]);}}
+function tick(){
+ var d=T-Date.now();
+ if(d<=0){cd.classList.add('done');return false;}
+ var s=Math.floor(d/1000);
+ put('days',Math.floor(s/86400));put('hours',Math.floor(s%86400/3600));put('minutes',Math.floor(s%3600/60));put('seconds',s%60);
+ return true;
+}
+tick();
+var timer=setInterval(function(){if(document.hidden)return;if(!tick())clearInterval(timer);},1000);
+document.addEventListener('visibilitychange',function(){H.classList.toggle('away',document.hidden);if(!document.hidden)tick();});
+
+/* ---- calendar and share ---- */
+(function(){
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Extra Hands//Invite//EN','BEGIN:VEVENT','UID:rose-maria-jerin-wedding@theextrahands','DTSTAMP:20261229T000000Z','DTSTART:20270508T050000Z','DTEND:20270508T090000Z','SUMMARY:Rose Maria & Jerin wedding','LOCATION:Basilica of Our Lady of Dolours\\, Thrissur','DESCRIPTION:Holy matrimony at 10:30 am IST\\, reception at 12:30 pm in the Parish Hall. Sample invite.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{$('#add-to-calendar').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));}catch(e){}
+ $('#share-whatsapp').href='https://wa.me/?text='+encodeURIComponent('Sample invite: You are warmly invited to the wedding of Rose Maria & Jerin, 8 May 2027, Thrissur. '+location.href);
+})();
+
+/* ---- reply ---- */
+(function(){
+ var sec=$('#rsvp'),f=$('form',sec),err=$('#r-err');
+ f.addEventListener('change',function(){$('#guests-row').hidden=f.elements.att.value==='no';});
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=f.elements.name.value.trim(),att=f.elements.att.value;
+  if(!name){err.textContent='Please add your name.';f.elements.name.focus();return;}
+  if(!att){err.textContent='Please choose yes or no.';return;}
+  err.textContent='';
+  $('#thanks-text').textContent=att==='yes'?'Thank you, '+name+'. We will keep a place for you in the pews.':'Thank you, '+name+'. We will miss you. Please keep us in your prayers.';
+  sec.classList.add('sent');
+  sec.scrollIntoView({block:'start'});
+ });
+})();
+})();
+</script>
+</body>
+</html>
